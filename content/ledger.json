@@ -1,0 +1,54 @@
+{
+ "1": {
+  "forms": {
+   "bună": "",
+   "ziua": "",
+   "dimineața": "",
+   "seara": "",
+   "noapte": "",
+   "la": "",
+   "revedere": "",
+   "mulțumesc": "",
+   "da": "",
+   "nu": "",
+   "vă": "",
+   "rog": "",
+   "poftim": "",
+   "scuzați": "",
+   "bine": "",
+   "foarte": "",
+   "ce": "",
+   "mai": "",
+   "faceți": "",
+   "dar": "",
+   "dumneavoastră": "",
+   "așa": "",
+   "și": "",
+   "vorbiți": "",
+   "englezește": "",
+   "românește": "",
+   "rar": "",
+   "doamnă": "",
+   "domnule": "",
+   "domnișoară": "",
+   "șase": "",
+   "saci": "",
+   "Porter": "",
+   "Enescu": ""
+  },
+  "grammar": [
+   {
+    "id": "final-i",
+    "title": "Final i is not pronounced"
+   },
+   {
+    "id": "rising-question",
+    "title": "A simple question is made by raising the voice"
+   },
+   {
+    "id": "address",
+    "title": "Addressing people: doamnă, domnule, domnișoară"
+   }
+  ]
+ }
+}

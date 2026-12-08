@@ -116,7 +116,7 @@ function writeUnit(n, unit, {forms, fake = {}, later = {}, more = {}, few = []})
   fs.writeFileSync(ledgerPath, JSON.stringify(ordered, null, 1) + "\n");
   const file = path.join(CONTENT, `unit${String(n).padStart(2, "0")}.json`);
   fs.writeFileSync(file, JSON.stringify(unit, null, 1) + "\n");
-  const unusedForms = Object.keys(forms).filter(f => !used[f] && !earlier.has(f));
+  const unusedForms = Object.keys(forms).filter(f => used[f] == null && !earlier.has(f));
   const count = unit.lessons.reduce((a, l) => a + l.items.length, 0);
   const short = unit.lessons.flatMap(l => l.items).filter(it => it.t === "mc" && it.wrong.length < 5 && !it.few).map(it => it.id);
   console.log(`unit${n}: ${count} items, ${Object.keys(used).length} new ledger forms, ${Object.keys(distractors).length} distractors, ${Object.keys(untaught).length} untaught wrong-only forms` +
