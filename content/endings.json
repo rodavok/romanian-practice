@@ -1,0 +1,13 @@
+{
+ "_": "Word endings that explanations may name. In a text an ending is written inside the Romanian marker with a hyphen, «-ul» or «-ilor»; the value is a short note shown beside it.",
+ "endings": {
+  "ul": "the masculine definite article",
+  "le": "the definite article after a vowel",
+  "a": "the feminine definite article",
+  "i": "masculine plural",
+  "e": "feminine plural",
+  "uri": "plural of many neuter nouns",
+  "lor": "the plural article, genitive and dative",
+  "ei": "the feminine genitive and dative article"
+ }
+}

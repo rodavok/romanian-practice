@@ -1,0 +1,22 @@
+{
+ "_": "The one place that says which language this app teaches. tools/lib.js and (through tools/build.js) src/lang.js read it. See content/SCHEMA.md, 'Marking Romanian text'.",
+ "code": "ro",
+ "locale": "ro-RO",
+ "name": "Romanian",
+ "native": "română",
+ "appName": "Romanian Practice",
+ "short": "Romanian",
+ "tutor": "Romanian tutor",
+ "storagePrefix": "romanian-practice",
+ "mark": ["«", "»"],
+ "punct": ".,;:!?…„“”\"'’()‹›—–",
+ "romanise": false,
+ "wordPages": false,
+ "soundColours": false,
+ "genders": [
+  {"id": "m", "label": "masculine"},
+  {"id": "f", "label": "feminine"},
+  {"id": "n", "label": "neuter"}
+ ],
+ "ttsRate": 0.9
+}

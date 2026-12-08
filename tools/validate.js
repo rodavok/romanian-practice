@@ -1,10 +1,8 @@
 "use strict";
 // Validates every content/unitNN.json against content/ledger.json. Exit code 1 on any error.
 // Usage: node tools/validate.js [unitNumber]
-const {hiTokens, endingTokens, endingCore, words, alignTargets, loadUnits, loadLedger, loadEndings, isHi} = require("./lib");
+const {LANG, OPEN, CLOSE, tlTokens, endingTokens, endingCore, fold, lowerFirst, words, bare, alignTargets, cedilla, nfc, loadUnits, loadLedger, loadEndings} = require("./lib");
 const ENDINGS = loadEndings();
-// a choice counts as Hindi when it has Hindi beyond word endings such as -वा-
-const hiPart = s => isHi(String(s).split(/\s+/).filter(w => !/^-[ऀ-ॿ]+-?[:;,.]*$/.test(w)).join(" "));
 
 const ledger = loadLedger();
 const units = loadUnits();
@@ -13,14 +11,14 @@ let errors = 0, warnings = 0;
 const err = (u, where, msg) => { errors++; console.log(`ERROR unit${u.n} ${where}: ${msg}`); };
 const warn = (u, where, msg) => { warnings++; console.log(`warn  unit${u.n} ${where}: ${msg}`); };
 
-// All romanisations known anywhere (ledger of every unit + every unit's distractors).
+// All forms known anywhere (ledger of every unit + every unit's distractors). The value is the romanisation where LANG.romanise is on, else a free note.
 const allTr = {};
 for (const k of Object.keys(ledger)) Object.assign(allTr, ledger[k].forms);
 const ledgerForms = new Set(); for (const k of Object.keys(ledger)) Object.keys(ledger[k].forms).forEach(f => ledgerForms.add(f));
 for (const u of units) Object.assign(allTr, u.distractors || {}, u.untaught || {});
 
 // Sound-colour glyph data (content/glyphs.json, from tools/glyphs.js) must cover every taught form.
-{
+if (LANG.soundColours){
   const fs = require("fs"), path = require("path");
   const gf = path.join(__dirname, "../content/glyphs.json");
   if (fs.existsSync(gf)){
@@ -29,21 +27,23 @@ for (const u of units) Object.assign(allTr, u.distractors || {}, u.untaught || {
     if (miss.length){ errors++; console.log(`ERROR glyphs.json: ${miss.length} ledger form(s) have no sound-colour data (run node tools/glyphs.js): ${miss.slice(0, 8).join(" ")}${miss.length > 8 ? " …" : ""}`); }
   }
 }
-// Ursu's greetings (content/authoring/greetings.js): every word taught by the line's unit, with a romanisation and an English gloss.
+// Ursu's greetings (content/authoring/greetings.js): every word taught by the line's unit, with an English gloss.
 {
-  const G = require("../content/authoring/greetings.js"), byUnit = {};
+  const fs = require("fs"), path = require("path");
+  const gp = path.join(__dirname, "../content/authoring/greetings.js");
+  const G = fs.existsSync(gp) ? require(gp) : [], byUnit = {};
   for (const k of Object.keys(ledger)) byUnit[k] = new Set(Object.keys(ledger).filter(j => +j <= +k).flatMap(j => Object.keys(ledger[j].forms)));
   G.forEach((g, i) => {
     const at = `greetings.js line ${i + 1} (${g.hi})`, taught = byUnit[String(g.u)];
     if (!taught){ errors++; console.log(`ERROR ${at}: no unit ${g.u}`); return; }
     if (!g.en){ errors++; console.log(`ERROR ${at}: no English`); }
     if (g.if && g.if !== "yesterday"){ errors++; console.log(`ERROR ${at}: unknown condition “${g.if}”`); }
-    hiTokens(g.hi).forEach(t => { if (!taught.has(t)){ errors++; console.log(`ERROR ${at}: “${t}” is not in the ledger for unit ${g.u} or earlier`); } else if (!allTr[t]){ errors++; console.log(`ERROR ${at}: no romanisation for “${t}”`); } });
+    tlTokens(g.hi, true).forEach(t => { if (!taught.has(fold(t, x => taught.has(x)))){ errors++; console.log(`ERROR ${at}: “${t}” is not in the ledger for unit ${g.u} or earlier`); } });
   });
 }
 
 // Word pages index (content/words.json, from tools/words.js) must be current, and its hand-made tables must check out.
-{
+if (LANG.wordPages){
   const fs = require("fs");
   const {build, OUT} = require("./words");
   const {data, problems} = build();
@@ -54,21 +54,31 @@ for (const u of units){
   if (only && u.n !== only) continue;
   const taught = new Set();
   for (const k of Object.keys(ledger)) if (+k <= u.n) Object.keys(ledger[k].forms).forEach(f => taught.add(f));
+  const inTaught = x => taught.has(x);
   if (!ledger[String(u.n)]) err(u, "ledger", "no ledger entry for this unit");
   const dis = u.distractors || {};
   const gloss = Object.assign({}, ...units.filter(x => x.n <= u.n).map(x => x.gloss || {}));
-  const hasTr = t => allTr[t] != null && allTr[t] !== "";
-  const checkTr = (where, s) => { if (!s) return; hiTokens(s).forEach(t => { if (!hasTr(t)) err(u, where, `no romanisation for “${t}”`); });
-    endingTokens(s).forEach(t => { if (ENDINGS[endingCore(t)] == null) err(u, where, `ending “${t}” is not in content/endings.json`); }); };
-  const checkTaught = (where, s) => s && hiTokens(s).forEach(t => { if (!taught.has(t)) err(u, where, `“${t}” is not in the ledger for unit ${u.n} or earlier`); });
   const unt = u.untaught || {};
-  const checkWrongForm = (where, s) => s && hiTokens(s).forEach(t => { if (!taught.has(t) && !(t in dis) && !(t in unt)) err(u, where, `wrong choice “${t}” is neither taught nor declared in distractors or untaught`); });
+  const hasTr = t => allTr[t] != null && (!LANG.romanise || allTr[t] !== "");
+  // marker hygiene: «» balanced and used only in English prose; cedilla and non-NFC spellings refused everywhere
+  const checkText = (where, s, plain) => { if (!s) return; s = String(s);
+    if (s !== nfc(s)) err(u, where, `“${s}” is not NFC-normalised`);
+    if (cedilla(s)) err(u, where, `“${s}” uses cedilla ş/ţ; write comma-below ș/ț`);
+    const o = s.split(OPEN).length - 1, c = s.split(CLOSE).length - 1;
+    if (o !== c) err(u, where, `unbalanced ${OPEN}${CLOSE} in “${s}”`);
+    if (plain && o) err(u, where, `${OPEN}${CLOSE} are for English prose; this field is Romanian already: “${s}”`); };
+  // plain: the whole string is Romanian; otherwise only its «marked» spans are
+  const checkTr = (where, s, plain) => { if (!s) return; checkText(where, s, plain);
+    if (LANG.romanise) tlTokens(s, plain).forEach(t => { if (!hasTr(fold(t, x => allTr[x] != null))) err(u, where, `no romanisation for “${t}”`); });
+    if (!plain) endingTokens(s).forEach(t => { if (ENDINGS[endingCore(t)] == null) err(u, where, `ending “${t}” is not in content/endings.json`); }); };
+  const checkTaught = (where, s, plain) => s && tlTokens(s, plain).forEach(t => { if (!taught.has(fold(t, inTaught))) err(u, where, `“${t}” is not in the ledger for unit ${u.n} or earlier`); });
+  const checkWrongForm = (where, s, plain) => s && tlTokens(s, plain).forEach(t => { const f = fold(t, x => taught.has(x) || x in dis || x in unt); if (!taught.has(f) && !(f in dis) && !(f in unt)) err(u, where, `wrong choice “${t}” is neither taught nor declared in distractors or untaught`); });
   const checkAlign = (where, en, hiSentence) => {
     if (!en) return;
     const toks = words(hiSentence), tg = alignTargets(en);
     if (!tg.length) err(u, where, "English sentence has no alignment marks");
     tg.forEach(i => { if (i < 0 || i >= toks.length) err(u, where, `alignment mark [${i}] is outside the ${toks.length}-word sentence`); });
-    toks.forEach((w, i) => { const c = w.replace(/[।?!,.…]/g, ""); if (isHi(c) && !tg.includes(i) && !gloss[c]) err(u, where, `Hindi word ${i} “${c}” is neither aligned nor glossed`); });
+    toks.forEach((w, i) => { const c = bare(w); if (c && !/^\d/.test(c) && !tg.includes(i) && !gloss[c] && !gloss[lowerFirst(c)]) err(u, where, `${LANG.name} word ${i} “${c}” is neither aligned nor glossed`); });
   };
 
   // Vocabulary
@@ -76,12 +86,12 @@ for (const u of units){
   (u.vocab || []).forEach((v, i) => {
     const w = `vocab[${i}] ${v.hi}`;
     if (!v.hi || !v.en || !v.c) err(u, w, "needs hi, en and c");
-    if (v.c === "n" && !/^[mf]$/.test(v.g || "")) err(u, w, "noun needs gender m or f");
+    if (v.c === "n" && !LANG.genders.some(g => g.id === v.g)) err(u, w, `noun needs gender ${LANG.genders.map(g => g.id).join(", ")}`);
     if (seenV.has(v.hi)) err(u, w, "duplicate vocabulary entry"); seenV.add(v.hi);
-    checkTr(w, v.hi); checkTaught(w, v.hi);
+    checkTr(w, v.hi, true); checkTaught(w, v.hi, true);
   });
-  for (const t of Object.keys(dis)) if (!dis[t]) err(u, "distractors", `“${t}” has no romanisation`);
-  for (const t of Object.keys(unt)) { if (!unt[t]) err(u, "untaught", `“${t}” has no romanisation`); if (taught.has(t)) err(u, "untaught", `“${t}” is already taught`); }
+  for (const t of Object.keys(dis)) if (LANG.romanise && !dis[t]) err(u, "distractors", `“${t}” has no romanisation`);
+  for (const t of Object.keys(unt)) { if (LANG.romanise && !unt[t]) err(u, "untaught", `“${t}” has no romanisation`); if (taught.has(t)) err(u, "untaught", `“${t}” is already taught`); }
 
   // Reading passages: every sentence taught and romanised; every passage used; every question's passage exists
   const passages = u.passages || {}, usedPass = new Set();
@@ -89,7 +99,7 @@ for (const u of units){
     const w = `passage ${pid}`;
     if (!Array.isArray(p.hi) || !p.hi.length) { err(u, w, "passage needs hi: an array of sentences"); continue; }
     if (!p.title) err(u, w, "passage needs a title");
-    checkTr(w, p.title); p.hi.forEach(l => { checkTr(w, l); checkTaught(w, l); });
+    checkTr(w, p.title); p.hi.forEach(l => { checkTr(w, l, true); checkTaught(w, l, true); });
   }
   const ids = new Set(), lessonIds = new Set();
   let count = 0;
@@ -107,7 +117,8 @@ for (const u of units){
       const wrong = it.wrong || [];
       wrong.forEach(([c, e], k) => {
         if (!e || !String(e).trim()) err(u, w, `wrong choice “${c}” has no explanation`);
-        checkTr(w + " wrong", c); checkWrongForm(w + " wrong", c); checkTr(w + " explanation", e);
+        const plainChoice = it.t === "tiles" || it.tl === true;
+        checkTr(w + " wrong", c, plainChoice); checkWrongForm(w + " wrong", c, plainChoice); checkTr(w + " explanation", e);
       });
       [it.q, it.why].forEach(s => checkTr(w, s));
       if (!it.why || !String(it.why).trim()) err(u, w, "no why (the rule shown after any answer)");
@@ -129,8 +140,9 @@ for (const u of units){
         else if (wrong.length > 5) err(u, w, `has ${wrong.length} wrong choices: Hard shows only the first five`);
         else if (wrong.length < 5 && !it.few) err(u, w, `has ${wrong.length} wrong choices: Hard shows five (mark it few if no more are plausible)`);
         if (!opts.includes(it.a)) err(u, w, "answer missing from choices");
-        [it.hi, it.say, it.a].forEach(s => { checkTr(w, s); checkTaught(w, s); });
-        if (hiPart(it.a) !== wrong.every(x => hiPart(x[0])) && wrong.length) warn(u, w, "answer and wrong choices mix scripts");
+        if (typeof it.tl !== "boolean") err(u, w, "set tl: true if the choices are Romanian, tl: false if they are English");
+        [it.hi, it.say].forEach(s => { checkTr(w, s, true); checkTaught(w, s, true); });
+        checkTr(w, it.a, it.tl === true); checkTaught(w, it.a, it.tl === true);
         if (it.en){
           if (!it.say) err(u, w, "en alignment given without say");
           else checkAlign(w, it.en, it.say);
@@ -138,8 +150,8 @@ for (const u of units){
         if (it.hi && it.hi.includes("___") && !it.say) warn(u, w, "gap item without say: no audio or alignment after answering");
       } else if (it.t === "tiles"){
         if (!Array.isArray(it.ans) || !it.ans.length) { err(u, w, "tiles item needs ans"); continue; }
-        it.ans.forEach(t => { checkTr(w, t); checkTaught(w, t); });
-        (it.alt || []).forEach(a => { a.forEach(t => checkTaught(w + " alt", t)); const pool = it.ans.slice(); if (!a.every(t => { const i = pool.indexOf(t); if (i < 0) return false; pool.splice(i, 1); return true; })) err(u, w, "alt answer may only use tiles from ans"); });
+        it.ans.forEach(t => { checkTr(w, t, true); checkTaught(w, t, true); });
+        (it.alt || []).forEach(a => { a.forEach(t => checkTaught(w + " alt", t, true)); const pool = it.ans.slice(); if (!a.every(t => { const i = pool.indexOf(t); if (i < 0) return false; pool.splice(i, 1); return true; })) err(u, w, "alt answer may only use tiles from ans"); });
         if (wrong.length < 2) err(u, w, "needs at least two extra tiles");
         wrong.forEach(([c]) => { if (it.ans.includes(c)) err(u, w, `extra tile “${c}” is also in the answer`); });
         if (new Set(wrong.map(x => x[0])).size !== wrong.length) err(u, w, "duplicate extra tiles");
