@@ -13,7 +13,32 @@ This is the Hindi app's code with its content, book, signing key and Hindi-only 
 
 ## Work still to do (see FRAMEWORK.md, groups 2 and 3)
 
-1. Pick the book, convert it to text/PDF for reading, and record its unit start pages here.
+1. ~~Pick the book~~ Done: *Complete Romanian* (Teach Yourself), Dennis Deletant and Yvonne Alexandrescu, John Murray Press, 2012 (Kindle azw3, no DRM). Files, all git-ignored: `book/complete-romanian.azw3` (the original), `book/extracted/` (unpacked EPUB with images) and `book/text/partNNNN.txt` (plain text, one file per chapter, `book/text/ALL.txt` joins them). Regenerate with `tools/book-text.py` (needs `python3 -m venv .venv-book && .venv-book/bin/pip install mobi`). The book is reflowable, so there are **no page numbers**: units are cited by chapter file. The text is normalised to ș ț ă (the book prints cedilla ş ţ and caron ǎ); expect small typos from the book itself.
+
+   | Unit | Title | File |
+   | --- | --- | --- |
+   | 1 | Bună ziua (Hello) | `part0006` |
+   | 2 | Punând întrebări (Asking) | `part0007` |
+   | 3 | Să ne prezentăm (Talking about yourself) | `part0008` |
+   | 4 | Cum să ajung la (Asking the way) | `part0009` |
+   | 5 | Cât e ceasul? (What is the time?) | `part0010` |
+   | 6 | Recapitulare (Revision) | `part0011` |
+   | 7 | Căutând cameră la hotel (Finding somewhere to stay) | `part0012` |
+   | 8 | Planuri de viitor (Planning ahead) | `part0013` |
+   | 9 | Ce s-a întâmplat? (What has happened?) | `part0014` |
+   | 10 | Aceasta este a mea (This is mine) | `part0015` |
+   | 11 | Lucram (I was working) | `part0016` |
+   | 12 | Dacă aș fi, aș … (If I could, I would …) | `part0017` |
+   | 13 | Recapitulare (Revision) | `part0018` |
+   | 14 | Obiectele personale (People's belongings) | `part0019` |
+   | 15 | Descriind oameni și obiecte | `part0020` |
+   | 16 | Cum să comanzi (Being authoritative) | `part0021` |
+   | 17 | Să intrăm în amănunte (Getting down to details) | `part0022` |
+   | 18 | Rezultate (Results) | `part0023` |
+   | 19 | Orientare în spațiu (Position) | `part0024` |
+   | 20 | Recapitulare (Revision) | `part0025` |
+
+   Back matter: key to the exercises `part0027`, verb tables `part0028`, grammatical terms `part0029`, Romanian–English vocabulary `part0030`, English–Romanian `part0031`, grammar index `part0032`. Each unit runs: "In this unit you will learn", Before you start, Key words and phrases (QUICK VOCAB), Grammar and pronunciation, Dialogue, Exercises, Test yourself. Unit 1 also holds the Romanian sounds section. The units are the book's chapters, so "unit N" in this project is chapter N, revision chapters included (6, 13, 20: decide whether those become test-only units).
 2. ~~Language config~~ Done: `content/language.json` (flags, locale, punctuation, labels), `src/lang.js`, `tools/lib.js`. See "Marking Romanian text" in `content/SCHEMA.md`. Romanian text is marked, not inferred: plain fields are Romanian, English prose wraps Romanian words in `«…»`, every mc item sets `tl`.
 3. ~~Marking strings~~ Done, as above.
 4. Replace the glyph/stroke/pen pipeline (`tools/glyphs.js`, `tools/strokes.js`, `src/draw.js`) with something suited to Latin script, for example colouring ă â î ș ț and sound groups, or drop it at first.
