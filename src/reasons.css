@@ -1,0 +1,25 @@
+/* reason check (src/reasons.js): pick every reason that applies, then see which do */
+.rq{background:var(--card);border:1px solid var(--line);border-left:4px solid;border-radius:12px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.rq.rq-bad{border-left-color:var(--bad)} .rq.rq-bad h3{color:var(--bad)}
+.rq.rq-ok{border-left-color:var(--info)} .rq.rq-ok h3{color:var(--info)}
+.rq h3{margin:0;font-size:16px;font-weight:700;line-height:1.5}
+.rq .note{margin:-6px 0 0}
+.rq-opts{display:flex;flex-direction:column;gap:8px}
+.rq-opt{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;font:inherit;line-height:1.5;cursor:pointer}
+.rq-opt kbd{font:600 12px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.rq-box{width:18px;height:18px;border:2px solid var(--muted);border-radius:5px;align-self:center;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;line-height:1}
+.rq-opt[aria-pressed="true"]{border-color:var(--accent)}
+.rq-opt[aria-pressed="true"] .rq-box{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.rq-opt[aria-pressed="true"] .rq-box::after{content:"✓"}
+.rq-opt:disabled{cursor:default}
+.rq-tag{grid-column:3;font-size:13px;font-weight:700}
+.rq-opt.hit{border-color:var(--good);background:var(--good-bg)} .rq-opt.hit .rq-tag{color:var(--good)}
+.rq-opt.hit .rq-box{background:var(--good);border-color:var(--good)}
+.rq-opt.miss{border-color:var(--bad);background:var(--bad-bg)} .rq-opt.miss .rq-tag{color:var(--bad)}
+.rq-opt.miss .rq-box{background:var(--bad);border-color:var(--bad)}
+.rq-opt.lost{border-color:var(--good);border-style:dashed} .rq-opt.lost .rq-tag{color:var(--good)}
+.rq-opt.fine{opacity:.6} .rq-opt.fine .rq-tag{color:var(--muted);font-weight:600}
+.rq-row{display:flex;gap:10px;flex-wrap:wrap}
+.rq-row .go{font-size:15px;padding:10px 18px}
+.rq-sum{margin:0;font-weight:700}
+@media (max-width:640px){ .rq-opt kbd{display:none} .rq-opt{grid-template-columns:auto 1fr} .rq-tag{grid-column:2} .rq-row .go{flex:1} }

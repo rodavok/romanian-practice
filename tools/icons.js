@@ -1,0 +1,116 @@
+"use strict";
+// Writes the app icon: हि (drawn from the bundled Noto font, so no font is needed to view it) in white on a glossy
+// marigold → rose → violet gradient, with a soft shadow, a glass highlight across the top and two sparkles.
+//   src/icons/icon.svg, icon-192.png, icon-512.png   rounded tile with clear corners ("any" purpose, favicon)
+//   src/icons/icon-maskable-512.png, apple-touch-icon.png   full-bleed square (the platform cuts its own shape)
+//   android/res/drawable/ic_launcher_background.xml   the gradient and highlight (adaptive-icon background)
+//   android/res/drawable/ic_launcher_foreground.xml   the glyph with its shadow and sparkles
+//   android/res/drawable/ic_launcher_monochrome.xml   the glyph alone, for themed (monochrome) icons
+//   android/res/drawable/ic_notify.xml   the glyph alone at 24dp, filling the square: the status-bar icon for reminders
+// The PNGs are committed so tools/build.js doesn't need a browser.
+// Usage: node tools/icons.js [--android-only]   (needs `npm install` for harfbuzzjs, and chromium on the PATH for the PNGs)
+const fs = require("fs"), path = require("path"), os = require("os"), {execFileSync} = require("child_process");
+const {ROOT} = require("./lib");
+const FONT = path.join(ROOT, "tools/fonts/NotoSansDevanagari-Regular.ttf");
+const OUT = path.join(ROOT, "src/icons");
+const TEXT = "हि", STROKE = 36; // a stroke round the outline makes the Regular weight bold
+// background: a radial glow from the bottom-left corner, marigold through rose to violet
+const STOPS = [[0, "#ffd45c"], [0.2, "#ff8f3a"], [0.47, "#f43f7d"], [0.74, "#a83ce0"], [1, "#5a35b5"]];
+const SHADOW = "#3a0b5e";
+
+async function main(){
+  const hb = await import("harfbuzzjs");
+  const buf = fs.readFileSync(FONT);
+  const font = new hb.Font(new hb.Face(new hb.Blob(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))));
+  const b = new hb.Buffer(); b.addText(TEXT); b.guessSegmentProperties(); hb.shape(font, b);
+  const inf = b.getGlyphInfos(), pos = b.getGlyphPositions();
+  // Lay the glyphs out in font units (y up), and find their outline box.
+  let x = 0; const glyphs = [], pts = [];
+  inf.forEach((g, i) => {
+    const d = font.glyphToPath(g.codepoint), dx = x + pos[i].xOffset, dy = pos[i].yOffset;
+    glyphs.push({d, dx, dy});
+    for (const m of d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)) pts.push([+m[1] + dx, +m[2] + dy]);
+    x += pos[i].xAdvance;
+  });
+  const [x0, y0, x1, y1] = [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
+  // a four-pointed sparkle centred on (cx, cy) with arm length r
+  const star = (cx, cy, r) => { const w = r * 0.22; return `M${cx} ${cy - r}Q${cx + w} ${cy - w} ${cx + r} ${cy}Q${cx + w} ${cy + w} ${cx} ${cy + r}Q${cx - w} ${cy + w} ${cx - r} ${cy}Q${cx - w} ${cy - w} ${cx} ${cy - r}Z`; };
+
+  // ---- SVG, 512 square. Maskable icons may be cut to a circle of radius 0.4 × size: the glyph's box and the
+  // sparkles stay inside it.
+  const S = 512, box = 0.56 * S, k = Math.min(box / (x1 - x0), box / (y1 - y0));
+  const tx = (S - k * (x1 - x0)) / 2 - k * x0, ty = (S + k * (y1 - y0)) / 2 + k * y0 + 6;
+  const glyphG = attrs => `<g ${attrs} stroke-width="${STROKE}" stroke-linejoin="round" transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)} ${(-k).toFixed(5)})">${glyphs.map(g => `<path transform="translate(${g.dx} ${g.dy})" d="${g.d}"/>`).join("")}</g>`;
+  const svg = rounded => {
+    const R = rounded ? 0.225 * S : 0, clip = rounded ? ` clip-path="url(#tile)"` : "";
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}"><defs>` +
+      `<radialGradient id="bg" cx="0.12" cy="1.02" r="1.3">${STOPS.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</radialGradient>` +
+      `<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".36"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>` +
+      `<radialGradient id="shine" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff1f7"/></linearGradient>` +
+      `<filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>` +
+      `<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>` +
+      (rounded ? `<clipPath id="tile"><rect width="${S}" height="${S}" rx="${R}"/></clipPath>` : "") +
+      `</defs><g${clip}>` +
+      `<rect width="${S}" height="${S}" fill="url(#bg)"/>` +
+      // soft bloom behind the glyph, then its shadow, then the glyph
+      `<circle cx="${S / 2}" cy="${S * 0.47}" r="${S * 0.3}" fill="url(#shine)" opacity=".22"/>` +
+      `<g transform="translate(0 12)" opacity=".5" filter="url(#drop)">${glyphG(`fill="${SHADOW}" stroke="${SHADOW}"`)}</g>` +
+      glyphG(`fill="url(#ink)" stroke="url(#ink)"`) +
+      // glass highlight over the top: a band that curves down at the middle
+      `<path d="M0 0H${S}V${S * 0.36}C${S * 0.7} ${S * 0.47} ${S * 0.3} ${S * 0.47} 0 ${S * 0.36}Z" fill="url(#gloss)"/>` +
+      // sparkles, each with a blurred halo
+      `<path d="${star(372, 146, 40)}" fill="#fff" filter="url(#glow)" opacity=".9"/><path d="${star(372, 146, 34)}" fill="#fff"/>` +
+      `<path d="${star(134, 378, 22)}" fill="#fff" filter="url(#glow)" opacity=".8"/><path d="${star(134, 378, 18)}" fill="#fff" opacity=".95"/>` +
+      (rounded ? `<rect x="3" y="3" width="${S - 6}" height="${S - 6}" rx="${R - 3}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="6"/>` : "") +
+      `</g></svg>\n`;
+  };
+  fs.mkdirSync(OUT, {recursive: true});
+  fs.writeFileSync(path.join(OUT, "icon.svg"), svg(true));
+  console.log("src/icons/icon.svg");
+
+  // ---- Android adaptive icon (108 × 108 viewport; launchers show the middle 72 and may cut it to a 66-wide
+  // circle), as VectorDrawables: font outlines are valid pathData, so they are sharp at every density.
+  const V = 108, vk = Math.min(0.44 * V / (x1 - x0), 0.44 * V / (y1 - y0));
+  const vtx = (V - vk * (x1 - x0)) / 2 - vk * x0, vty = (V + vk * (y1 - y0)) / 2 + vk * y0 + 1;
+  const NS = `xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"`;
+  const vector = (body, note) => `<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/icons.js: ${note} -->\n` +
+    `<vector ${NS} android:width="108dp" android:height="108dp" android:viewportWidth="${V}" android:viewportHeight="${V}">\n${body}</vector>\n`;
+  const vGlyph = (fill, alpha, dy) => `  <group android:translateX="${vtx.toFixed(3)}" android:translateY="${(vty + dy).toFixed(3)}" android:scaleX="${vk.toFixed(6)}" android:scaleY="${(-vk).toFixed(6)}">\n` +
+    glyphs.map(g => `    <group android:translateX="${g.dx}" android:translateY="${g.dy}">\n      <path android:fillColor="${fill}" android:strokeColor="${fill}" android:fillAlpha="${alpha}" android:strokeAlpha="${alpha}" android:strokeWidth="${STROKE}" android:strokeLineJoin="round"\n        android:pathData="${g.d}"/>\n    </group>`).join("\n") + `\n  </group>\n`;
+  const grad = (attrs, items) => `    <aapt:attr name="android:fillColor">\n      <gradient ${attrs}>\n${items.map(([o, c]) => `        <item android:offset="${o}" android:color="${c}"/>`).join("\n")}\n      </gradient>\n    </aapt:attr>\n`;
+  const bg = vector(
+    `  <path android:pathData="M0,0h${V}v${V}h-${V}z">\n` + grad(`android:type="radial" android:centerX="${0.12 * V}" android:centerY="${1.02 * V}" android:gradientRadius="${1.3 * V}"`, STOPS) + `  </path>\n` +
+    `  <path android:pathData="M54,50m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0">\n` + grad(`android:type="radial" android:centerX="54" android:centerY="50" android:gradientRadius="34"`, [[0, "#38FFFFFF"], [1, "#00FFFFFF"]]) + `  </path>\n` +
+    `  <path android:pathData="M0,0H${V}V${0.4 * V}C${0.68 * V},${0.5 * V} ${0.32 * V},${0.5 * V} 0,${0.4 * V}Z">\n` + grad(`android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="${0.5 * V}"`, [[0, "#5CFFFFFF"], [1, "#0AFFFFFF"]]) + `  </path>\n`,
+    "the gradient and glass highlight behind हि.");
+  const vStar = (cx, cy, r, a) => `  <path android:fillColor="#FFFFFF" android:fillAlpha="${a}" android:pathData="${star(cx, cy, r)}"/>\n`;
+  const fg = vector(vGlyph(SHADOW, 0.35, 1.6) + vGlyph("#FFFFFF", 1, 0) + vStar(72, 36, 6, 1) + vStar(36, 74, 3.4, 0.9), "हि from Noto Sans Devanagari, with a shadow and sparkles.");
+  const mono = vector(vGlyph("#FFFFFF", 1, 0), "हि alone, for themed icons.");
+  // status-bar icon: Android draws it as a silhouette from the alpha alone, so only the glyph, as large as it fits
+  const N = 24, nk = Math.min(0.8 * N / (x1 - x0), 0.8 * N / (y1 - y0));
+  const ntx = (N - nk * (x1 - x0)) / 2 - nk * x0, nty = (N + nk * (y1 - y0)) / 2 + nk * y0;
+  const notify = `<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/icons.js: हि alone, the status-bar icon for reminders. -->\n` +
+    `<vector ${NS} android:width="24dp" android:height="24dp" android:viewportWidth="${N}" android:viewportHeight="${N}">\n` +
+    `  <group android:translateX="${ntx.toFixed(3)}" android:translateY="${nty.toFixed(3)}" android:scaleX="${nk.toFixed(6)}" android:scaleY="${(-nk).toFixed(6)}">\n` +
+    glyphs.map(g => `    <group android:translateX="${g.dx}" android:translateY="${g.dy}">\n      <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="${STROKE}" android:strokeLineJoin="round"\n        android:pathData="${g.d}"/>\n    </group>`).join("\n") + `\n  </group>\n</vector>\n`;
+  const vdir = path.join(ROOT, "android/res/drawable");
+  fs.mkdirSync(vdir, {recursive: true});
+  for (const [f, s] of [["ic_launcher_background.xml", bg], ["ic_launcher_foreground.xml", fg], ["ic_launcher_monochrome.xml", mono], ["ic_notify.xml", notify]]){
+    fs.writeFileSync(path.join(vdir, f), s); console.log("android/res/drawable/" + f);
+  }
+  if (process.argv.includes("--android-only")) return;
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "hindi-icons-"));
+  try {
+    for (const [name, n, rounded] of [["icon-192.png", 192, true], ["icon-512.png", 512, true], ["icon-maskable-512.png", 512, false], ["apple-touch-icon.png", 180, false]]){
+      const page = path.join(tmp, `${name}.html`);
+      fs.writeFileSync(page, `<!doctype html><style>html,body{margin:0;overflow:hidden;background:transparent}svg{display:block;width:${n}px;height:${n}px}</style>${svg(rounded)}`);
+      execFileSync("chromium", ["--headless", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000", `--user-data-dir=${path.join(tmp, "prof")}`,
+        `--window-size=${n},${n}`, `--screenshot=${path.join(tmp, name)}`, "file://" + page], {stdio: "pipe", env: {...process.env, TMPDIR: "/tmp"}}); // a long TMPDIR makes Chromium's socket path too long
+      fs.copyFileSync(path.join(tmp, name), path.join(OUT, name));
+      console.log(`src/icons/${name}`);
+    }
+  } finally { fs.rmSync(tmp, {recursive: true, force: true}); }
+}
+main().catch(e => { console.error(e.stderr ? String(e.stderr) : e); process.exit(1); });

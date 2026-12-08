@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/icons.js: हि from Noto Sans Devanagari, with a shadow and sparkles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="35.573" android:translateY="73.859" android:scaleX="0.045780" android:scaleY="-0.045780">
+    <group android:translateX="0" android:translateY="0">
+      <path android:fillColor="#3a0b5e" android:strokeColor="#3a0b5e" android:fillAlpha="0.35" android:strokeAlpha="0.35" android:strokeWidth="36" android:strokeLineJoin="round"
+        android:pathData="M89,551L0,551L0,622L80,622Q68,644 60.5,669Q53,694 53,724Q53,802 111,849Q169,896 266,896Q407,896 516,819.5Q625,743 704,615L620,615Q467,824 283,824Q213,824 173.5,794.5Q134,765 134,714Q134,684 143.5,661.5Q153,639 165,622L273,622L273,551L170,551L170,0L89,0L89,551Z"/>
+    </group>
+    <group android:translateX="259" android:translateY="0">
+      <path android:fillColor="#3a0b5e" android:strokeColor="#3a0b5e" android:fillAlpha="0.35" android:strokeAlpha="0.35" android:strokeWidth="36" android:strokeLineJoin="round"
+        android:pathData="M321,69Q357,80 380,98Q403,116 403,148Q403,186 374,207.5Q345,229 280,229Q211,229 174.5,200.5Q138,172 138,124Q138,93 149.5,64Q161,35 196.5,-0.5Q232,-36 302,-89L248,-142Q157,-71 107.5,-9Q58,53 58,130Q58,168 73.5,197.5Q89,227 115,248Q96,266 82.5,292Q69,318 69,352Q69,380 79,400Q89,420 106,433Q129,450 158.5,457.5Q188,465 229,465L361,465L361,551L0,551L0,622L546,622L546,551L442,551L442,394L230,394Q199,394 186,391Q173,388 164,381Q149,369 149,347Q149,327 159,311.5Q169,296 183,284Q230,300 284,300Q353,300 396.5,279Q440,258 460.5,224.5Q481,191 481,153Q481,95 447,57Q413,19 348,2L321,69Z"/>
+    </group>
+  </group>
+  <group android:translateX="35.573" android:translateY="72.259" android:scaleX="0.045780" android:scaleY="-0.045780">
+    <group android:translateX="0" android:translateY="0">
+      <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:fillAlpha="1" android:strokeAlpha="1" android:strokeWidth="36" android:strokeLineJoin="round"
+        android:pathData="M89,551L0,551L0,622L80,622Q68,644 60.5,669Q53,694 53,724Q53,802 111,849Q169,896 266,896Q407,896 516,819.5Q625,743 704,615L620,615Q467,824 283,824Q213,824 173.5,794.5Q134,765 134,714Q134,684 143.5,661.5Q153,639 165,622L273,622L273,551L170,551L170,0L89,0L89,551Z"/>
+    </group>
+    <group android:translateX="259" android:translateY="0">
+      <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:fillAlpha="1" android:strokeAlpha="1" android:strokeWidth="36" android:strokeLineJoin="round"
+        android:pathData="M321,69Q357,80 380,98Q403,116 403,148Q403,186 374,207.5Q345,229 280,229Q211,229 174.5,200.5Q138,172 138,124Q138,93 149.5,64Q161,35 196.5,-0.5Q232,-36 302,-89L248,-142Q157,-71 107.5,-9Q58,53 58,130Q58,168 73.5,197.5Q89,227 115,248Q96,266 82.5,292Q69,318 69,352Q69,380 79,400Q89,420 106,433Q129,450 158.5,457.5Q188,465 229,465L361,465L361,551L0,551L0,622L546,622L546,551L442,551L442,394L230,394Q199,394 186,391Q173,388 164,381Q149,369 149,347Q149,327 159,311.5Q169,296 183,284Q230,300 284,300Q353,300 396.5,279Q440,258 460.5,224.5Q481,191 481,153Q481,95 447,57Q413,19 348,2L321,69Z"/>
+    </group>
+  </group>
+  <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M72 30Q73.32 34.68 78 36Q73.32 37.32 72 42Q70.68 37.32 66 36Q70.68 34.68 72 30Z"/>
+  <path android:fillColor="#FFFFFF" android:fillAlpha="0.9" android:pathData="M36 70.6Q36.748 73.252 39.4 74Q36.748 74.748 36 77.4Q35.252 74.748 32.6 74Q35.252 73.252 36 70.6Z"/>
+</vector>

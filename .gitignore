@@ -1,0 +1,24 @@
+*.pdf
+*.azw3
+*.epub
+*.mobi
+book/
+pages/
+dist/
+android/keystore/
+node_modules/
+.env
+
+# local environment and tool config
+.bash_profile
+.bashrc
+.profile
+.zprofile
+.zshrc
+.gitconfig
+.gitmodules
+.ripgreprc
+.mcp.json
+.idea
+.vscode
+.claude/

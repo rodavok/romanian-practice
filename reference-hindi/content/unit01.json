@@ -1,0 +1,2427 @@
+{
+ "id": "unit1",
+ "n": 1,
+ "title": "I am Pratap",
+ "titleHi": "मैं · तुम · आप",
+ "scope": "Pronouns, the verb “to be”, yes/no questions, noun plurals, adjective agreement",
+ "pages": "book 2–13",
+ "skills": {
+  "be": "Verb “to be”",
+  "plural": "Plurals",
+  "adj": "Adjective agreement",
+  "build": "Sentence building",
+  "usage": "Usage and word order",
+  "read": "Reading passages"
+ },
+ "vocab": [
+  {
+   "hi": "नमस्ते",
+   "en": "hello",
+   "c": "x"
+  },
+  {
+   "hi": "शुक्रिया",
+   "en": "thank you",
+   "c": "x"
+  },
+  {
+   "hi": "जी हाँ",
+   "en": "yes",
+   "c": "x"
+  },
+  {
+   "hi": "जी नहीं",
+   "en": "no",
+   "c": "x"
+  },
+  {
+   "hi": "मैं",
+   "en": "I",
+   "c": "p"
+  },
+  {
+   "hi": "हम",
+   "en": "we",
+   "c": "p"
+  },
+  {
+   "hi": "तुम",
+   "en": "you (familiar)",
+   "c": "p"
+  },
+  {
+   "hi": "आप",
+   "en": "you (formal)",
+   "c": "p"
+  },
+  {
+   "hi": "यह",
+   "en": "this",
+   "c": "p"
+  },
+  {
+   "hi": "वह",
+   "en": "that",
+   "c": "p"
+  },
+  {
+   "hi": "लड़का",
+   "en": "boy",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "लड़की",
+   "en": "girl",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "आदमी",
+   "en": "man",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "लोग",
+   "en": "people",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "बच्चा",
+   "en": "child",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "दादी",
+   "en": "grandmother",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "पिता",
+   "en": "father",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "माता",
+   "en": "mother",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "कमरा",
+   "en": "room",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "मकान",
+   "en": "house",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "बग़ीचा",
+   "en": "garden",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "गाड़ी",
+   "en": "car",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "साइकिल",
+   "en": "bicycle",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "अलमारी",
+   "en": "cupboard",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "मेज़",
+   "en": "table",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "कुरसी",
+   "en": "chair",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "पंखा",
+   "en": "fan",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "खिड़की",
+   "en": "window",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "पलंग",
+   "en": "bed",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "पत्थर",
+   "en": "stone",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "चिड़िया",
+   "en": "bird",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "बड़ा",
+   "en": "big",
+   "c": "a"
+  },
+  {
+   "hi": "छोटा",
+   "en": "small",
+   "c": "a"
+  },
+  {
+   "hi": "अच्छा",
+   "en": "good",
+   "c": "a"
+  },
+  {
+   "hi": "पुराना",
+   "en": "old (of things)",
+   "c": "a"
+  },
+  {
+   "hi": "बूढ़ा",
+   "en": "elderly",
+   "c": "a"
+  },
+  {
+   "hi": "दूसरा",
+   "en": "other",
+   "c": "a"
+  },
+  {
+   "hi": "ख़ाली",
+   "en": "empty",
+   "c": "a"
+  },
+  {
+   "hi": "साफ़",
+   "en": "clean",
+   "c": "a"
+  },
+  {
+   "hi": "सुन्दर",
+   "en": "beautiful",
+   "c": "a"
+  },
+  {
+   "hi": "लाल",
+   "en": "red",
+   "c": "a"
+  },
+  {
+   "hi": "सफ़ेद",
+   "en": "white",
+   "c": "a"
+  },
+  {
+   "hi": "हवादार",
+   "en": "airy",
+   "c": "a"
+  },
+  {
+   "hi": "ठीक",
+   "en": "all right",
+   "c": "a"
+  },
+  {
+   "hi": "बहुत",
+   "en": "very",
+   "c": "x"
+  },
+  {
+   "hi": "काफ़ी",
+   "en": "quite",
+   "c": "x"
+  },
+  {
+   "hi": "सिर्फ़",
+   "en": "only",
+   "c": "x"
+  },
+  {
+   "hi": "दोनों",
+   "en": "both",
+   "c": "x"
+  },
+  {
+   "hi": "और",
+   "en": "and",
+   "c": "x"
+  },
+  {
+   "hi": "लेकिन",
+   "en": "but",
+   "c": "x"
+  },
+  {
+   "hi": "यहाँ",
+   "en": "here",
+   "c": "x"
+  },
+  {
+   "hi": "एक",
+   "en": "one",
+   "c": "x"
+  },
+  {
+   "hi": "दो",
+   "en": "two",
+   "c": "x"
+  },
+  {
+   "hi": "तीन",
+   "en": "three",
+   "c": "x"
+  },
+  {
+   "hi": "ज़रूर",
+   "en": "of course",
+   "c": "x"
+  }
+ ],
+ "gloss": {
+  "क्या": "marks a yes/no question, so no English word lines up with it",
+  "जी": "adds respect and is not translated"
+ },
+ "lessons": [
+  {
+   "id": "be",
+   "title": "हूँ, हो, है or हैं?",
+   "desc": "Pick the right form of “to be”",
+   "skill": "be",
+   "items": [
+    {
+     "id": "be:0",
+     "t": "mc",
+     "q": "Fill the gap: “I am American.”",
+     "hi": "मैं अमरीकन ___ ।",
+     "say": "मैं अमरीकन हूँ ।",
+     "en": "I[0] am[2] American[1].",
+     "a": "हूँ",
+     "wrong": [
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). मैं always takes हूँ."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. मैं always takes हूँ."
+      ],
+      [
+       "हैं",
+       "हैं goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. मैं always takes हूँ."
+      ],
+      [
+       "था",
+       "था means “was” or “were”: “I was American”. The sentence says what is true now."
+      ],
+      [
+       "हूँगा",
+       "हूँगा means “will be”: “I will be American”. The sentence says what is true now."
+      ]
+     ],
+     "why": "मैं always takes हूँ."
+    },
+    {
+     "id": "be:1",
+     "t": "mc",
+     "q": "Fill the gap: “Are you OK?”",
+     "hi": "तुम ठीक ___ ?",
+     "say": "तुम ठीक हो ?",
+     "en": "Are[2] you[0] OK[1]?",
+     "a": "हो",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). तुम takes हो."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. तुम takes हो."
+      ],
+      [
+       "हैं",
+       "हैं goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. तुम takes हो."
+      ],
+      [
+       "थे",
+       "थे means “was” or “were”: “Were you OK?”. The sentence says what is true now."
+      ],
+      [
+       "होगे",
+       "होगे means “will be”: “Will you be OK?”. The sentence says what is true now."
+      ]
+     ],
+     "why": "तुम takes हो."
+    },
+    {
+     "id": "be:2",
+     "t": "mc",
+     "q": "Fill the gap: “This room is clean.”",
+     "hi": "यह कमरा साफ़ ___ ।",
+     "say": "यह कमरा साफ़ है ।",
+     "en": "This[0] room[1] is[3] clean[2].",
+     "a": "है",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). The subject is one thing, so it takes है."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). The subject is one thing, so it takes है."
+      ],
+      [
+       "हैं",
+       "हैं goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. The subject is one thing, so it takes है."
+      ],
+      [
+       "था",
+       "था means “was” or “were”: “This room was clean”. The sentence says what is true now."
+      ],
+      [
+       "होगा",
+       "होगा means “will be”: “This room will be clean”. The sentence says what is true now."
+      ]
+     ],
+     "why": "The subject is one thing, so it takes है."
+    },
+    {
+     "id": "be:3",
+     "t": "mc",
+     "q": "Fill the gap: “We are Panjabi.”",
+     "hi": "हम पंजाबी ___ ।",
+     "say": "हम पंजाबी हैं ।",
+     "en": "We[0] are[2] Panjabi[1].",
+     "a": "हैं",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). हम takes हैं."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). हम takes हैं."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. हम takes हैं."
+      ],
+      [
+       "थे",
+       "थे means “was” or “were”: “We were Panjabi”. The sentence says what is true now."
+      ],
+      [
+       "होंगे",
+       "होंगे means “will be”: “We will be Panjabi”. The sentence says what is true now."
+      ]
+     ],
+     "why": "हम takes हैं."
+    },
+    {
+     "id": "be:4",
+     "t": "mc",
+     "q": "Fill the gap: “Are you German?”",
+     "hi": "क्या आप जर्मन ___ ?",
+     "say": "क्या आप जर्मन हैं ?",
+     "en": "Are[3] you[1] German[2]?",
+     "a": "हैं",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). आप is grammatically plural, so it takes हैं."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). आप is grammatically plural, so it takes हैं."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. आप is grammatically plural, so it takes हैं."
+      ],
+      [
+       "थे",
+       "थे means “was” or “were”: “Were you German?”. The sentence says what is true now."
+      ],
+      [
+       "होंगे",
+       "होंगे means “will be”: “Will you be German?”. The sentence says what is true now."
+      ]
+     ],
+     "why": "आप is grammatically plural, so it takes हैं."
+    },
+    {
+     "id": "be:5",
+     "t": "mc",
+     "q": "Fill the gap: “Those boys are Russian.”",
+     "hi": "वे लड़के रूसी ___ ।",
+     "say": "वे लड़के रूसी हैं ।",
+     "en": "Those[0] boys[1] are[3] Russian[2].",
+     "a": "हैं",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). The subject is plural, so it takes हैं."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). The subject is plural, so it takes हैं."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. The subject is plural, so it takes हैं."
+      ],
+      [
+       "थे",
+       "थे means “was” or “were”: “Those boys were Russian”. The sentence says what is true now."
+      ],
+      [
+       "होंगे",
+       "होंगे means “will be”: “Those boys will be Russian”. The sentence says what is true now."
+      ]
+     ],
+     "why": "The subject is plural, so it takes हैं."
+    },
+    {
+     "id": "be:6",
+     "t": "mc",
+     "q": "Fill the gap: “You are a good girl.”",
+     "hi": "तू अच्छी लड़की ___ ।",
+     "say": "तू अच्छी लड़की है ।",
+     "en": "You[0] are[3] a good[1] girl[2].",
+     "a": "है",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). तू takes है, like यह and वह."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). तू takes है, like यह and वह."
+      ],
+      [
+       "हैं",
+       "हैं goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. तू takes है, like यह and वह."
+      ],
+      [
+       "थी",
+       "थी means “was” or “were”: “You were a good girl”. The sentence says what is true now."
+      ],
+      [
+       "होगी",
+       "होगी means “will be”: “You will be a good girl”. The sentence says what is true now."
+      ]
+     ],
+     "why": "तू takes है, like यह and वह."
+    },
+    {
+     "id": "be:7",
+     "t": "mc",
+     "q": "Fill the gap: “Both chairs are old.”",
+     "hi": "दोनों कुरसियाँ पुरानी ___ ।",
+     "say": "दोनों कुरसियाँ पुरानी हैं ।",
+     "en": "Both[0] chairs[1] are[3] old[2].",
+     "a": "हैं",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). The subject is plural, so it takes हैं."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). The subject is plural, so it takes हैं."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. The subject is plural, so it takes हैं."
+      ],
+      [
+       "थीं",
+       "थीं means “was” or “were”: “Both chairs were old”. The sentence says what is true now."
+      ],
+      [
+       "होंगी",
+       "होंगी means “will be”: “Both chairs will be old”. The sentence says what is true now."
+      ]
+     ],
+     "why": "The subject is plural, so it takes हैं."
+    },
+    {
+     "id": "be:8",
+     "t": "mc",
+     "q": "Fill the gap: “That car is white.”",
+     "hi": "वह गाड़ी सफ़ेद ___ ।",
+     "say": "वह गाड़ी सफ़ेद है ।",
+     "en": "That[0] car[1] is[3] white[2].",
+     "a": "है",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). The subject is one thing, so it takes है."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). The subject is one thing, so it takes है."
+      ],
+      [
+       "हैं",
+       "हैं goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. The subject is one thing, so it takes है."
+      ],
+      [
+       "थी",
+       "थी means “was” or “were”: “That car was white”. The sentence says what is true now."
+      ],
+      [
+       "होगी",
+       "होगी means “will be”: “That car will be white”. The sentence says what is true now."
+      ]
+     ],
+     "why": "The subject is one thing, so it takes है."
+    },
+    {
+     "id": "be:9",
+     "t": "mc",
+     "q": "Fill the gap: “Are you two Gujarati?”",
+     "hi": "क्या तुम दोनों गुजराती ___ ?",
+     "say": "क्या तुम दोनों गुजराती हो ?",
+     "en": "Are[4] you[1] two[2] Gujarati[3]?",
+     "a": "हो",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). The subject is still तुम, so it takes हो."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. The subject is still तुम, so it takes हो."
+      ],
+      [
+       "हैं",
+       "हैं goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. The subject is still तुम, so it takes हो."
+      ],
+      [
+       "थे",
+       "थे means “was” or “were”: “Were you two Gujarati?”. The sentence says what is true now."
+      ],
+      [
+       "होगे",
+       "होगे means “will be”: “Will you two be Gujarati?”. The sentence says what is true now."
+      ]
+     ],
+     "why": "The subject is still तुम, so it takes हो."
+    },
+    {
+     "id": "be:10",
+     "t": "mc",
+     "q": "Fill the gap: “Grandmother is very nice.”",
+     "hi": "दादी जी बहुत अच्छी ___ ।",
+     "say": "दादी जी बहुत अच्छी हैं ।",
+     "en": "Grandmother[0] is[4] very[2] nice[3].",
+     "a": "हैं",
+     "wrong": [
+      [
+       "हूँ",
+       "हूँ goes only with मैं (I). Respect for a person is shown with the plural verb, हैं."
+      ],
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). Respect for a person is shown with the plural verb, हैं."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. Respect for a person is shown with the plural verb, हैं."
+      ],
+      [
+       "थीं",
+       "थीं means “was” or “were”: “Grandmother was very nice”. The sentence says what is true now."
+      ],
+      [
+       "होंगी",
+       "होंगी means “will be”: “Grandmother will be very nice”. The sentence says what is true now."
+      ]
+     ],
+     "why": "Respect for a person is shown with the plural verb, हैं."
+    },
+    {
+     "id": "be:11",
+     "t": "mc",
+     "q": "Fill the gap: “I am not Russian.”",
+     "hi": "मैं रूसी नहीं ___ ।",
+     "say": "मैं रूसी नहीं हूँ ।",
+     "en": "I[0] am[3] not[2] Russian[1].",
+     "a": "हूँ",
+     "wrong": [
+      [
+       "हो",
+       "हो goes only with तुम (familiar “you”). मैं always takes हूँ."
+      ],
+      [
+       "है",
+       "है goes with one person or thing: यह, वह, तू or a singular noun. मैं always takes हूँ."
+      ],
+      [
+       "हैं",
+       "हैं goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. मैं always takes हूँ."
+      ],
+      [
+       "था",
+       "था means “was” or “were”: “I was not Russian”. The sentence says what is true now."
+      ],
+      [
+       "हूँगा",
+       "हूँगा means “will be”: “I will not be Russian”. The sentence says what is true now."
+      ]
+     ],
+     "why": "मैं always takes हूँ."
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "title": "One and many",
+   "desc": "Noun plurals by gender and ending",
+   "skill": "plural",
+   "items": [
+    {
+     "id": "pl:0",
+     "t": "mc",
+     "q": "Pick the plural of “boy” (masculine)",
+     "hi": "लड़का",
+     "audio": true,
+     "say": "लड़के",
+     "a": "लड़के",
+     "wrong": [
+      [
+       "लड़काएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. लड़का is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "लड़कियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. लड़का is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "लड़का",
+       "लड़का is the singular left as it is, but this noun does change in the plural. लड़का is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "लड़कों",
+       "लड़कों is a special plural form used before words for “in”, “on” and the like. On its own the plural is लड़के."
+      ],
+      [
+       "लड़कें",
+       "Not a word: -ें is a feminine plural ending. लड़का is masculine, so -ा changes to -े."
+      ]
+     ],
+     "why": "लड़का is masculine. Masculine nouns ending in -ा change it to -े."
+    },
+    {
+     "id": "pl:1",
+     "t": "mc",
+     "q": "Pick the plural of “room” (masculine)",
+     "hi": "कमरा",
+     "audio": true,
+     "say": "कमरे",
+     "a": "कमरे",
+     "wrong": [
+      [
+       "कमरा",
+       "कमरा is the singular left as it is, but this noun does change in the plural. कमरा is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "कमराएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. कमरा is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "कमरें",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. कमरा is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "कमरों",
+       "कमरों is a special plural form used before words for “in”, “on” and the like. On its own the plural is कमरे."
+      ],
+      [
+       "कमरियाँ",
+       "Not a word: -ियाँ is a feminine plural ending. कमरा is masculine, so -ा changes to -े."
+      ]
+     ],
+     "why": "कमरा is masculine. Masculine nouns ending in -ा change it to -े."
+    },
+    {
+     "id": "pl:2",
+     "t": "mc",
+     "q": "Pick the plural of “house” (masculine)",
+     "hi": "मकान",
+     "audio": true,
+     "say": "मकान",
+     "a": "मकान",
+     "wrong": [
+      [
+       "मकाने",
+       "The ending -े is how masculine nouns in -ा form their plural. मकान is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+      ],
+      [
+       "मकानें",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. मकान is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+      ],
+      [
+       "मकानियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. मकान is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+      ],
+      [
+       "मकानों",
+       "मकानों is a special plural form used before words for “in”, “on” and the like. On its own the plural is मकान."
+      ],
+      [
+       "मकाना",
+       "Not a word: a masculine noun ending in a consonant does not change in the plural."
+      ]
+     ],
+     "why": "मकान is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+    },
+    {
+     "id": "pl:3",
+     "t": "mc",
+     "q": "Pick the plural of “man” (masculine)",
+     "hi": "आदमी",
+     "audio": true,
+     "say": "आदमी",
+     "a": "आदमी",
+     "wrong": [
+      [
+       "आदमियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. आदमी is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+      ],
+      [
+       "आदमे",
+       "The ending -े is how masculine nouns in -ा form their plural. आदमी is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+      ],
+      [
+       "आदमीएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. आदमी is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+      ],
+      [
+       "आदमियों",
+       "आदमियों is a special plural form used before words for “in”, “on” and the like. On its own the plural is आदमी."
+      ],
+      [
+       "लोग",
+       "लोग means “people”. The plural of आदमी is आदमी."
+      ]
+     ],
+     "why": "आदमी is masculine. Masculine nouns that do not end in -ा stay the same in the plural."
+    },
+    {
+     "id": "pl:4",
+     "t": "mc",
+     "q": "Pick the plural of “girl” (feminine)",
+     "hi": "लड़की",
+     "audio": true,
+     "say": "लड़कियाँ",
+     "a": "लड़कियाँ",
+     "wrong": [
+      [
+       "लड़कीएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. लड़की is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+      ],
+      [
+       "लड़के",
+       "The ending -े is how masculine nouns in -ा form their plural. लड़की is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+      ],
+      [
+       "लड़की",
+       "लड़की is the singular left as it is, but this noun does change in the plural. लड़की is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+      ],
+      [
+       "लड़कियों",
+       "लड़कियों is a special plural form used before words for “in”, “on” and the like. On its own the plural is लड़कियाँ."
+      ],
+      [
+       "लड़कीयाँ",
+       "Not a word: the -ी shortens before the plural ending, -ियाँ: लड़कियाँ."
+      ]
+     ],
+     "why": "लड़की is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+    },
+    {
+     "id": "pl:5",
+     "t": "mc",
+     "q": "Pick the plural of “table” (feminine)",
+     "hi": "मेज़",
+     "audio": true,
+     "say": "मेज़ें",
+     "a": "मेज़ें",
+     "wrong": [
+      [
+       "मेज़",
+       "मेज़ is the singular left as it is, but this noun does change in the plural. मेज़ is feminine. Feminine nouns that do not end in -ी add -ें."
+      ],
+      [
+       "मेज़े",
+       "The ending -े is how masculine nouns in -ा form their plural. मेज़ is feminine. Feminine nouns that do not end in -ी add -ें."
+      ],
+      [
+       "मेज़ियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. मेज़ is feminine. Feminine nouns that do not end in -ी add -ें."
+      ],
+      [
+       "मेज़ों",
+       "मेज़ों is a special plural form used before words for “in”, “on” and the like. On its own the plural is मेज़ें."
+      ],
+      [
+       "मेज़ाएँ",
+       "Not a word: -एँ follows nouns in -ा, as in माताएँ. मेज़ ends in a consonant, so it adds -ें."
+      ]
+     ],
+     "why": "मेज़ is feminine. Feminine nouns that do not end in -ी add -ें."
+    },
+    {
+     "id": "pl:6",
+     "t": "mc",
+     "q": "Pick the plural of “chair” (feminine)",
+     "hi": "कुरसी",
+     "audio": true,
+     "say": "कुरसियाँ",
+     "a": "कुरसियाँ",
+     "wrong": [
+      [
+       "कुरसीएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. कुरसी is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+      ],
+      [
+       "कुरसे",
+       "The ending -े is how masculine nouns in -ा form their plural. कुरसी is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+      ],
+      [
+       "कुरसी",
+       "कुरसी is the singular left as it is, but this noun does change in the plural. कुरसी is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+      ],
+      [
+       "कुरसियों",
+       "कुरसियों is a special plural form used before words for “in”, “on” and the like. On its own the plural is कुरसियाँ."
+      ],
+      [
+       "कुरसीयाँ",
+       "Not a word: the -ी shortens before the plural ending, -ियाँ: कुरसियाँ."
+      ]
+     ],
+     "why": "कुरसी is feminine. Feminine nouns ending in -ी change it to -ियाँ."
+    },
+    {
+     "id": "pl:7",
+     "t": "mc",
+     "q": "Pick the plural of “fan” (masculine)",
+     "hi": "पंखा",
+     "audio": true,
+     "say": "पंखे",
+     "a": "पंखे",
+     "wrong": [
+      [
+       "पंखाएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. पंखा is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "पंखियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. पंखा is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "पंखा",
+       "पंखा is the singular left as it is, but this noun does change in the plural. पंखा is masculine. Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "पंखों",
+       "पंखों is a special plural form used before words for “in”, “on” and the like. On its own the plural is पंखे."
+      ],
+      [
+       "पंखें",
+       "Not a word: -ें is a feminine plural ending. पंखा is masculine, so -ा changes to -े."
+      ]
+     ],
+     "why": "पंखा is masculine. Masculine nouns ending in -ा change it to -े."
+    },
+    {
+     "id": "pl:8",
+     "t": "mc",
+     "q": "Pick the plural of “mother” (feminine)",
+     "hi": "माता",
+     "audio": true,
+     "say": "माताएँ",
+     "a": "माताएँ",
+     "wrong": [
+      [
+       "माते",
+       "The ending -े is how masculine nouns in -ा form their plural. माता is feminine. Feminine nouns that do not end in -ी add -ें, which after -ा is written -एँ: माताएँ."
+      ],
+      [
+       "मातियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. माता is feminine. Feminine nouns that do not end in -ी add -ें, which after -ा is written -एँ: माताएँ."
+      ],
+      [
+       "माता",
+       "माता is the singular left as it is, but this noun does change in the plural. माता is feminine. Feminine nouns that do not end in -ी add -ें, which after -ा is written -एँ: माताएँ."
+      ],
+      [
+       "माताओं",
+       "माताओं is a special plural form used before words for “in”, “on” and the like. On its own the plural is माताएँ."
+      ],
+      [
+       "मातें",
+       "Not a word: a feminine noun in -ा keeps the -ा and adds -एँ: माताएँ."
+      ]
+     ],
+     "why": "माता is feminine. Feminine nouns that do not end in -ी add -ें, which after -ा is written -एँ: माताएँ."
+    },
+    {
+     "id": "pl:9",
+     "t": "mc",
+     "q": "Pick the plural of “father” (masculine)",
+     "hi": "पिता",
+     "audio": true,
+     "say": "पिता",
+     "a": "पिता",
+     "wrong": [
+      [
+       "पिते",
+       "The ending -े is how masculine nouns in -ा form their plural. पिता is masculine. A few masculine relationship words ending in -ा never change."
+      ],
+      [
+       "पिताएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. पिता is masculine. A few masculine relationship words ending in -ा never change."
+      ],
+      [
+       "पितियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. पिता is masculine. A few masculine relationship words ending in -ा never change."
+      ],
+      [
+       "पिताओं",
+       "पिताओं is a special plural form used before words for “in”, “on” and the like. On its own the plural is पिता."
+      ],
+      [
+       "माताएँ",
+       "माताएँ means “mothers”. The plural of पिता is पिता."
+      ]
+     ],
+     "why": "पिता is masculine. A few masculine relationship words ending in -ा never change."
+    },
+    {
+     "id": "pl:10",
+     "t": "mc",
+     "q": "Pick the plural of “bird” (feminine)",
+     "hi": "चिड़िया",
+     "audio": true,
+     "say": "चिड़ियाँ",
+     "a": "चिड़ियाँ",
+     "wrong": [
+      [
+       "चिड़ियाएँ",
+       "The ending -ें belongs to feminine nouns that do not end in -ी. चिड़िया is feminine. Feminine nouns ending in -िया change it to -ियाँ."
+      ],
+      [
+       "चिड़िये",
+       "The ending -े is how masculine nouns in -ा form their plural. चिड़िया is feminine. Feminine nouns ending in -िया change it to -ियाँ."
+      ],
+      [
+       "चिड़िया",
+       "चिड़िया is the singular left as it is, but this noun does change in the plural. चिड़िया is feminine. Feminine nouns ending in -िया change it to -ियाँ."
+      ],
+      [
+       "चिड़ियों",
+       "चिड़ियों is a special plural form used before words for “in”, “on” and the like. On its own the plural is चिड़ियाँ."
+      ],
+      [
+       "चिड़ियें",
+       "Not a word: a feminine noun in -िया adds only the nasal sign: चिड़ियाँ."
+      ]
+     ],
+     "why": "चिड़िया is feminine. Feminine nouns ending in -िया change it to -ियाँ."
+    },
+    {
+     "id": "pl:11",
+     "t": "mc",
+     "q": "Pick the plural of “bicycle” (feminine)",
+     "hi": "साइकिल",
+     "audio": true,
+     "say": "साइकिलें",
+     "a": "साइकिलें",
+     "wrong": [
+      [
+       "साइकिल",
+       "साइकिल is the singular left as it is, but this noun does change in the plural. साइकिल is feminine. Feminine nouns that do not end in -ी add -ें."
+      ],
+      [
+       "साइकिलियाँ",
+       "The ending -ियाँ belongs to feminine nouns that end in -ी or -िया. साइकिल is feminine. Feminine nouns that do not end in -ी add -ें."
+      ],
+      [
+       "साइकिले",
+       "The ending -े is how masculine nouns in -ा form their plural. साइकिल is feminine. Feminine nouns that do not end in -ी add -ें."
+      ],
+      [
+       "साइकिलों",
+       "साइकिलों is a special plural form used before words for “in”, “on” and the like. On its own the plural is साइकिलें."
+      ],
+      [
+       "साइकिलाएँ",
+       "Not a word: -एँ follows nouns in -ा, as in माताएँ. साइकिल ends in a consonant, so it adds -ें."
+      ]
+     ],
+     "why": "साइकिल is feminine. Feminine nouns that do not end in -ी add -ें."
+    }
+   ]
+  },
+  {
+   "id": "adj",
+   "title": "Adjectives that agree",
+   "desc": "-ा, -े, -ी, or no change",
+   "skill": "adj",
+   "items": [
+    {
+     "id": "adj:0",
+     "t": "mc",
+     "q": "Complete: “big room”",
+     "hi": "___ कमरा",
+     "say": "बड़ा कमरा",
+     "en": "big[0] room[1]",
+     "a": "बड़ा",
+     "wrong": [
+      [
+       "बड़े",
+       "The -े form goes with masculine plural nouns. कमरा is masculine singular, so it needs बड़ा."
+      ],
+      [
+       "बड़ी",
+       "The -ी form goes with feminine nouns, singular or plural. कमरा is masculine singular, so it needs बड़ा."
+      ],
+      [
+       "छोटा",
+       "छोटा means “small”. The phrase needs “big”, बड़ा."
+      ],
+      [
+       "पुराना",
+       "पुराना means “old”. The phrase needs “big”, बड़ा."
+      ],
+      [
+       "अच्छा",
+       "अच्छा means “good”. The phrase needs “big”, बड़ा."
+      ]
+     ],
+     "why": "कमरा is masculine singular, so it needs बड़ा."
+    },
+    {
+     "id": "adj:1",
+     "t": "mc",
+     "q": "Complete: “small girls”",
+     "hi": "___ लड़कियाँ",
+     "say": "छोटी लड़कियाँ",
+     "en": "small[0] girls[1]",
+     "a": "छोटी",
+     "wrong": [
+      [
+       "छोटा",
+       "The -ा form goes with a masculine singular noun. लड़कियाँ is feminine plural, so it needs छोटी."
+      ],
+      [
+       "छोटे",
+       "The -े form goes with masculine plural nouns. लड़कियाँ is feminine plural, so it needs छोटी."
+      ],
+      [
+       "बड़ी",
+       "बड़ी means “big”. The phrase needs “small”, छोटी."
+      ],
+      [
+       "अच्छी",
+       "अच्छी means “good”. The phrase needs “small”, छोटी."
+      ],
+      [
+       "सुन्दर",
+       "सुन्दर means “beautiful”. The phrase needs “small”, छोटी."
+      ]
+     ],
+     "why": "लड़कियाँ is feminine plural, so it needs छोटी."
+    },
+    {
+     "id": "adj:2",
+     "t": "mc",
+     "q": "Complete: “other rooms”",
+     "hi": "___ कमरे",
+     "say": "दूसरे कमरे",
+     "en": "other[0] rooms[1]",
+     "a": "दूसरे",
+     "wrong": [
+      [
+       "दूसरा",
+       "The -ा form goes with a masculine singular noun. कमरे is masculine plural, so it needs दूसरे."
+      ],
+      [
+       "दूसरी",
+       "The -ी form goes with feminine nouns, singular or plural. कमरे is masculine plural, so it needs दूसरे."
+      ],
+      [
+       "बड़े",
+       "बड़े means “big”. The phrase needs “other”, दूसरे."
+      ],
+      [
+       "छोटे",
+       "छोटे means “small”. The phrase needs “other”, दूसरे."
+      ],
+      [
+       "पुराने",
+       "पुराने means “old”. The phrase needs “other”, दूसरे."
+      ]
+     ],
+     "why": "कमरे is masculine plural, so it needs दूसरे."
+    },
+    {
+     "id": "adj:3",
+     "t": "mc",
+     "q": "Complete: “old table”",
+     "hi": "___ मेज़",
+     "say": "पुरानी मेज़",
+     "en": "old[0] table[1]",
+     "a": "पुरानी",
+     "wrong": [
+      [
+       "पुराना",
+       "The -ा form goes with a masculine singular noun. मेज़ is feminine singular, so it needs पुरानी."
+      ],
+      [
+       "पुराने",
+       "The -े form goes with masculine plural nouns. मेज़ is feminine singular, so it needs पुरानी."
+      ],
+      [
+       "छोटी",
+       "छोटी means “small”. The phrase needs “old”, पुरानी."
+      ],
+      [
+       "बड़ी",
+       "बड़ी means “big”. The phrase needs “old”, पुरानी."
+      ],
+      [
+       "साफ़",
+       "साफ़ means “clean”. The phrase needs “old”, पुरानी."
+      ]
+     ],
+     "why": "मेज़ is feminine singular, so it needs पुरानी."
+    },
+    {
+     "id": "adj:4",
+     "t": "mc",
+     "q": "Complete: “old bicycles”",
+     "hi": "___ साइकिलें",
+     "say": "पुरानी साइकिलें",
+     "en": "old[0] bicycles[1]",
+     "a": "पुरानी",
+     "wrong": [
+      [
+       "पुराने",
+       "The -े form goes with masculine plural nouns. साइकिलें is feminine plural, so it needs पुरानी."
+      ],
+      [
+       "पुराना",
+       "The -ा form goes with a masculine singular noun. साइकिलें is feminine plural, so it needs पुरानी."
+      ],
+      [
+       "लाल",
+       "लाल means “red”. The phrase needs “old”, पुरानी."
+      ],
+      [
+       "अच्छी",
+       "अच्छी means “good”. The phrase needs “old”, पुरानी."
+      ],
+      [
+       "छोटी",
+       "छोटी means “small”. The phrase needs “old”, पुरानी."
+      ]
+     ],
+     "why": "साइकिलें is feminine plural, so it needs पुरानी."
+    },
+    {
+     "id": "adj:5",
+     "t": "mc",
+     "q": "Complete: “good boys”",
+     "hi": "___ लड़के",
+     "say": "अच्छे लड़के",
+     "en": "good[0] boys[1]",
+     "a": "अच्छे",
+     "wrong": [
+      [
+       "अच्छा",
+       "The -ा form goes with a masculine singular noun. लड़के is masculine plural, so it needs अच्छे."
+      ],
+      [
+       "अच्छी",
+       "The -ी form goes with feminine nouns, singular or plural. लड़के is masculine plural, so it needs अच्छे."
+      ],
+      [
+       "बड़े",
+       "बड़े means “big”. The phrase needs “good”, अच्छे."
+      ],
+      [
+       "छोटे",
+       "छोटे means “small”. The phrase needs “good”, अच्छे."
+      ],
+      [
+       "बूढ़े",
+       "बूढ़े means “elderly”. The phrase needs “good”, अच्छे."
+      ]
+     ],
+     "why": "लड़के is masculine plural, so it needs अच्छे."
+    },
+    {
+     "id": "adj:6",
+     "t": "mc",
+     "q": "Complete: “two big houses”",
+     "hi": "दो ___ मकान",
+     "say": "दो बड़े मकान",
+     "en": "two[0] big[1] houses[2]",
+     "a": "बड़े",
+     "wrong": [
+      [
+       "बड़ा",
+       "The -ा form goes with a masculine singular noun. मकान is masculine, and with दो it is plural, so it needs बड़े."
+      ],
+      [
+       "बड़ी",
+       "The -ी form goes with feminine nouns, singular or plural. मकान is masculine, and with दो it is plural, so it needs बड़े."
+      ],
+      [
+       "छोटे",
+       "छोटे means “small”. The phrase needs “big”, बड़े."
+      ],
+      [
+       "पुराने",
+       "पुराने means “old”. The phrase needs “big”, बड़े."
+      ],
+      [
+       "अच्छे",
+       "अच्छे means “good”. The phrase needs “big”, बड़े."
+      ]
+     ],
+     "why": "मकान is masculine, and with दो it is plural, so it needs बड़े."
+    },
+    {
+     "id": "adj:7",
+     "t": "mc",
+     "q": "Complete: “red chairs”",
+     "hi": "___ कुरसियाँ",
+     "say": "लाल कुरसियाँ",
+     "en": "red[0] chairs[1]",
+     "a": "लाल",
+     "wrong": [
+      [
+       "लाली",
+       "लाली is not a real form. लाल never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "लाले",
+       "लाले is not a real form. लाल never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "लाला",
+       "लाला is not a real form. लाल never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "सफ़ेद",
+       "सफ़ेद means “white”. The phrase needs “red”, लाल."
+      ],
+      [
+       "पुरानी",
+       "पुरानी means “old”. The phrase needs “red”, लाल."
+      ]
+     ],
+     "why": "लाल never changes. Only adjectives ending in -ा change to match the noun."
+    },
+    {
+     "id": "adj:8",
+     "t": "mc",
+     "q": "Complete: “empty rooms”",
+     "hi": "___ कमरे",
+     "say": "ख़ाली कमरे",
+     "en": "empty[0] rooms[1]",
+     "a": "ख़ाली",
+     "wrong": [
+      [
+       "ख़ाले",
+       "ख़ाले is not a real form. ख़ाली never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "ख़ाला",
+       "ख़ाला is not a real form. ख़ाली never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "साफ़",
+       "साफ़ means “clean”. The phrase needs “empty”, ख़ाली."
+      ],
+      [
+       "हवादार",
+       "हवादार means “airy”. The phrase needs “empty”, ख़ाली."
+      ],
+      [
+       "बड़े",
+       "बड़े means “big”. The phrase needs “empty”, ख़ाली."
+      ]
+     ],
+     "why": "ख़ाली never changes. Only adjectives ending in -ा change to match the noun."
+    },
+    {
+     "id": "adj:9",
+     "t": "mc",
+     "q": "Complete: “an elderly man”",
+     "hi": "एक ___ आदमी",
+     "say": "एक बूढ़ा आदमी",
+     "en": "an[0] elderly[1] man[2]",
+     "a": "बूढ़ा",
+     "wrong": [
+      [
+       "बूढ़ी",
+       "The -ी form goes with feminine nouns, singular or plural. आदमी is masculine singular here, so it needs बूढ़ा."
+      ],
+      [
+       "बूढ़े",
+       "The -े form goes with masculine plural nouns. आदमी is masculine singular here, so it needs बूढ़ा."
+      ],
+      [
+       "पुराना",
+       "पुराना means “old”, but the book keeps it for things. An old person is बूढ़ा."
+      ],
+      [
+       "छोटा",
+       "छोटा means “small”. The phrase needs “elderly”, बूढ़ा."
+      ],
+      [
+       "अच्छा",
+       "अच्छा means “good”. The phrase needs “elderly”, बूढ़ा."
+      ]
+     ],
+     "why": "आदमी is masculine singular here, so it needs बूढ़ा."
+    },
+    {
+     "id": "adj:10",
+     "t": "mc",
+     "q": "Complete: “elderly grandmother”",
+     "hi": "___ दादी",
+     "say": "बूढ़ी दादी",
+     "en": "elderly[0] grandmother[1]",
+     "a": "बूढ़ी",
+     "wrong": [
+      [
+       "बूढ़ा",
+       "The -ा form goes with a masculine singular noun. दादी is feminine singular, so it needs बूढ़ी."
+      ],
+      [
+       "बूढ़े",
+       "The -े form goes with masculine plural nouns. दादी is feminine singular, so it needs बूढ़ी."
+      ],
+      [
+       "पुरानी",
+       "पुरानी means “old”, but the book keeps it for things. An old person is बूढ़ा or बूढ़ी."
+      ],
+      [
+       "अच्छी",
+       "अच्छी means “good”. The phrase needs “elderly”, बूढ़ी."
+      ],
+      [
+       "छोटी",
+       "छोटी means “small”. The phrase needs “elderly”, बूढ़ी."
+      ]
+     ],
+     "why": "दादी is feminine singular, so it needs बूढ़ी."
+    },
+    {
+     "id": "adj:11",
+     "t": "mc",
+     "q": "Complete: “white car”",
+     "hi": "___ गाड़ी",
+     "say": "सफ़ेद गाड़ी",
+     "en": "white[0] car[1]",
+     "a": "सफ़ेद",
+     "wrong": [
+      [
+       "सफ़ेदी",
+       "सफ़ेदी is not a real form. सफ़ेद never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "सफ़ेदा",
+       "सफ़ेदा is not a real form. सफ़ेद never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "सफ़ेदे",
+       "सफ़ेदे is not a real form. सफ़ेद never changes. Only adjectives ending in -ा change to match the noun."
+      ],
+      [
+       "लाल",
+       "लाल means “red”. The phrase needs “white”, सफ़ेद."
+      ],
+      [
+       "पुरानी",
+       "पुरानी means “old”. The phrase needs “white”, सफ़ेद."
+      ]
+     ],
+     "why": "सफ़ेद never changes. Only adjectives ending in -ा change to match the noun."
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Build sentences",
+   "desc": "Tap the words in order",
+   "skill": "build",
+   "items": [
+    {
+     "id": "tl:0",
+     "t": "tiles",
+     "en": "This[0] room[1] is[3] big[2].",
+     "ans": [
+      "यह",
+      "कमरा",
+      "बड़ा",
+      "है"
+     ],
+     "wrong": [
+      [
+       "बड़ी",
+       "You used बड़ी where बड़ा is needed. The form has to match the gender and number of the noun."
+      ],
+      [
+       "हैं",
+       "You used हैं, which goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. This sentence needs है."
+      ]
+     ],
+     "why": "With the adjective after the noun, बड़ा is what is said about the room: यह कमरा बड़ा है. कमरा is masculine singular, so the adjective is बड़ा and the verb is है."
+    },
+    {
+     "id": "tl:1",
+     "t": "tiles",
+     "en": "This[0] is[3] a big[1] room[2].",
+     "ans": [
+      "यह",
+      "बड़ा",
+      "कमरा",
+      "है"
+     ],
+     "wrong": [
+      [
+       "बड़े",
+       "You used बड़े where बड़ा is needed. The form has to match the gender and number of the noun."
+      ],
+      [
+       "हो",
+       "You used हो, which goes only with तुम (familiar “you”). This sentence needs है."
+      ]
+     ],
+     "why": "With the adjective before the noun, the two belong together: बड़ा कमरा is “a big room”. कमरा is masculine singular, so the adjective is बड़ा, and यह takes है."
+    },
+    {
+     "id": "tl:2",
+     "t": "tiles",
+     "en": "Are[3] you[1] Indian[2]? (formal)",
+     "ans": [
+      "क्या",
+      "आप",
+      "हिन्दुस्तानी",
+      "हैं"
+     ],
+     "wrong": [
+      [
+       "हो",
+       "You used हो, which goes only with तुम (familiar “you”). This sentence needs हैं."
+      ],
+      [
+       "तुम",
+       "तुम (“you (familiar)”) does not belong in this sentence."
+      ]
+     ],
+     "why": "क्या at the start marks a yes/no question. आप is grammatically plural, so it takes हैं."
+    },
+    {
+     "id": "tl:3",
+     "t": "tiles",
+     "en": "I[0] am[3] not[2] English[1].",
+     "ans": [
+      "मैं",
+      "अँग्रेज़",
+      "नहीं",
+      "हूँ"
+     ],
+     "wrong": [
+      [
+       "है",
+       "You used है, which goes with one person or thing: यह, वह, तू or a singular noun. This sentence needs हूँ."
+      ],
+      [
+       "हम",
+       "हम (“we”) does not belong in this sentence."
+      ]
+     ],
+     "why": "मैं always takes हूँ. नहीं comes just before the verb."
+    },
+    {
+     "id": "tl:4",
+     "t": "tiles",
+     "en": "Both[0] cupboards[1] are[3] empty[2].",
+     "ans": [
+      "दोनों",
+      "अलमारियाँ",
+      "ख़ाली",
+      "हैं"
+     ],
+     "wrong": [
+      [
+       "अलमारी",
+       "You used अलमारी where अलमारियाँ is needed. The form has to match the gender and number of the noun."
+      ],
+      [
+       "है",
+       "You used है, which goes with one person or thing: यह, वह, तू or a singular noun. This sentence needs हैं."
+      ]
+     ],
+     "why": "अलमारी is feminine, and with दोनों it takes its plural अलमारियाँ. A plural subject takes हैं."
+    },
+    {
+     "id": "tl:5",
+     "t": "tiles",
+     "en": "That[0] car[1] is[4] not[3] Japanese[2].",
+     "ans": [
+      "वह",
+      "गाड़ी",
+      "जापानी",
+      "नहीं",
+      "है"
+     ],
+     "wrong": [
+      [
+       "हैं",
+       "You used हैं, which goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. This sentence needs है."
+      ],
+      [
+       "यहाँ",
+       "यहाँ (“here”) does not belong in this sentence."
+      ]
+     ],
+     "why": "वह गाड़ी is one thing, so it takes है. नहीं comes just before the verb."
+    },
+    {
+     "id": "tl:6",
+     "t": "tiles",
+     "en": "{There are}[3] two[1] chairs[2] here[0].",
+     "ans": [
+      "यहाँ",
+      "दो",
+      "कुरसियाँ",
+      "हैं"
+     ],
+     "wrong": [
+      [
+       "कुरसी",
+       "You used कुरसी where कुरसियाँ is needed. The form has to match the gender and number of the noun."
+      ],
+      [
+       "है",
+       "You used है, which goes with one person or thing: यह, वह, तू or a singular noun. This sentence needs हैं."
+      ]
+     ],
+     "why": "कुरसी is feminine, and with दो it takes its plural कुरसियाँ. A plural subject takes हैं."
+    },
+    {
+     "id": "tl:7",
+     "t": "tiles",
+     "en": "The window[0] is[3] quite[1] big[2].",
+     "ans": [
+      "खिड़की",
+      "काफ़ी",
+      "बड़ी",
+      "है"
+     ],
+     "wrong": [
+      [
+       "बड़ा",
+       "You used बड़ा where बड़ी is needed. The form has to match the gender and number of the noun."
+      ],
+      [
+       "बहुत",
+       "बहुत (“very”) does not belong in this sentence."
+      ]
+     ],
+     "why": "खिड़की is feminine, so the adjective takes -ी: बड़ी. काफ़ी before an adjective means “quite”."
+    },
+    {
+     "id": "tl:8",
+     "t": "tiles",
+     "en": "We[0] are[2] Panjabi[1] but[3] they[4] are[6] Gujarati[5].",
+     "ans": [
+      "हम",
+      "पंजाबी",
+      "हैं",
+      "लेकिन",
+      "वे",
+      "गुजराती",
+      "हैं"
+     ],
+     "wrong": [
+      [
+       "हो",
+       "You used हो, which goes only with तुम (familiar “you”). This sentence needs हैं."
+      ],
+      [
+       "और",
+       "और (“and”) does not belong in this sentence."
+      ]
+     ],
+     "why": "हम and वे are both plural, so each half takes हैं. लेकिन (“but”) joins two sentences, each with its own verb at the end."
+    },
+    {
+     "id": "tl:9",
+     "t": "tiles",
+     "en": "The garden[0] is[3] very[1] beautiful[2].",
+     "ans": [
+      "बग़ीचा",
+      "बहुत",
+      "सुन्दर",
+      "है"
+     ],
+     "wrong": [
+      [
+       "हैं",
+       "You used हैं, which goes with हम, आप, ये, वे, plural nouns, and anyone spoken of with respect. This sentence needs है."
+      ],
+      [
+       "काफ़ी",
+       "काफ़ी (“quite”) does not belong in this sentence."
+      ]
+     ],
+     "why": "बग़ीचा is masculine singular, so it takes है. सुन्दर does not end in -ा, so it never changes."
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "title": "Usage and word order",
+   "desc": "Honorifics, questions, what a sentence means",
+   "skill": "usage",
+   "items": [
+    {
+     "id": "us:0",
+     "t": "mc",
+     "q": "You meet a friend's grandmother for the first time. Which “you” do you use?",
+     "a": "आप",
+     "wrong": [
+      [
+       "तुम",
+       "आप is the respectful default. तुम is for friends and people who expect no formality. तू is only for intimates and small children."
+      ],
+      [
+       "तू",
+       "आप is the respectful default. तुम is for friends and people who expect no formality. तू is only for intimates and small children."
+      ],
+      [
+       "ये",
+       "ये is “he”, “she” or “these”, not “you”. You speak to her with आप."
+      ],
+      [
+       "वह",
+       "वह is “he”, “she” or “that”, not “you”."
+      ],
+      [
+       "हम",
+       "हम means “we”, not “you”."
+      ]
+     ],
+     "why": "आप is the respectful default. तुम is for friends and people who expect no formality. तू is only for intimates and small children."
+    },
+    {
+     "id": "us:1",
+     "t": "mc",
+     "q": "Which pronoun takes the verb form हो?",
+     "a": "तुम",
+     "wrong": [
+      [
+       "आप",
+       "Only तुम takes हो. आप takes हैं, मैं takes हूँ, वह takes है."
+      ],
+      [
+       "मैं",
+       "Only तुम takes हो. आप takes हैं, मैं takes हूँ, वह takes है."
+      ],
+      [
+       "वह",
+       "Only तुम takes हो. आप takes हैं, मैं takes हूँ, वह takes है."
+      ],
+      [
+       "हम",
+       "हम takes हैं, as in हम पंजाबी हैं."
+      ],
+      [
+       "तू",
+       "तू takes है, as in तू अच्छी लड़की है."
+      ]
+     ],
+     "why": "Only तुम takes हो. आप takes हैं, मैं takes हूँ, वह takes है."
+    },
+    {
+     "id": "us:2",
+     "t": "mc",
+     "q": "तू is safe to use with…",
+     "a": "a small child or someone very close",
+     "wrong": [
+      [
+       "a shopkeeper",
+       "तू marks great intimacy. With anyone else it sounds disrespectful."
+      ],
+      [
+       "your teacher",
+       "तू marks great intimacy. With anyone else it sounds disrespectful."
+      ],
+      [
+       "a new colleague",
+       "तू marks great intimacy. With anyone else it sounds disrespectful."
+      ],
+      [
+       "your friend's grandmother",
+       "An elder gets आप. तू is only for a small child or someone very close."
+      ],
+      [
+       "a stranger in the street",
+       "A stranger gets आप. तू is only for a small child or someone very close."
+      ]
+     ],
+     "why": "तू marks great intimacy. With anyone else it sounds disrespectful."
+    },
+    {
+     "id": "us:3",
+     "t": "mc",
+     "q": "Your teacher is standing beside you. How do you say “He is Indian” respectfully?",
+     "a": "ये हिन्दुस्तानी हैं",
+     "wrong": [
+      [
+       "यह हिन्दुस्तानी है",
+       "For someone you would call आप, use the plural pronoun and verb: ये for someone near, वे for someone further away."
+      ],
+      [
+       "वह हिन्दुस्तानी है",
+       "For someone you would call आप, use the plural pronoun and verb: ये for someone near, वे for someone further away."
+      ],
+      [
+       "तुम हिन्दुस्तानी हो",
+       "For someone you would call आप, use the plural pronoun and verb: ये for someone near, वे for someone further away."
+      ],
+      [
+       "वे हिन्दुस्तानी हैं",
+       "वे is respectful too, but it points to someone farther away. Your teacher is beside you, so ये."
+      ],
+      [
+       "आप हिन्दुस्तानी हैं",
+       "आप means “you”: “You are Indian”."
+      ]
+     ],
+     "why": "For someone you would call आप, use the plural pronoun and verb: ये for someone near, वे for someone further away."
+    },
+    {
+     "id": "us:4",
+     "t": "mc",
+     "q": "What separates यह from वह?",
+     "a": "Near versus far",
+     "wrong": [
+      [
+       "Male versus female",
+       "यह points to something nearby, वह to something further off. Neither shows gender."
+      ],
+      [
+       "Polite versus casual",
+       "यह points to something nearby, वह to something further off. Neither shows gender."
+      ],
+      [
+       "One versus many",
+       "यह points to something nearby, वह to something further off. Neither shows gender."
+      ],
+      [
+       "Singular versus plural: “this” and “these”",
+       "यह and वह are both singular. Their plurals are ये and वे."
+      ],
+      [
+       "Speaker versus listener",
+       "The speaker is मैं and the listener तुम or आप. यह is near and वह is far."
+      ]
+     ],
+     "why": "यह points to something nearby, वह to something further off. Neither shows gender."
+    },
+    {
+     "id": "us:5",
+     "t": "mc",
+     "q": "What does this sentence mean?",
+     "hi": "यह गाड़ी लाल है ।",
+     "audio": true,
+     "a": "This car is red.",
+     "wrong": [
+      [
+       "This is a red car.",
+       "The adjective comes after the noun, so “red” is what is being said about the car."
+      ],
+      [
+       "That car is red.",
+       "The adjective comes after the noun, so “red” is what is being said about the car."
+      ],
+      [
+       "Is this car red?",
+       "The adjective comes after the noun, so “red” is what is being said about the car."
+      ],
+      [
+       "These cars are red.",
+       "यह and है are singular: one car."
+      ],
+      [
+       "This car is not red.",
+       "There is no नहीं in the sentence."
+      ]
+     ],
+     "why": "The adjective comes after the noun, so “red” is what is being said about the car."
+    },
+    {
+     "id": "us:6",
+     "t": "mc",
+     "q": "What does this sentence mean?",
+     "hi": "यह लाल गाड़ी है ।",
+     "audio": true,
+     "a": "This is a red car.",
+     "wrong": [
+      [
+       "This car is red.",
+       "The adjective comes before the noun, so the two belong together: “a red car”."
+      ],
+      [
+       "That is a red car.",
+       "The adjective comes before the noun, so the two belong together: “a red car”."
+      ],
+      [
+       "The red car is here.",
+       "The adjective comes before the noun, so the two belong together: “a red car”."
+      ],
+      [
+       "This is a white car.",
+       "लाल means “red”. White is सफ़ेद."
+      ],
+      [
+       "Is this a red car?",
+       "The sentence ends in a full stop and has no क्या, so it is a statement, not a question."
+      ]
+     ],
+     "why": "The adjective comes before the noun, so the two belong together: “a red car”."
+    },
+    {
+     "id": "us:7",
+     "t": "mc",
+     "q": "How do you turn तुम ठीक हो into a yes/no question?",
+     "a": "Put क्या at the start",
+     "wrong": [
+      [
+       "Change हो to हैं",
+       "क्या at the start marks a yes/no question. Nothing else in the sentence changes."
+      ],
+      [
+       "Swap तुम and ठीक",
+       "क्या at the start marks a yes/no question. Nothing else in the sentence changes."
+      ],
+      [
+       "Add नहीं before हो",
+       "क्या at the start marks a yes/no question. Nothing else in the sentence changes."
+      ],
+      [
+       "Change तुम to आप",
+       "आप makes it polite, not a question. Put क्या at the start."
+      ],
+      [
+       "Put नहीं at the end",
+       "नहीं makes a sentence negative, and it goes before the verb. Put क्या at the start."
+      ]
+     ],
+     "why": "क्या at the start marks a yes/no question. Nothing else in the sentence changes."
+    },
+    {
+     "id": "us:8",
+     "t": "mc",
+     "q": "Where does नहीं normally go?",
+     "a": "Just before the verb",
+     "wrong": [
+      [
+       "At the very start",
+       "The order is subject first, verb last, with नहीं just before the verb."
+      ],
+      [
+       "After the verb",
+       "The order is subject first, verb last, with नहीं just before the verb."
+      ],
+      [
+       "Before the subject",
+       "The order is subject first, verb last, with नहीं just before the verb."
+      ],
+      [
+       "Just after the subject, before everything else",
+       "नहीं goes just before the verb, which comes last: मैं रूसी नहीं हूँ."
+      ],
+      [
+       "Between an adjective and its noun",
+       "नहीं goes just before the verb, not inside a phrase like बड़ा कमरा."
+      ]
+     ],
+     "why": "The order is subject first, verb last, with नहीं just before the verb."
+    },
+    {
+     "id": "us:9",
+     "t": "mc",
+     "q": "दरवाज़ा (door) is masculine. Its plural is most likely…",
+     "a": "दरवाज़े",
+     "wrong": [
+      [
+       "दरवाज़ाएँ",
+       "Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "दरवाज़ियाँ",
+       "Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "दरवाज़ा",
+       "Masculine nouns ending in -ा change it to -े."
+      ],
+      [
+       "दरवाज़ों",
+       "दरवाज़ों is a special plural form used before words for “in”, “on” and the like. On its own the plural is दरवाज़े."
+      ],
+      [
+       "दरवाज़ें",
+       "Not a word: -ें is a feminine plural ending. दरवाज़ा is masculine, so -ा changes to -े."
+      ]
+     ],
+     "why": "Masculine nouns ending in -ा change it to -े."
+    },
+    {
+     "id": "us:10",
+     "t": "mc",
+     "q": "किताब (book) is feminine. Its plural is most likely…",
+     "a": "किताबें",
+     "wrong": [
+      [
+       "किताब",
+       "Feminine nouns ending in a consonant add -ें."
+      ],
+      [
+       "किताबे",
+       "Feminine nouns ending in a consonant add -ें."
+      ],
+      [
+       "किताबियाँ",
+       "Feminine nouns ending in a consonant add -ें."
+      ],
+      [
+       "किताबों",
+       "किताबों is a special plural form used before words for “in”, “on” and the like. On its own the plural is किताबें."
+      ],
+      [
+       "किताबाएँ",
+       "Not a word: -एँ follows nouns in -ा, as in माताएँ. किताब ends in a consonant, so it adds -ें."
+      ]
+     ],
+     "why": "Feminine nouns ending in a consonant add -ें."
+    },
+    {
+     "id": "us:11",
+     "t": "mc",
+     "q": "What does this sentence mean?",
+     "hi": "मैं अमरीकन नहीं, रूसी हूँ ।",
+     "audio": true,
+     "a": "I'm not American, I'm Russian.",
+     "wrong": [
+      [
+       "I'm American, not Russian.",
+       "नहीं negates what comes before it here. The first हूँ has been dropped, which is allowed after नहीं."
+      ],
+      [
+       "I'm not Russian, I'm American.",
+       "नहीं negates what comes before it here. The first हूँ has been dropped, which is allowed after नहीं."
+      ],
+      [
+       "Am I American or Russian?",
+       "नहीं negates what comes before it here. The first हूँ has been dropped, which is allowed after नहीं."
+      ],
+      [
+       "I'm neither American nor Russian.",
+       "रूसी हूँ says “I am Russian”."
+      ],
+      [
+       "We're not American, we're Russian.",
+       "मैं means “I”. “We” is हम."
+      ]
+     ],
+     "why": "नहीं negates what comes before it here. The first हूँ has been dropped, which is allowed after नहीं."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "title": "Read and answer",
+   "desc": "A short passage, then questions about it",
+   "skill": "read",
+   "items": [
+    {
+     "id": "rd:0",
+     "t": "mc",
+     "p": "people",
+     "q": "Which of the two men is very old?",
+     "a": "This man here, the German",
+     "wrong": [
+      [
+       "That man there, the Russian",
+       "रूसी आदमी बूढ़ा नहीं है says the Russian is not old."
+      ],
+      [
+       "That man there, the German",
+       "वह आदमी रूसी है says the man over there is the Russian."
+      ],
+      [
+       "This man here, the Russian",
+       "यह आदमी जर्मन है says the man here is the German."
+      ],
+      [
+       "Both men",
+       "नहीं makes the second half negative, so the Russian is not old."
+      ],
+      [
+       "Neither man",
+       "जर्मन आदमी बहुत बूढ़ा है says the German is very old."
+      ]
+     ],
+     "why": "यह points to someone near and वह to someone further off. यह आदमी is the German, and the second sentence calls him बहुत बूढ़ा, “very old”.",
+     "say": "यह आदमी जर्मन है और वह आदमी रूसी है । जर्मन आदमी बहुत बूढ़ा है, लेकिन रूसी आदमी बूढ़ा नहीं है ।",
+     "en": "This[0] man[1] is[3] German[2] and[4] that[5] man[6] is[8] Russian[7]. The German[9] man[10] is[13] very[11] old[12], but[14] the Russian[15] man[16] is[19] not[18] old[17]."
+    },
+    {
+     "id": "rd:1",
+     "t": "mc",
+     "p": "people",
+     "q": "What are the two girls like?",
+     "a": "Japanese, one very small and the other quite big",
+     "wrong": [
+      [
+       "Japanese, and both very small",
+       "दूसरी लड़की काफ़ी बड़ी है says the other girl is quite big."
+      ],
+      [
+       "Japanese, and both quite big",
+       "एक लड़की बहुत छोटी है says one girl is very small."
+      ],
+      [
+       "Russian, one very small and the other quite big",
+       "रूसी is the man. The girls are जापानी, “Japanese”."
+      ],
+      [
+       "German, one very small and the other quite big",
+       "जर्मन is the old man. The girls are जापानी, “Japanese”."
+      ],
+      [
+       "Japanese, one quite small and the other very big",
+       "बहुत goes with छोटी and काफ़ी with बड़ी — one is very small, and the other only quite big."
+      ]
+     ],
+     "why": "दूसरी means “other” and agrees with लड़की, which is feminine. छोटी and बड़ी are the feminine forms of छोटा and बड़ा.",
+     "say": "ये दो लड़कियाँ जापानी हैं । एक लड़की बहुत छोटी है, लेकिन दूसरी लड़की काफ़ी बड़ी है ।",
+     "en": "These[0] two[1] girls[2] are[4] Japanese[3]. One[5] girl[6] is[9] very[7] small[8], but[10] the other[11] girl[12] is[15] quite[13] big[14]."
+    },
+    {
+     "id": "rd:2",
+     "t": "mc",
+     "p": "people",
+     "q": "What are the boys?",
+     "a": "English, and both very good",
+     "wrong": [
+      [
+       "American, and both very good",
+       "नहीं goes with अमरीकन — वे लड़के अमरीकन नहीं हैं, “those boys are not American”."
+      ],
+      [
+       "English, but not very good",
+       "There is no नहीं in दोनों लड़के बहुत अच्छे हैं, “both boys are very good”."
+      ],
+      [
+       "One American and one English",
+       "The whole sentence is about both boys: they are not American, they are अँग्रेज़."
+      ],
+      [
+       "Japanese, and both very good",
+       "जापानी is said of the girls. The boys are अँग्रेज़, “English”."
+      ],
+      [
+       "English, and only one is good",
+       "दोनों means “both”: दोनों लड़के बहुत अच्छे हैं."
+      ]
+     ],
+     "why": "The sentence first says what the boys are not, अमरीकन नहीं, then what they are, अँग्रेज़. दोनों means “both”.",
+     "say": "वे लड़के अमरीकन नहीं हैं, अँग्रेज़ हैं । दोनों लड़के बहुत अच्छे हैं ।",
+     "en": "Those[0] boys[1] are[4] not[3] American[2], they are[6] English[5]. Both[7] boys[8] are[11] very[9] good[10]."
+    },
+    {
+     "id": "rd:3",
+     "t": "mc",
+     "p": "house",
+     "q": "What is the house like?",
+     "a": "Old, but very clean",
+     "wrong": [
+      [
+       "New and very clean",
+       "पुराना means “old”: यह मकान पुराना है."
+      ],
+      [
+       "Old and not clean",
+       "There is no नहीं — बहुत साफ़ है, “is very clean”."
+      ],
+      [
+       "New, but not clean",
+       "पुराना means “old”, and बहुत साफ़ means “very clean”."
+      ],
+      [
+       "Old, and not very clean",
+       "बहुत साफ़ है means “is very clean”, with no नहीं."
+      ],
+      [
+       "Very old and very dirty",
+       "लेकिन बहुत साफ़ है — “but it is very clean”."
+      ]
+     ],
+     "why": "पुराना means “old” and साफ़ means “clean”. लेकिन, “but”, sets the two against each other.",
+     "say": "यह मकान पुराना है, लेकिन बहुत साफ़ है ।",
+     "en": "This[0] house[1] is[3] old[2], but[4] {it is}[7] very[5] clean[6]."
+    },
+    {
+     "id": "rd:4",
+     "t": "mc",
+     "p": "house",
+     "q": "How many of the rooms are small?",
+     "a": "Two",
+     "wrong": [
+      [
+       "Three",
+       "There are three rooms in all, but one of them, एक कमरा, is बहुत बड़ा, “very big”."
+      ],
+      [
+       "One",
+       "एक कमरा is the one that is बहुत बड़ा. दूसरे दो कमरे, “the other two rooms”, are छोटे."
+      ],
+      [
+       "None",
+       "दूसरे दो कमरे छोटे हैं — two rooms are small."
+      ],
+      [
+       "Four",
+       "यहाँ तीन कमरे हैं — there are only three rooms."
+      ]
+     ],
+     "why": "तीन कमरे is “three rooms”. One is बड़ा, and दूसरे दो कमरे, “the other two rooms”, are छोटे, “small”.",
+     "say": "यहाँ तीन कमरे हैं । एक कमरा बहुत बड़ा और हवादार है, लेकिन दूसरे दो कमरे छोटे हैं ।",
+     "en": "Here[0] {there are}[3] three[1] rooms[2]. One[4] room[5] is[10] very[6] big[7] and[8] airy[9], but[11] the other[12] two[13] rooms[14] are[16] small[15].",
+     "few": true
+    },
+    {
+     "id": "rd:5",
+     "t": "mc",
+     "p": "house",
+     "q": "Which room is empty?",
+     "a": "The big one",
+     "wrong": [
+      [
+       "The small ones",
+       "नहीं makes it negative: छोटे कमरे ख़ाली नहीं हैं, “the small rooms are not empty”."
+      ],
+      [
+       "All three",
+       "The small rooms are not empty: छोटे कमरे ख़ाली नहीं हैं."
+      ],
+      [
+       "None of them",
+       "बड़ा कमरा ख़ाली है — the big room is empty."
+      ],
+      [
+       "One of the small ones",
+       "छोटे कमरे ख़ाली नहीं हैं is about both small rooms."
+      ]
+     ],
+     "why": "ख़ाली means “empty”. The big room is empty, and नहीं makes the next sentence about the small rooms negative.",
+     "say": "बड़ा कमरा ख़ाली है । छोटे कमरे ख़ाली नहीं हैं ।",
+     "en": "The big[0] room[1] is[3] empty[2]. The small[4] rooms[5] are[8] not[7] empty[6].",
+     "few": true
+    },
+    {
+     "id": "rd:6",
+     "t": "mc",
+     "p": "house",
+     "q": "What is said about the fans?",
+     "a": "They are old, but they work",
+     "wrong": [
+      [
+       "They are new, and they work",
+       "पुराने means “old”: पंखे पुराने हैं."
+      ],
+      [
+       "They are old, and they don't work",
+       "There is no नहीं — ठीक हैं means “are all right”."
+      ],
+      [
+       "They are red",
+       "लाल, “red”, is the door: दरवाज़ा लाल है."
+      ],
+      [
+       "They are white",
+       "सफ़ेद, “white”, is said of the cupboards: अलमारियाँ सफ़ेद हैं."
+      ],
+      [
+       "They are new, but they don't work",
+       "पंखे पुराने हैं, लेकिन ठीक हैं — they are old, but all right."
+      ]
+     ],
+     "why": "पुराने is the plural of पुराना, to agree with पंखे. ठीक means “all right, working”.",
+     "say": "पंखे पुराने हैं, लेकिन ठीक हैं । दरवाज़ा लाल है और अलमारियाँ सफ़ेद हैं ।",
+     "en": "The fans[0] are[2] old[1], but[3] {they are}[5] {all right}[4]. The door[6] is[8] red[7] and[9] the cupboards[10] are[12] white[11]."
+    }
+   ]
+  }
+ ],
+ "test": {
+  "vocab": 5,
+  "be": 2,
+  "plural": 3,
+  "adj": 3,
+  "build": 3,
+  "usage": 3,
+  "read": 3
+ },
+ "passages": {
+  "people": {
+   "title": "Who is who?",
+   "hi": [
+    "यह आदमी जर्मन है और वह आदमी रूसी है ।",
+    "जर्मन आदमी बहुत बूढ़ा है, लेकिन रूसी आदमी बूढ़ा नहीं है ।",
+    "ये दो लड़कियाँ जापानी हैं ।",
+    "एक लड़की बहुत छोटी है, लेकिन दूसरी लड़की काफ़ी बड़ी है ।",
+    "वे लड़के अमरीकन नहीं हैं, अँग्रेज़ हैं ।",
+    "दोनों लड़के बहुत अच्छे हैं ।"
+   ]
+  },
+  "house": {
+   "title": "An old house",
+   "hi": [
+    "यह मकान पुराना है, लेकिन बहुत साफ़ है ।",
+    "यहाँ तीन कमरे हैं ।",
+    "एक कमरा बहुत बड़ा और हवादार है, लेकिन दूसरे दो कमरे छोटे हैं ।",
+    "बड़ा कमरा ख़ाली है ।",
+    "छोटे कमरे ख़ाली नहीं हैं ।",
+    "पंखे पुराने हैं, लेकिन ठीक हैं ।",
+    "दरवाज़ा लाल है और अलमारियाँ सफ़ेद हैं ।"
+   ]
+  }
+ },
+ "distractors": {
+  "लड़काएँ": "laṛkāẽ",
+  "लड़कें": "laṛkẽ",
+  "कमराएँ": "kamrāẽ",
+  "कमरें": "kamrẽ",
+  "कमरियाँ": "kamriyā̃",
+  "मकाने": "makāne",
+  "मकानें": "makānẽ",
+  "मकानियाँ": "makāniyā̃",
+  "मकाना": "makānā",
+  "आदमियाँ": "ādmiyā̃",
+  "आदमे": "ādme",
+  "आदमीएँ": "ādmīẽ",
+  "लड़कीएँ": "laṛkīẽ",
+  "लड़कीयाँ": "laṛkīyā̃",
+  "मेज़े": "meze",
+  "मेज़ियाँ": "meziyā̃",
+  "मेज़ाएँ": "mezāẽ",
+  "कुरसीएँ": "kursīẽ",
+  "कुरसे": "kurse",
+  "कुरसीयाँ": "kursīyā̃",
+  "पंखाएँ": "pankhāẽ",
+  "पंखियाँ": "pankhiyā̃",
+  "पंखें": "pankhẽ",
+  "माते": "māte",
+  "मातियाँ": "mātiyā̃",
+  "मातें": "mātẽ",
+  "पिते": "pite",
+  "पिताएँ": "pitāẽ",
+  "पितियाँ": "pitiyā̃",
+  "चिड़ियाएँ": "ciṛiyāẽ",
+  "चिड़िये": "ciṛiye",
+  "चिड़ियें": "ciṛiyẽ",
+  "साइकिलियाँ": "sāikiliyā̃",
+  "साइकिले": "sāikile",
+  "साइकिलाएँ": "sāikilāẽ",
+  "लाली": "lālī",
+  "लाले": "lāle",
+  "लाला": "lālā",
+  "ख़ाले": "khāle",
+  "ख़ाला": "khālā",
+  "सफ़ेदी": "safedī",
+  "सफ़ेदा": "safedā",
+  "सफ़ेदे": "safede",
+  "दरवाज़ाएँ": "darvāzāẽ",
+  "दरवाज़ियाँ": "darvāziyā̃",
+  "दरवाज़ें": "darvāzẽ",
+  "किताबे": "kitābe",
+  "किताबियाँ": "kitābiyā̃",
+  "किताबाएँ": "kitābāẽ"
+ },
+ "untaught": {
+  "था": "thā",
+  "हूँगा": "hū̃gā",
+  "थे": "the",
+  "होगे": "hoge",
+  "होगा": "hogā",
+  "होंगे": "hõge",
+  "थी": "thī",
+  "होगी": "hogī",
+  "थीं": "thī̃",
+  "होंगी": "hõgī",
+  "लड़कों": "laṛkõ",
+  "कमरों": "kamrõ",
+  "मकानों": "makānõ",
+  "आदमियों": "ādmiyõ",
+  "लड़कियों": "laṛkiyõ",
+  "मेज़ों": "mezõ",
+  "कुरसियों": "kursiyõ",
+  "पंखों": "pankhõ",
+  "माताओं": "mātāõ",
+  "पिताओं": "pitāõ",
+  "चिड़ियों": "ciṛiyõ",
+  "साइकिलों": "sāikilõ",
+  "दरवाज़ों": "darvāzõ",
+  "किताबों": "kitābõ"
+ }
+}

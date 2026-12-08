@@ -1,0 +1,55 @@
+/* Rewards (src/rewards.js): streak rewards, the pearl shop, word of the day, "Your Hindi so far", and the accent themes.
+   An accent theme changes only the accent tokens (buttons, bars, highlights); sound colours, gender colours,
+   right/wrong and the greys stay as they are. Each theme sets light values, then dark under both dark selectors. */
+:root[data-accent="marigold"]{--accent:#b35a00;--btn:#9e4f00;--btn-ink:#fff;--grad:linear-gradient(120deg,#ffb627 0%,#ff8a1f 50%,#e0531f 100%);--glow:rgba(255,138,31,.3);--hero:linear-gradient(135deg,#fff 0%,#fff6e6 60%,#fff1e6 100%)}
+:root[data-accent="peacock"]{--accent:#00796b;--btn:#006a5e;--btn-ink:#fff;--grad:linear-gradient(120deg,#1fb28f 0%,#14879a 50%,#2f5fd0 100%);--glow:rgba(20,135,154,.28);--hero:linear-gradient(135deg,#fff 0%,#ebf8f5 60%,#edf2ff 100%)}
+:root[data-accent="rose"]{--accent:#bd2f68;--btn:#a42659;--btn-ink:#fff;--grad:linear-gradient(120deg,#ff8fab 0%,#f6407e 50%,#bd2f68 100%);--glow:rgba(246,64,126,.28);--hero:linear-gradient(135deg,#fff 0%,#fff0f5 60%,#fff3ee 100%)}
+:root[data-accent="indigo"]{--accent:#3b4fc4;--btn:#3242aa;--btn-ink:#fff;--grad:linear-gradient(120deg,#4f8cff 0%,#3b4fc4 50%,#7a4fd6 100%);--glow:rgba(59,79,196,.28);--hero:linear-gradient(135deg,#fff 0%,#f0f3ff 60%,#f5f0ff 100%)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-accent="marigold"]{--accent:#ffb35c;--btn:#ffb35c;--btn-ink:#2b1600;--grad:linear-gradient(120deg,#ffc94d 0%,#ff9a3c 50%,#ff6a3c 100%);--glow:rgba(255,154,60,.3);--hero:linear-gradient(135deg,#2c2519 0%,#33271a 60%,#2a2219 100%)}
+  :root:not([data-theme="light"])[data-accent="peacock"]{--accent:#4fd6c0;--btn:#4fd6c0;--btn-ink:#062a24;--grad:linear-gradient(120deg,#4fe0b8 0%,#36b5c9 50%,#6f95ff 100%);--glow:rgba(79,214,192,.25);--hero:linear-gradient(135deg,#1b2a28 0%,#1c2731 60%,#1f2433 100%)}
+  :root:not([data-theme="light"])[data-accent="rose"]{--accent:#ff85ad;--btn:#ff85ad;--btn-ink:#330d1c;--grad:linear-gradient(120deg,#ffa8c0 0%,#ff5c93 50%,#e0508a 100%);--glow:rgba(255,92,147,.3);--hero:linear-gradient(135deg,#2e2028 0%,#33202b 60%,#2f2222 100%)}
+  :root:not([data-theme="light"])[data-accent="indigo"]{--accent:#93a2ff;--btn:#93a2ff;--btn-ink:#10163a;--grad:linear-gradient(120deg,#7fb0ff 0%,#7184ff 50%,#a874ff 100%);--glow:rgba(113,132,255,.3);--hero:linear-gradient(135deg,#1f2235 0%,#22213a 60%,#262236 100%)}
+}
+:root[data-theme="dark"][data-accent="marigold"]{--accent:#ffb35c;--btn:#ffb35c;--btn-ink:#2b1600;--grad:linear-gradient(120deg,#ffc94d 0%,#ff9a3c 50%,#ff6a3c 100%);--glow:rgba(255,154,60,.3);--hero:linear-gradient(135deg,#2c2519 0%,#33271a 60%,#2a2219 100%)}
+:root[data-theme="dark"][data-accent="peacock"]{--accent:#4fd6c0;--btn:#4fd6c0;--btn-ink:#062a24;--grad:linear-gradient(120deg,#4fe0b8 0%,#36b5c9 50%,#6f95ff 100%);--glow:rgba(79,214,192,.25);--hero:linear-gradient(135deg,#1b2a28 0%,#1c2731 60%,#1f2433 100%)}
+:root[data-theme="dark"][data-accent="rose"]{--accent:#ff85ad;--btn:#ff85ad;--btn-ink:#330d1c;--grad:linear-gradient(120deg,#ffa8c0 0%,#ff5c93 50%,#e0508a 100%);--glow:rgba(255,92,147,.3);--hero:linear-gradient(135deg,#2e2028 0%,#33202b 60%,#2f2222 100%)}
+:root[data-theme="dark"][data-accent="indigo"]{--accent:#93a2ff;--btn:#93a2ff;--btn-ink:#10163a;--grad:linear-gradient(120deg,#7fb0ff 0%,#7184ff 50%,#a874ff 100%);--glow:rgba(113,132,255,.3);--hero:linear-gradient(135deg,#1f2235 0%,#22213a 60%,#262236 100%)}
+
+/* Motu's Hindi greeting, at the top of the home bubble */
+.greet{display:block;margin-bottom:4px;cursor:pointer}
+.greet .hi{font-size:20px;color:var(--accent)}
+.greet .pgloss{display:block;font-size:13px;color:var(--muted)}
+.perknext{margin:-4px 0 0;text-align:center}
+/* word of the day */
+.wotd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.wotd-h{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.wotd-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wotd-w{display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:0;text-align:left}
+.wotd-w .hi{font-size:34px;line-height:1.25}
+.wotd-w .tr{font-size:14px}
+.wotd-en{flex:1;min-width:120px;font-size:17px}
+/* the shop */
+.shop summary .bcount,.sofar summary .bcount{display:inline-flex;align-items:center;gap:4px}
+.pearl{display:inline-block;vertical-align:-2px;flex:none}
+.shop h3{font-size:16px;margin:14px 0 0}
+.shop h3+.note{margin:2px 0 0}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.shitem{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;text-align:center;padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:var(--paper);min-height:120px}
+.shitem b{font-size:14px;font-weight:600}
+.shitem .chip{display:inline-flex;align-items:center;gap:4px}
+.shitem .score{display:inline-flex;align-items:center;gap:4px}
+.shbuy.ask{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.shmotu{display:block;height:54px}
+.shsw{display:flex;gap:4px;height:40px;align-items:center}
+.shsw i{display:block;width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.shvoices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.shvoices .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.fpearl{display:flex;align-items:center;justify-content:center;gap:6px}
+/* your Hindi so far */
+.sofar h3{font-size:16px;margin:16px 0 8px}
+.sofar h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.sofar-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.sofar-stats span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:10px;background:var(--paper);border:1px solid var(--line);text-align:center}
+.sofar-stats b{font-size:22px;font-variant-numeric:tabular-nums}
+.sofar-stats small{font-size:12px;color:var(--muted)}

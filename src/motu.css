@@ -1,0 +1,37 @@
+/* Motu, the peachick mascot (src/motu.js). Its own colours are fixed; the bubble, "?", z's and sound waves use the theme tokens. */
+.motu{display:block;flex:none}
+.motu .m-qb{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.motu .m-q{fill:var(--accent);font:700 24px var(--body)}
+.motu .m-z{fill:var(--accent);font:700 18px var(--body)}
+.motu .m-z2{font-size:24px}
+.motu .m-wh{stroke:var(--card);stroke-width:9}
+.motu .m-wv{stroke:var(--accent);stroke-width:4.5}
+/* speaking: open the beak and show the waves on whatever pose is up */
+.motu .m-open,.motu .m-waves{display:none}
+body.motu-talk .motu .m-open,body.motu-talk .motu .m-waves{display:inline}
+body.motu-talk .motu .m-shut{display:none}
+/* answer panel: beside the feedback text, never on a row of its own */
+.fb{display:flex;align-items:center;gap:10px}
+.fbt{flex:1;min-width:0}
+/* home: Motu with today's message in a speech bubble */
+.mhead{display:flex;align-items:center;gap:6px}
+.bubble{position:relative;flex:1;min-width:0;margin:0 0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.bubble::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+/* results card and the daily-goal toast */
+.m-res{align-self:center}
+.toast .ti .motu{margin:-4px 0}
+@media (prefers-reduced-motion:no-preference){
+  .m-fb,.m-res .motu{animation:m-in .45s cubic-bezier(.2,1.6,.4,1) both;transform-origin:50% 90%}
+  .m-fb.m-right,.m-res .m-wow{animation:m-in .45s cubic-bezier(.2,1.6,.4,1) both,m-hop .5s .45s ease-out}
+  .motu.m-rest{animation:m-breathe 3.2s ease-in-out infinite;transform-origin:30% 95%}
+  .motu .m-z{animation:m-float 2.6s ease-in-out infinite}
+  .motu .m-z2{animation-delay:1.3s}
+  .motu .m-sp{animation:m-twinkle 1.6s ease-in-out infinite alternate}
+  body.motu-talk .motu .m-waves{animation:m-pulse .5s ease-in-out infinite alternate}
+}
+@keyframes m-in{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes m-hop{0%,100%{transform:none}40%{transform:translateY(-12%)}70%{transform:translateY(2%)}}
+@keyframes m-breathe{0%,100%{transform:none}50%{transform:scale(1.015,.985)}}
+@keyframes m-float{0%{transform:translateY(4px);opacity:0}30%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@keyframes m-twinkle{0%{opacity:.35}100%{opacity:1}}
+@keyframes m-pulse{0%{opacity:.45}100%{opacity:1}}
