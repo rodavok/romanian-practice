@@ -1,7 +1,7 @@
 /* ---- rewards beyond XP. Two kinds, kept apart on purpose:
    - streak rewards (PERKS): features that open at a best-ever streak (streakCalc in src/fun.js), so they never
      lock again when a streak ends. Ursu's Hindi greeting, the word of the day, "Your Hindi so far", review rounds.
-   - the pearl shop (SHOP): looks only. Pearls (मोती) come from the first 100% on each lesson or unit test,
+   - the pearl shop (SHOP): looks only. Mărțișoare (the red-and-white charms given on 1 March) come from the first 100% on each lesson or unit test,
      worked out from best scores (which sync as a max), less what the shop items cost (app.owned, merged as a
      union in mergeFun). The choice in use is app.look {confetti, motu, accent, voice}. ---- */
 const PEARL = {lesson:10, test:25};
@@ -19,16 +19,16 @@ const MOTU_PAL = {
   black:{name:"Black", body:"#3b3535", belly:"#6a6060", dark:"#2a2525", snout:"#8a7f78", pad:"#8a7068", brow:"#141010"},
   cream:{name:"Cream", body:"#ece6dc", belly:"#fbf8f1", dark:"#cfc5b6", snout:"#f6f0e4", pad:"#e8c9bd", brow:"#5a4a3c"}
 };
-const ACCENTS = {violet:{name:"Violet", sw:["#7a4fd6", "#f6407e", "#ff8a3d"]}, marigold:{name:"Marigold", sw:["#b85c00", "#ffb627", "#e0531f"]},
-  peacock:{name:"Peacock", sw:["#00806f", "#14879a", "#2f5fd0"]}, rose:{name:"Rose", sw:["#c0306a", "#f6407e", "#ff8fab"]}, indigo:{name:"Indigo", sw:["#3b4fc4", "#4f8cff", "#7a4fd6"]}};
-const CONFETTI_NAMES = {classic:"Paper confetti", marigold:"Marigold petals", rose:"Rose petals", jasmine:"Jasmine flowers"};
+const ACCENTS = {tricolour:{name:"Tricolour", sw:["#2150b8", "#f2ab12", "#d62839"]}, sunflower:{name:"Sunflower", sw:["#8a5a00", "#f2ab12", "#ffd23f"]},
+  poppy:{name:"Poppy", sw:["#b3202f", "#e03a3e", "#ff6b6b"]}, fir:{name:"Fir", sw:["#1f6f4a", "#1f8a5a", "#3dbd7d"]}, plum:{name:"Plum", sw:["#6a3fb5", "#9b6cf0", "#c4a6ff"]}};
+const CONFETTI_NAMES = {classic:"Paper confetti", poppy:"Poppy petals", sunflower:"Sunflower petals", daisy:"Daisies"};
 const SHOP = [
-  ...["marigold", "rose", "jasmine"].map(k => ({id:"cf-" + k, kind:"confetti", key:k, name:CONFETTI_NAMES[k], price:60})),
+  ...["poppy", "sunflower", "daisy"].map(k => ({id:"cf-" + k, kind:"confetti", key:k, name:CONFETTI_NAMES[k], price:60})),
   ...["honey", "cinnamon", "black", "cream"].map(k => ({id:"mo-" + k, kind:"motu", key:k, name:`${MOTU_PAL[k].name} Ursu`, price:80})),
-  ...["marigold", "peacock", "rose", "indigo"].map(k => ({id:"ac-" + k, kind:"accent", key:k, name:`${ACCENTS[k].name} colours`, price:100})),
+  ...["sunflower", "poppy", "fir", "plum"].map(k => ({id:"ac-" + k, kind:"accent", key:k, name:`${ACCENTS[k].name} colours`, price:100})),
   {id:"voice", kind:"voice", name:"Choose the reading voice", price:150}
 ];
-const SHOP_FREE = {confetti:"classic", motu:"brown", accent:"violet"};
+const SHOP_FREE = {confetti:"classic", motu:"brown", accent:"tricolour"};
 const SHOP_KINDS = [["confetti", "Confetti", "Thrown when you pass a lesson, reach a goal or level up."], ["motu", "Ursu's colours", "Brown bears come in other colours too."],
   ["accent", "App colours", "The accent colour of buttons, bars and highlights, in light and dark mode."], ["voice", "Reading voice", "Pick which voice reads the Hindi aloud."]];
 
@@ -41,8 +41,8 @@ const pearls = () => Math.max(0, pearlsEarned() - pearlsSpent()); // never below
 const owns = id => !!app.owned[id];
 /* the pearls a run just earned: its lesson's first 100% (results() passes the best score from before the run) */
 const pearlsFor = (lesson, before, pct) => pct === 100 && before !== 100 ? (lesson.test ? PEARL.test : PEARL.lesson) : 0;
-function pearlSVG(h){
-  return `<svg class="pearl" viewBox="0 0 20 20" width="${h}" height="${h}" aria-hidden="true" focusable="false"><defs><radialGradient id="pearl-g" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f3eefc"/><stop offset=".8" stop-color="#d8cdea"/><stop offset="1" stop-color="#b9a9d6"/></radialGradient></defs><circle cx="10" cy="10" r="8.6" fill="url(#pearl-g)" stroke="#a796c8" stroke-width=".8"/><ellipse cx="7.2" cy="6.6" rx="2.3" ry="1.5" fill="#fff" opacity=".9"/></svg>`;
+function pearlSVG(h){  /* a martisor: a red-and-white twisted cord with a small gold charm (the function name is from the Hindi app's pearls) */
+  return `<svg class="pearl" viewBox="0 0 20 20" width="${h}" height="${h}" aria-hidden="true" focusable="false"><path d="M3.5,2.5Q10,13 16.5,2.5" fill="none" stroke="#d62839" stroke-width="2.6" stroke-linecap="round"/><path d="M3.5,2.5Q10,13 16.5,2.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="2.2 2.6" stroke-linecap="round"/><circle cx="10" cy="14" r="4.6" fill="#f2ab12" stroke="#b88710" stroke-width=".9"/><circle cx="10" cy="14" r="2.2" fill="#ffd96b"/></svg>`;
 }
 
 /* ---- the look in use: app colours on <html>, Ursu's fur as custom properties ---- */
@@ -50,7 +50,7 @@ const motuVars = k => Object.entries(MOTU_PAL[k] || {}).filter(([p]) => p !== "n
 function lookOf(kind){ const L = app.look || {}, k = L[kind] || (kind === "motu" ? L.moti : undefined);  /* L.moti: the key before Moti became Ursu */ return k && (k === SHOP_FREE[kind] || owns(`${kind === "confetti" ? "cf" : kind === "motu" ? "mo" : "ac"}-${k}`)) ? k : SHOP_FREE[kind]; }
 function applyLook(){
   const h = document.documentElement, ac = lookOf("accent");
-  if (ac === "violet") h.removeAttribute("data-accent"); else h.setAttribute("data-accent", ac);
+  if (ac === "tricolour") h.removeAttribute("data-accent"); else h.setAttribute("data-accent", ac);
   Object.entries(MOTU_PAL[lookOf("motu")]).forEach(([p, c]) => { if (p !== "name") h.style.setProperty("--m-" + p, c); });
 }
 
@@ -74,7 +74,7 @@ function chosenVoice(){
 
 /* ---- streak rewards ---- */
 function streakToasts(s0, s1){
-  if (s1.ghee > s0.ghee) setTimeout(() => { toast(`<span class="ti">${gheeSVG(34)}</span><span><b>A pot of ghee!</b><small>Your ${s1.streak}-day streak earned it. If you miss a day, it keeps your diya lit. You have ${s1.ghee} of ${GHEE_MAX}.</small></span>`); sfx("badge"); }, 500);
+  if (s1.ghee > s0.ghee) setTimeout(() => { toast(`<span class="ti">${gheeSVG(34)}</span><span><b>A log for the fire!</b><small>Your ${s1.streak}-day streak earned it. If you miss a day, it keeps your fire burning. You have ${s1.ghee} of ${GHEE_MAX}.</small></span>`); sfx("badge"); }, 500);
   PERKS.filter(p => s0.best < p.days && s1.best >= p.days).forEach((p, i) => setTimeout(() => {
     toast(`<span class="ti">${p.icon}</span><span><b>Unlocked: ${esc(p.name)}</b><small>${esc(p.desc)}. A ${p.days}-day streak opened it.</small></span>`); sfx("badge");
   }, 1300 + i * 900));
@@ -88,7 +88,7 @@ function perkNextHTML(best){
 function perksHTML(){
   const best = streakNow().best;
   return `<details class="badges perks"><summary>Streak rewards <span class="bcount">${PERKS.filter(p => best >= p.days).length} of ${PERKS.length}</span></summary>
-    <p class="note">They open at a streak of that many days, and stay open when a streak ends. Your best streak is ${best} ${best === 1 ? "day" : "days"}. Every 7th day of a streak also brings a pot of ghee (up to ${GHEE_MAX}), which keeps your diya lit through a missed day.</p>
+    <p class="note">They open at a streak of that many days, and stay open when a streak ends. Your best streak is ${best} ${best === 1 ? "day" : "days"}. Every 7th day of a streak also brings a spare log (up to ${GHEE_MAX}), which keeps your fire burning through a missed day.</p>
     <div class="bgrid">${PERKS.map(p => `<div class="badge${best >= p.days ? " got" : ""}"><span class="bi">${p.icon}</span><b>${esc(p.name)}</b><small>${best >= p.days ? esc(p.desc) : `A ${p.days}-day streak`}</small></div>`).join("")}</div></details>`;
 }
 /* the day's pick from a list: the same all day, so re-renders don't shuffle it */
@@ -148,14 +148,14 @@ function shopItemHTML(it){
   else if (it.kind === "accent") prev = `<span class="shsw" data-accent-sw="${it.key}">${ACCENTS[it.key].sw.map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
   if (it.kind === "voice" && !mine && voiceChoices().length < 2) return `<div class="shitem"><b>${esc(it.name)}</b><small class="note">Only one Hindi voice is available here, so there is nothing to choose between. The claude.ai page offers more.</small><span class="score">${pearlSVG(14)} ${it.price}</span></div>`;
   const act = mine ? (it.kind === "voice" ? "" : cur ? `<span class="score ok">In use</span>` : `<button class="chip" data-use="${it.id}">Use</button>`)
-    : bal >= it.price ? `<button class="chip shbuy" data-buy="${it.id}">${pearlSVG(14)} ${it.price}</button>` : `<span class="score" title="${it.price - bal} more pearls needed">${pearlSVG(14)} ${it.price}</span>`;
+    : bal >= it.price ? `<button class="chip shbuy" data-buy="${it.id}">${pearlSVG(14)} ${it.price}</button>` : `<span class="score" title="${it.price - bal} more mărțișoare needed">${pearlSVG(14)} ${it.price}</span>`;
   return `<div class="shitem${mine ? " got" : ""}">${prev}<b>${esc(it.name)}</b>${act}</div>`;
 }
 function shopFreeHTML(kind){
   const cur = lookOf(kind) === SHOP_FREE[kind];
-  const name = kind === "confetti" ? CONFETTI_NAMES.classic : kind === "motu" ? `${MOTU_PAL.brown.name} Ursu` : `${ACCENTS.violet.name} colours`;
+  const name = kind === "confetti" ? CONFETTI_NAMES.classic : kind === "motu" ? `${MOTU_PAL.brown.name} Ursu` : `${ACCENTS.tricolour.name} colours`;
   const prev = kind === "confetti" ? `<button class="chip shtry" data-try="classic">Try</button>` : kind === "motu" ? `<span class="shmotu" style="${motuVars("brown")}">${motuSVG("hello", {h:54})}</span>`
-    : `<span class="shsw">${ACCENTS.violet.sw.map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
+    : `<span class="shsw">${ACCENTS.tricolour.sw.map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
   return `<div class="shitem got">${prev}<b>${esc(name)}</b>${cur ? `<span class="score ok">In use</span>` : `<button class="chip" data-usefree="${kind}">Use</button>`}</div>`;
 }
 function voicePickHTML(){
@@ -166,8 +166,8 @@ function voicePickHTML(){
 }
 function shopHTML(){
   const bal = pearls();
-  return `<details class="badges shop" id="shop"><summary>Pearl shop <span class="bcount">${pearlSVG(16)} ${bal}</span></summary>
-    <p class="note">Pearls (<span class="hi" lang="hi">मोती</span>) come from your first 100% on each lesson (${PEARL.lesson} pearls) and each unit test (${PEARL.test}). Spend them on new looks. Nothing here changes the lessons.</p>
+  return `<details class="badges shop" id="shop"><summary>Mărțișor shop <span class="bcount">${pearlSVG(16)} ${bal}</span></summary>
+    <p class="note">Mărțișoare (the red-and-white charms people give each other on 1 March) come from your first 100% on each lesson (${PEARL.lesson}) and each unit test (${PEARL.test}). Spend them on new looks. Nothing here changes the lessons.</p>
     ${SHOP_KINDS.map(([k, t, d]) => `<h3>${esc(t)}</h3><p class="note">${esc(d)}</p><div class="shgrid">${k !== "voice" ? shopFreeHTML(k) : ""}${SHOP.filter(i => i.kind === k).map(shopItemHTML).join("")}</div>${k === "voice" ? voicePickHTML() : ""}`).join("")}
     <p class="note shmsg" role="status"></p></details>`;
 }

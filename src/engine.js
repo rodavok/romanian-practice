@@ -55,7 +55,7 @@ const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 const body = v => { const {_t, ...b} = v; return JSON.stringify(b); };
 const seen = {}; // key -> body last stored, so save() writes only what changed
 /* app-wide settings and the game layer (src/fun.js): XP earned per day, badges with the time they were earned, daily goal,
-   sound effects; and the pearl shop (src/rewards.js): owned {item id: [time, pearls paid]} and look, the choices in use */
+   sound effects; and the mărțișor shop (src/rewards.js): owned {item id: [time, pearls paid]} and look, the choices in use */
 const appDefaults = v => { const a = Object.assign({translit:false, trv:1, level:1, unlockAll:false, reviewDay:null, reviewBest:null, xpDays:{}, badges:{}, gloss:{}, goal:100, sfx:true, reasons:false, owned:{}, look:{}}, v || {}); if (!LEVELS[a.level] || LEVELS[a.level].gone) a.level = 1; a.xpDays = a.xpDays || {}; a.badges = a.badges || {}; a.gloss = a.gloss || {}; a.owned = a.owned || {}; a.look = Object.assign({confetti:"classic", motu:"blue", accent:"violet", voice:""}, a.look); return a; };
 let app = appDefaults(load(APPKEY));
 /* romanisation is off by default: saved state from before that (no trv) is switched off once; the question page has a
@@ -692,7 +692,7 @@ function home(){
   <nav class="hnav" aria-label="Sections">
     ${tile(`data-go="review"`, "↻", "Daily review", rp.done.length ? esc(r.text) : "Opens when you pass a unit test", rp.done.length && r.nrev && !r.doneToday ? " due" : "")}
     ${tile(`data-go="units"`, `<span lang="hi">क</span>`, "Units", `${openN} open · ${passedN} of ${UNITS.length} tests passed`)}
-    ${tile(`data-go="rewards"`, pearlSVG(26), "Rewards", `${np} of ${PERKS.length} streak rewards · ${pearls()} pearls · ${nb} of ${BADGES.length} badges`)}
+    ${tile(`data-go="rewards"`, pearlSVG(26), "Rewards", `${np} of ${PERKS.length} streak rewards · ${pearls()} mărțișoare · ${nb} of ${BADGES.length} badges`)}
     ${glTerms().length ? tile(`data-gl="*"`, "📖", "Glossary", `${glCount().n} of ${glCount().of} unlocked`) : ""}
     ${tile(`data-go="settings"`, ICON.gear, "Settings", `${esc(LEVELS[app.level].name)} level · backup and restore`, " set")}
   </nav>`;

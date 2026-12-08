@@ -1,20 +1,20 @@
-/* Rewards (src/rewards.js): streak rewards, the pearl shop, word of the day, "Your Hindi so far", and the accent themes.
+/* Rewards (src/rewards.js): streak rewards, the martisor shop, word of the day, "Your Hindi so far", and the accent themes.
    An accent theme changes only the accent tokens (buttons, bars, highlights); sound colours, gender colours,
    right/wrong and the greys stay as they are. Each theme sets light values, then dark under both dark selectors. */
-:root[data-accent="marigold"]{--accent:#b35a00;--btn:#9e4f00;--btn-ink:#fff;--grad:linear-gradient(120deg,#ffb627 0%,#ff8a1f 50%,#e0531f 100%);--glow:rgba(255,138,31,.3);--hero:linear-gradient(135deg,#fff 0%,#fff6e6 60%,#fff1e6 100%)}
-:root[data-accent="peacock"]{--accent:#00796b;--btn:#006a5e;--btn-ink:#fff;--grad:linear-gradient(120deg,#1fb28f 0%,#14879a 50%,#2f5fd0 100%);--glow:rgba(20,135,154,.28);--hero:linear-gradient(135deg,#fff 0%,#ebf8f5 60%,#edf2ff 100%)}
-:root[data-accent="rose"]{--accent:#bd2f68;--btn:#a42659;--btn-ink:#fff;--grad:linear-gradient(120deg,#ff8fab 0%,#f6407e 50%,#bd2f68 100%);--glow:rgba(246,64,126,.28);--hero:linear-gradient(135deg,#fff 0%,#fff0f5 60%,#fff3ee 100%)}
-:root[data-accent="indigo"]{--accent:#3b4fc4;--btn:#3242aa;--btn-ink:#fff;--grad:linear-gradient(120deg,#4f8cff 0%,#3b4fc4 50%,#7a4fd6 100%);--glow:rgba(59,79,196,.28);--hero:linear-gradient(135deg,#fff 0%,#f0f3ff 60%,#f5f0ff 100%)}
+:root[data-accent="sunflower"]{--accent:#8a5a00;--btn:#7a4f00;--btn-ink:#fff;--grad:linear-gradient(120deg,#ffbf1f 0%,#f29a0c 50%,#c76a00 100%);--glow:rgba(242,154,12,.3);--hero:linear-gradient(135deg,#fff 0%,#fff8e1 60%,#fff3d6 100%)}
+:root[data-accent="poppy"]{--accent:#b3202f;--btn:#9c1b28;--btn-ink:#fff;--grad:linear-gradient(120deg,#ff6b6b 0%,#e03a3e 50%,#b3131f 100%);--glow:rgba(214,40,57,.28);--hero:linear-gradient(135deg,#fff 0%,#fff0f0 60%,#fff4ee 100%)}
+:root[data-accent="fir"]{--accent:#1f6f4a;--btn:#185c3c;--btn-ink:#fff;--grad:linear-gradient(120deg,#3dbd7d 0%,#1f8a5a 50%,#14614a 100%);--glow:rgba(31,138,90,.28);--hero:linear-gradient(135deg,#fff 0%,#eef8f2 60%,#eef5ff 100%)}
+:root[data-accent="plum"]{--accent:#6a3fb5;--btn:#5a35a0;--btn-ink:#fff;--grad:linear-gradient(120deg,#9b6cf0 0%,#6a3fb5 50%,#4a2c8f 100%);--glow:rgba(106,63,181,.28);--hero:linear-gradient(135deg,#fff 0%,#f6f0ff 60%,#f3f0ff 100%)}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"])[data-accent="marigold"]{--accent:#ffb35c;--btn:#ffb35c;--btn-ink:#2b1600;--grad:linear-gradient(120deg,#ffc94d 0%,#ff9a3c 50%,#ff6a3c 100%);--glow:rgba(255,154,60,.3);--hero:linear-gradient(135deg,#2c2519 0%,#33271a 60%,#2a2219 100%)}
-  :root:not([data-theme="light"])[data-accent="peacock"]{--accent:#4fd6c0;--btn:#4fd6c0;--btn-ink:#062a24;--grad:linear-gradient(120deg,#4fe0b8 0%,#36b5c9 50%,#6f95ff 100%);--glow:rgba(79,214,192,.25);--hero:linear-gradient(135deg,#1b2a28 0%,#1c2731 60%,#1f2433 100%)}
-  :root:not([data-theme="light"])[data-accent="rose"]{--accent:#ff85ad;--btn:#ff85ad;--btn-ink:#330d1c;--grad:linear-gradient(120deg,#ffa8c0 0%,#ff5c93 50%,#e0508a 100%);--glow:rgba(255,92,147,.3);--hero:linear-gradient(135deg,#2e2028 0%,#33202b 60%,#2f2222 100%)}
-  :root:not([data-theme="light"])[data-accent="indigo"]{--accent:#93a2ff;--btn:#93a2ff;--btn-ink:#10163a;--grad:linear-gradient(120deg,#7fb0ff 0%,#7184ff 50%,#a874ff 100%);--glow:rgba(113,132,255,.3);--hero:linear-gradient(135deg,#1f2235 0%,#22213a 60%,#262236 100%)}
+  :root:not([data-theme="light"])[data-accent="sunflower"]{--accent:#ffd166;--btn:#ffd166;--btn-ink:#2b1f00;--grad:linear-gradient(120deg,#ffd95e 0%,#ffb627 50%,#f29a0c 100%);--glow:rgba(255,200,61,.3);--hero:linear-gradient(135deg,#2c2a19 0%,#332d1a 60%,#2a2619 100%)}
+  :root:not([data-theme="light"])[data-accent="poppy"]{--accent:#ff8a8a;--btn:#ff8a8a;--btn-ink:#3a0a10;--grad:linear-gradient(120deg,#ff9a8f 0%,#ff5a67 50%,#e0405a 100%);--glow:rgba(255,90,103,.3);--hero:linear-gradient(135deg,#2e2020 0%,#33201f 60%,#2f2222 100%)}
+  :root:not([data-theme="light"])[data-accent="fir"]{--accent:#6fdc9f;--btn:#6fdc9f;--btn-ink:#06281a;--grad:linear-gradient(120deg,#7be8b0 0%,#3fc589 50%,#2fa08a 100%);--glow:rgba(63,197,137,.25);--hero:linear-gradient(135deg,#1b2a22 0%,#1c2a28 60%,#1f2a31 100%)}
+  :root:not([data-theme="light"])[data-accent="plum"]{--accent:#b79cff;--btn:#b79cff;--btn-ink:#1b1233;--grad:linear-gradient(120deg,#c4a6ff 0%,#9b7cf0 50%,#7a5ce0 100%);--glow:rgba(155,124,240,.3);--hero:linear-gradient(135deg,#241f35 0%,#271f3a 60%,#2a2236 100%)}
 }
-:root[data-theme="dark"][data-accent="marigold"]{--accent:#ffb35c;--btn:#ffb35c;--btn-ink:#2b1600;--grad:linear-gradient(120deg,#ffc94d 0%,#ff9a3c 50%,#ff6a3c 100%);--glow:rgba(255,154,60,.3);--hero:linear-gradient(135deg,#2c2519 0%,#33271a 60%,#2a2219 100%)}
-:root[data-theme="dark"][data-accent="peacock"]{--accent:#4fd6c0;--btn:#4fd6c0;--btn-ink:#062a24;--grad:linear-gradient(120deg,#4fe0b8 0%,#36b5c9 50%,#6f95ff 100%);--glow:rgba(79,214,192,.25);--hero:linear-gradient(135deg,#1b2a28 0%,#1c2731 60%,#1f2433 100%)}
-:root[data-theme="dark"][data-accent="rose"]{--accent:#ff85ad;--btn:#ff85ad;--btn-ink:#330d1c;--grad:linear-gradient(120deg,#ffa8c0 0%,#ff5c93 50%,#e0508a 100%);--glow:rgba(255,92,147,.3);--hero:linear-gradient(135deg,#2e2028 0%,#33202b 60%,#2f2222 100%)}
-:root[data-theme="dark"][data-accent="indigo"]{--accent:#93a2ff;--btn:#93a2ff;--btn-ink:#10163a;--grad:linear-gradient(120deg,#7fb0ff 0%,#7184ff 50%,#a874ff 100%);--glow:rgba(113,132,255,.3);--hero:linear-gradient(135deg,#1f2235 0%,#22213a 60%,#262236 100%)}
+:root[data-theme="dark"][data-accent="sunflower"]{--accent:#ffd166;--btn:#ffd166;--btn-ink:#2b1f00;--grad:linear-gradient(120deg,#ffd95e 0%,#ffb627 50%,#f29a0c 100%);--glow:rgba(255,200,61,.3);--hero:linear-gradient(135deg,#2c2a19 0%,#332d1a 60%,#2a2619 100%)}
+:root[data-theme="dark"][data-accent="poppy"]{--accent:#ff8a8a;--btn:#ff8a8a;--btn-ink:#3a0a10;--grad:linear-gradient(120deg,#ff9a8f 0%,#ff5a67 50%,#e0405a 100%);--glow:rgba(255,90,103,.3);--hero:linear-gradient(135deg,#2e2020 0%,#33201f 60%,#2f2222 100%)}
+:root[data-theme="dark"][data-accent="fir"]{--accent:#6fdc9f;--btn:#6fdc9f;--btn-ink:#06281a;--grad:linear-gradient(120deg,#7be8b0 0%,#3fc589 50%,#2fa08a 100%);--glow:rgba(63,197,137,.25);--hero:linear-gradient(135deg,#1b2a22 0%,#1c2a28 60%,#1f2a31 100%)}
+:root[data-theme="dark"][data-accent="plum"]{--accent:#b79cff;--btn:#b79cff;--btn-ink:#1b1233;--grad:linear-gradient(120deg,#c4a6ff 0%,#9b7cf0 50%,#7a5ce0 100%);--glow:rgba(155,124,240,.3);--hero:linear-gradient(135deg,#241f35 0%,#271f3a 60%,#2a2236 100%)}
 
 /* Ursu's Hindi greeting, at the top of the home bubble */
 .greet{display:block;margin-bottom:4px;cursor:pointer}

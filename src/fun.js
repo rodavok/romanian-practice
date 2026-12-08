@@ -1,4 +1,4 @@
-/* ---- the game layer: XP, a daily goal, a streak of practice days kept lit by ghee, levels, combos, badges,
+/* ---- the game layer: XP, a daily goal, a streak of practice days kept burning by spare logs, levels, combos, badges,
    sound effects and confetti. State lives in app (src/engine.js): xpDays {day number: XP that day}, badges {id:
    time earned}, goal and sfx. Streak, ghee and level are worked out from xpDays, never stored, so two devices that
    sync (per-day max, badge union: mergeFun) always agree. Nothing here times, limits or hides a question, the Why
@@ -29,7 +29,7 @@ const xpTotal = () => Object.values(app.xpDays).reduce((a, b) => a + b, 0);
 const goalXP = () => app.goal || 100;
 function addXP(n){ if (n > 0){ const d = today(); app.xpDays[d] = xpOn(d) + n; } }
 /* the streak: days in a row with some XP, ending today, or yesterday while today has none yet (it is still alive).
-   A day missed is kept by a pot of ghee if one is in stock, so the diya stays lit: one pot comes with every 7th day
+   A day missed is kept by a spare log if one is in stock, so the fire stays lit: one pot comes with every 7th day
    of a streak, up to 3 held, and the oldest missed day uses one first. A kept day doesn't add to the streak.
    Today without XP is not judged yet, so it never spends a pot. best is the longest streak ever (streak rewards). */
 const GHEE_EVERY = 7, GHEE_MAX = 3;
@@ -51,18 +51,19 @@ const streak = () => streakNow().streak;
 function levelOf(total){ let L = 1, need = 100; while (total >= need){ total -= need; L++; need = 100 + 50 * (L - 1); } return {L, into:total, need}; }
 const funSnapshot = () => { const s = streakNow(); return {total:xpTotal(), today:xpOn(today()), streak:s.streak, ghee:s.ghee, best:s.best, level:levelOf(xpTotal()).L}; };
 
-/* the diya (the streak's lamp: lit once today has XP) and a pot of ghee, drawn so they look the same everywhere */
+/* the streak's fire (lit once today has XP: a flame over two crossed logs) and a log of firewood (a spare log that keeps the fire going through a missed day), drawn so they look the same everywhere.
+   The function names still say diya and ghee: they began as the Hindi app's lamp and pot. */
 function diyaSVG(lit, h){
   return `<svg class="diya${lit ? " lit" : ""}" viewBox="0 0 40 40" width="${h}" height="${h}" aria-hidden="true" focusable="false">${lit
-    ? `<ellipse cx="20" cy="17" rx="9" ry="11" class="dy-glow"/><path d="M20,3C24.5,10 26.5,14.5 26.5,18.5C26.5,22.6 23.6,25 20,25C16.4,25 13.5,22.6 13.5,18.5C13.5,14.5 15.5,10 20,3Z" fill="#ff9f1c"/><path d="M20,10.5C22.4,14.6 23.4,16.8 23.4,19.2C23.4,21.4 21.9,22.7 20,22.7C18.1,22.7 16.6,21.4 16.6,19.2C16.6,16.8 17.6,14.6 20,10.5Z" fill="#ffe27a"/>`
-    : ""}<path d="M20,21.5V25" stroke="#5b3b2a" stroke-width="2" stroke-linecap="round"/><path d="M2.5,23.5C9,25.5 31,25.5 38.5,20C37.5,30.5 30,36.5 20,36.5C10,36.5 3.5,31 2.5,23.5Z" fill="#c8602a"/><path d="M2.5,23.5C9,26.5 31,26.5 38.5,20" stroke="#ec8a48" stroke-width="2.2" fill="none" stroke-linecap="round"/><g fill="#ffd27a"><circle cx="12" cy="30" r="1.4"/><circle cx="20" cy="31.5" r="1.4"/><circle cx="28" cy="30" r="1.4"/></g></svg>`;
+    ? `<ellipse cx="20" cy="19" rx="10" ry="12" class="dy-glow"/><path d="M20,3C24.5,10 26.5,14.5 26.5,18.5C26.5,22.6 23.6,26 20,26C16.4,26 13.5,22.6 13.5,18.5C13.5,14.5 15.5,10 20,3Z" fill="#ff7a1f"/><path d="M20,9C23.2,13.6 24.6,16.6 24.6,19.4C24.6,22.2 22.6,24.4 20,24.4C17.4,24.4 15.4,22.2 15.4,19.4C15.4,16.6 16.8,13.6 20,9Z" fill="#ffb627"/><path d="M20,15.5C21.8,18 22.4,19.4 22.4,20.8C22.4,22.2 21.4,23.2 20,23.2C18.6,23.2 17.6,22.2 17.6,20.8C17.6,19.4 18.2,18 20,15.5Z" fill="#ffe9a0"/>`
+    : ""}<rect x="4" y="28" width="32" height="7" rx="3.5" transform="rotate(-9 20 31.5)" fill="#6b3f22"/><rect x="4" y="28" width="32" height="7" rx="3.5" transform="rotate(9 20 31.5)" fill="#8e5a34"/><ellipse cx="33.5" cy="29.3" rx="1.8" ry="3" transform="rotate(9 33.5 29.3)" fill="#d9a46a"/><ellipse cx="6.5" cy="29.3" rx="1.8" ry="3" transform="rotate(-9 6.5 29.3)" fill="#d9a46a"/></svg>`;
 }
 function gheeSVG(h, empty){
   return `<svg class="ghee${empty ? " empty" : ""}" viewBox="0 0 40 40" width="${h}" height="${h}" aria-hidden="true" focusable="false">${empty
-    ? `<path d="M7,15C7,27 12,33 20,33C28,33 33,27 33,15" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><ellipse cx="20" cy="15" rx="13" ry="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>`
-    : `<path d="M7,15C7,27 12,33 20,33C28,33 33,27 33,15Z" fill="#d39a1c"/><path d="M11,21C12,27 15,30 19,31" stroke="#f3cc63" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="15" rx="13" ry="4" fill="#ffe08a" stroke="#b07a10" stroke-width="1.6"/><ellipse cx="16" cy="14.2" rx="4" ry="1.1" fill="#fff6cf"/>`}</svg>`;
+    ? `<rect x="5" y="14" width="26" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><ellipse cx="32" cy="21" rx="4" ry="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>`
+    : `<rect x="5" y="14" width="27" height="14" rx="4" fill="#8e5a34"/><path d="M10,18H26M12,23H28" stroke="#6b3f22" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="32" cy="21" rx="4.5" ry="7" fill="#d9a46a" stroke="#6b3f22" stroke-width="1.6"/><ellipse cx="32" cy="21" rx="2" ry="3.4" fill="none" stroke="#a9763f" stroke-width="1.2"/>`}</svg>`;
 }
-const gheeRow = n => `<span class="gheerow" title="Ghee: ${n} of ${GHEE_MAX}">${[...Array(GHEE_MAX)].map((_, i) => gheeSVG(16, i >= n)).join("")}</span>`;
+const gheeRow = n => `<span class="gheerow" title="Logs: ${n} of ${GHEE_MAX}">${[...Array(GHEE_MAX)].map((_, i) => gheeSVG(16, i >= n)).join("")}</span>`;
 
 /* ---- badges ---- */
 const BADGES = [
@@ -167,7 +168,7 @@ function funResults(pct, n, newPearls){
       <div class="fstat"><span class="flame${stUp ? " up" : ""}">${diyaSVG(a.today > 0, 34)}</span><b>${a.streak}</b><small>${stUp ? (a.streak === 1 ? "Streak started!" : "Streak extended!") : "day streak"}</small>${gheeRow(a.ghee)}</div>
       <div class="fstat"><b class="lv">Level ${lv.L}</b><div class="bar lvbar"><i style="width:${Math.round(100 * lv.into / lv.need)}%"></i></div><small>${lvUp ? "Level up!" : `${lv.need - lv.into} XP to level ${lv.L + 1}`}</small></div>
     </div>
-    ${newPearls ? `<p class="fhi fpearl">${pearlSVG(22)} +${newPearls} pearls for your first 100% on this ${l.test ? "test" : "lesson"}</p>` : ""}
+    ${newPearls ? `<p class="fhi fpearl">${pearlSVG(22)} +${newPearls} mărțișoare for your first 100% on this ${l.test ? "test" : "lesson"}</p>` : ""}
     ${goalHit ? `<p class="fhi">🎯 Daily goal reached!</p>` : ""}${lvUp ? `<p class="fhi">🚀 You reached level ${lv.L}!</p>` : ""}
     ${run.newBadges.length ? `<div class="fbadges">${run.newBadges.map(x => `<span class="badge got"><span class="bi">${x.icon}</span><b>${esc(x.name)}</b></span>`).join("")}</div>` : ""}
   </div>`;
@@ -247,7 +248,7 @@ function heroHTML(){
   const kept = new Set(sc.saved), keptNow = sc.saved.filter(d => d >= d0 - 2 && st > 0);
   const days = [...Array(7)].map((_, i) => d0 - 6 + i), wd = d => new Date(d * 86400000).toLocaleDateString(undefined, {weekday:"narrow", timeZone:"UTC"});
   const msg = t ? (t >= g ? "Goal done for today. Anything more is a bonus." : `${g - t} XP to today's goal.`)
-    : st ? `${keptNow.length ? `Ghee kept your diya lit while you were away. ` : ""}Practise today to keep your ${st}-day streak.` : "Answer a question to start a streak.";
+    : st ? `${keptNow.length ? `A spare log kept your fire burning while you were away. ` : ""}Practise today to keep your ${st}-day streak.` : "Answer a question to start a streak.";
   // Ursu: asleep until today's first answer (awake for someone who has never practised), happy once the goal is met
   const mood = !t && xpTotal() ? "rest" : t >= g ? "right" : "hello";
   return `<section class="hero">
@@ -257,7 +258,7 @@ function heroHTML(){
       ${ringHTML(t, g, "XP today")}
       <div class="fstat"><b class="lv">Level ${lv.L}</b><div class="bar lvbar"><i style="width:${Math.round(100 * lv.into / lv.need)}%"></i></div><small>${lv.into} / ${lv.need} XP</small></div>
     </div>
-    <div class="week">${days.map(d => { const x = xpOn(d); return `<span class="day${x ? " on" : ""}${kept.has(d) ? " kept" : ""}${x >= g ? " met" : ""}${d === d0 ? " now" : ""}" title="${kept.has(d) ? "Kept by ghee" : `${x} XP`}"><i>${x >= g ? "★" : x ? diyaSVG(true, 22) : kept.has(d) ? gheeSVG(20) : ""}</i><small>${wd(d)}</small></span>`; }).join("")}</div>
+    <div class="week">${days.map(d => { const x = xpOn(d); return `<span class="day${x ? " on" : ""}${kept.has(d) ? " kept" : ""}${x >= g ? " met" : ""}${d === d0 ? " now" : ""}" title="${kept.has(d) ? "Kept by a spare log" : `${x} XP`}"><i>${x >= g ? "★" : x ? diyaSVG(true, 22) : kept.has(d) ? gheeSVG(20) : ""}</i><small>${wd(d)}</small></span>`; }).join("")}</div>
     ${perkNextHTML(sc.best)}
     ${nx ? `<button class="go cta" id="cont"><span>Continue</span><small>${nx.label.split(/\s+/).some(isHi) ? `<span class="hi" lang="hi">${esc(nx.label)}</span>` : esc(nx.label)} · ${esc(nx.sub)}</small></button>` : ""}
     <div class="goalrow"><span class="note">Daily goal</span><div class="seg" role="group" aria-label="Daily goal">${GOALS.map(x => `<button data-goal="${x.xp}" aria-pressed="${x.xp === g}" title="${x.name}">${x.xp} XP</button>`).join("")}</div></div>
@@ -280,32 +281,32 @@ function toast(html){
   fxLayer().appendChild(t);
   setTimeout(() => t.classList.add("out"), 3200); setTimeout(() => t.remove(), 3700);
 }
-/* confetti in the style picked in the shop (src/rewards.js): paper, marigold or rose petals, or jasmine flowers.
+/* confetti in the style picked in the shop (src/rewards.js): paper, poppy or sunflower petals, or daisies.
    Petals and flowers fall slower and sway; o.style overrides the choice (the shop's "Try" button) */
 const CONFETTI = {
-  classic:{cols:["#ff9a3c", "#ff3d7f", "#a24bf0", "#5a35b5", "#ffd23f", "#2ec4b6"], g:.32, drag:.99, sway:0, life:1},
-  marigold:{cols:["#ff9a1f", "#ffb627", "#ff7b00", "#ffc94d", "#f26b0f"], g:.17, drag:.985, sway:.09, life:1.4},
-  rose:{cols:["#d7263d", "#f25c7a", "#ff8fab", "#b3133a", "#e8436a"], g:.13, drag:.985, sway:.12, life:1.6},
-  jasmine:{cols:["#ffffff", "#fff8e7", "#f4f1ff"], g:.15, drag:.985, sway:.08, life:1.5}
+  classic:{cols:["#2a5bd7", "#f2ab12", "#d62839", "#5b8bff", "#ffd95e", "#ff6b6b"], g:.32, drag:.99, sway:0, life:1},
+  poppy:{cols:["#d62839", "#e8394a", "#f25c4a", "#b3131f", "#ff6b5e"], g:.17, drag:.985, sway:.09, life:1.4},
+  sunflower:{cols:["#f2ab12", "#ffc83d", "#ffd95e", "#e8970e", "#f7b92b"], g:.13, drag:.985, sway:.12, life:1.6},
+  daisy:{cols:["#ffffff", "#fffdf3", "#f1f6ff"], g:.15, drag:.985, sway:.08, life:1.5}
 };
 function confettiPiece(x, p, k){
   if (k === "classic"){ x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); return; }
-  if (k === "marigold"){ // a fan-shaped petal with a frilled outer edge and a darker vein
+  if (k === "poppy"){ // a fan-shaped petal with a frilled outer edge and a darker vein
     const w = p.w * .7 + 1, h = p.h + 5;
     x.fillStyle = p.c; x.beginPath(); x.moveTo(0, h * .6);
     x.quadraticCurveTo(-w * 1.2, 0, -w, -h * .45);
     for (let i = 0; i < 4; i++){ const x0 = -w + i * w / 2; x.quadraticCurveTo(x0 + w / 4, -h * (i % 2 ? .62 : .8), x0 + w / 2, -h * .45); }
     x.quadraticCurveTo(w * 1.2, 0, 0, h * .6); x.fill();
-    x.strokeStyle = "rgba(170,60,0,.45)"; x.lineWidth = 1; x.beginPath(); x.moveTo(0, h * .5); x.lineTo(0, -h * .35); x.stroke(); return;
+    x.strokeStyle = "rgba(120,20,20,.45)"; x.lineWidth = 1; x.beginPath(); x.moveTo(0, h * .5); x.lineTo(0, -h * .35); x.stroke(); return;
   }
-  if (k === "rose"){ // a curled teardrop petal
+  if (k === "sunflower"){ // a long teardrop petal
     const s = p.w * .9 + 2;
     x.fillStyle = p.c; x.beginPath(); x.moveTo(0, -s);
     x.bezierCurveTo(s * 1.1, -s * .7, s * .9, s * .8, 0, s);
     x.bezierCurveTo(-s * .9, s * .8, -s * 1.1, -s * .7, 0, -s); x.fill();
     x.fillStyle = "rgba(255,255,255,.18)"; x.beginPath(); x.ellipse(-s * .25, -s * .2, s * .22, s * .5, -.3, 0, Math.PI * 2); x.fill(); return;
   }
-  // jasmine: five petals round a yellow eye
+  // daisy: five petals round a yellow eye
   const r = p.w * .45 + 2;
   x.fillStyle = p.c; x.strokeStyle = "rgba(120,110,150,.35)"; x.lineWidth = .8;
   for (let i = 0; i < 5; i++){ x.save(); x.rotate(i * Math.PI * 2 / 5); x.beginPath(); x.ellipse(0, -r, r * .55, r, 0, 0, Math.PI * 2); x.fill(); x.stroke(); x.restore(); }
