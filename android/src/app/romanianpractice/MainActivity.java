@@ -30,7 +30,7 @@ import org.json.JSONObject;
  *   - speech, through Android's text-to-speech in Romanian;
  *   - saving and loading a backup file, through the system file picker;
  *   - the back button, which steps back inside the app before leaving it;
- *   - practice reminders: the page reports its progress and draws Motu, Reminders.java does the rest.
+ *   - practice reminders: the page reports its progress and draws Ursu, Reminders.java does the rest.
  */
 public class MainActivity extends Activity {
   private static final int PICK_FILE = 1, SAVE_FILE = 2, ASK_NOTIFY = 3;
@@ -129,7 +129,7 @@ public class MainActivity extends Activity {
       try { new JSONObject(json); } catch (Exception e) { return; }
       Reminders.prefs(MainActivity.this).edit().putString("forecast", json).apply();
     }
-    /** One of Motu's pictures as a base64 PNG, drawn by the page, kept in files/motu/ for notifications. */
+    /** One of Ursu's pictures as a base64 PNG, drawn by the page, kept in files/motu/ for notifications. */
     @JavascriptInterface public void saveArt(String name, String png) {
       if (!name.matches("[a-z]+-[a-z]+") || png.length() > 4_000_000) return;
       File dir = new File(getFilesDir(), "motu");
@@ -137,11 +137,11 @@ public class MainActivity extends Activity {
       try (FileOutputStream o = new FileOutputStream(new File(dir, name + ".png"))) { o.write(Base64.decode(png, Base64.DEFAULT)); }
       catch (Exception e) { }
     }
-    /** A sample reminder now, to see that notifications and Motu's picture work. */
+    /** A sample reminder now, to see that notifications and Ursu's picture work. */
     @JavascriptInterface public void testReminder() {
       android.content.SharedPreferences p = Reminders.prefs(MainActivity.this);
       Reminders.post(MainActivity.this, "Reminders are on",
-        String.format(Locale.ROOT, "Motu will nudge you at %d:%02d on days the goal isn't met.", p.getInt("hour", 19), p.getInt("minute", 0)), "judge");
+        String.format(Locale.ROOT, "Ursu will nudge you at %d:%02d on days the goal isn't met.", p.getInt("hour", 19), p.getInt("minute", 0)), "judge");
     }
     @JavascriptInterface public void openNotificationSettings() {
       runOnUiThread(() -> {

@@ -29,7 +29,7 @@ for (const u of units) Object.assign(allTr, u.distractors || {}, u.untaught || {
     if (miss.length){ errors++; console.log(`ERROR glyphs.json: ${miss.length} ledger form(s) have no sound-colour data (run node tools/glyphs.js): ${miss.slice(0, 8).join(" ")}${miss.length > 8 ? " …" : ""}`); }
   }
 }
-// Motu's greetings (content/authoring/greetings.js): every word taught by the line's unit, with a romanisation and an English gloss.
+// Ursu's greetings (content/authoring/greetings.js): every word taught by the line's unit, with a romanisation and an English gloss.
 {
   const G = require("../content/authoring/greetings.js"), byUnit = {};
   for (const k of Object.keys(ledger)) byUnit[k] = new Set(Object.keys(ledger).filter(j => +j <= +k).flatMap(j => Object.keys(ledger[j].forms)));

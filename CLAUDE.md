@@ -18,7 +18,7 @@ This is the Hindi app's code with its content, book, signing key and Hindi-only 
 3. Romanian is Latin script, so target-language tokens can't be told from English by script. Decide how strings are marked.
 4. Replace the glyph/stroke/pen pipeline (`tools/glyphs.js`, `tools/strokes.js`, `src/draw.js`) with something suited to Latin script, for example colouring ă â î ș ț and sound groups, or drop it at first.
 5. Rework grammar tables for Romanian: three genders, five cases, enclitic definite article, verb conjugation, ending names in explanations (`content/endings.json` format).
-6. New mascot, colour scheme, shop items and streak theme (Motu is Hindi-themed). New icon (`tools/icons.js`), which also needs a Latin font, not Noto Devanagari.
+6. Mascot and theme. Done so far: the mascot is Ursu, a squat brown bear in a blue-yellow-red scarf (`src/motu.js`, six poses, a martisor charm for "wow", a nightcap for "rest"; the identifiers still say `motu` on purpose, so another mascot can be swapped in without touching the rest of the app). The shop has fur colours (brown, honey, cinnamon, black, cream) and the app's default accent and gradient are blue, yellow and red (`src/style.css`). Vampire and hedgehog sketches were drawn and set aside for later. Still to do: the shop's accent presets, confetti and pearl names, the streak theme (diya and ghee), and the app icon (`tools/icons.js`, which also needs a Latin font, not Noto Devanagari).
 7. Author unit 1, then run the per-unit pipeline.
 
 ## Rules for every unit (carried over from Hindi)

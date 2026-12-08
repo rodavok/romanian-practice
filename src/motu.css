@@ -1,4 +1,4 @@
-/* Motu, the peachick mascot (src/motu.js). Its own colours are fixed; the bubble, "?", z's and sound waves use the theme tokens. */
+/* Ursu, the bear mascot (src/motu.js). Its own colours are fixed; the bubble, "?", z's and sound waves use the theme tokens. */
 .motu{display:block;flex:none}
 .motu .m-qb{fill:var(--card);stroke:var(--line);stroke-width:1.5}
 .motu .m-q{fill:var(--accent);font:700 24px var(--body)}
@@ -13,7 +13,7 @@ body.motu-talk .motu .m-shut{display:none}
 /* answer panel: beside the feedback text, never on a row of its own */
 .fb{display:flex;align-items:center;gap:10px}
 .fbt{flex:1;min-width:0}
-/* home: Motu with today's message in a speech bubble */
+/* home: Ursu with today's message in a speech bubble */
 .mhead{display:flex;align-items:center;gap:6px}
 .bubble{position:relative;flex:1;min-width:0;margin:0 0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
 .bubble::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}

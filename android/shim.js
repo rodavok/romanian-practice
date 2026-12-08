@@ -7,7 +7,7 @@
    - "Save backup file" goes to the system's save dialog;
    - the back button steps back through word pages, lessons and units before closing the app;
    - practice reminders: a Reminders row under the daily goal, the progress the reminders go by (sent after
-     every save) and Motu's pictures for them, drawn here from the same SVG as in the app (Reminders.java). */
+     every save) and Ursu's pictures for them, drawn here from the same SVG as in the app (Reminders.java). */
 (() => {
   const A = window.RomanianAndroid;
   if (!A) return;
@@ -91,9 +91,9 @@
   save = function(){ const r = save0.apply(this, arguments); try { pushProgress(); } catch (e) {} return r; };
   try { pushProgress(); } catch (e) {}
 
-  // Motu for notifications: a small square (the icon beside the text) and a wide picture (shown expanded)
-  const ART_CSS = ".m-open,.m-waves{display:none}.m-qb{fill:#fff;stroke:#dad7e2;stroke-width:1.5}" +
-    ".m-q{fill:#7a4fd6;font:700 24px sans-serif}.m-z{fill:#7a4fd6;font:700 18px sans-serif}.m-z2{font-size:24px}";
+  // Ursu for notifications: a small square (the icon beside the text) and a wide picture (shown expanded)
+  const ART_CSS = ".m-open,.m-waves{display:none}.m-qb{fill:#fff;stroke:#d8dde8;stroke-width:1.5}" +
+    ".m-q{fill:#2150b8;font:700 24px sans-serif}.m-z{fill:#2150b8;font:700 18px sans-serif}.m-z2{font-size:24px}";
   const drawArt = async (mood, W, H, mh, paint) => {
     motuDefs();
     const defs = document.querySelector("#motu-defs defs").innerHTML;
@@ -111,7 +111,7 @@
   };
   const softBg = (x, W, H) => {
     const g = x.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#ffe9c4"); g.addColorStop(0.5, "#ffd9e4"); g.addColorStop(1, "#e7dcff");
+    g.addColorStop(0, "#dfe8ff"); g.addColorStop(0.5, "#fff3d1"); g.addColorStop(1, "#ffe1e3");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
   };
   window.hpMotuArt = async () => {

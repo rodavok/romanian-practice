@@ -16,7 +16,7 @@
 :root[data-theme="dark"][data-accent="rose"]{--accent:#ff85ad;--btn:#ff85ad;--btn-ink:#330d1c;--grad:linear-gradient(120deg,#ffa8c0 0%,#ff5c93 50%,#e0508a 100%);--glow:rgba(255,92,147,.3);--hero:linear-gradient(135deg,#2e2028 0%,#33202b 60%,#2f2222 100%)}
 :root[data-theme="dark"][data-accent="indigo"]{--accent:#93a2ff;--btn:#93a2ff;--btn-ink:#10163a;--grad:linear-gradient(120deg,#7fb0ff 0%,#7184ff 50%,#a874ff 100%);--glow:rgba(113,132,255,.3);--hero:linear-gradient(135deg,#1f2235 0%,#22213a 60%,#262236 100%)}
 
-/* Motu's Hindi greeting, at the top of the home bubble */
+/* Ursu's Hindi greeting, at the top of the home bubble */
 .greet{display:block;margin-bottom:4px;cursor:pointer}
 .greet .hi{font-size:20px;color:var(--accent)}
 .greet .pgloss{display:block;font-size:13px;color:var(--muted)}

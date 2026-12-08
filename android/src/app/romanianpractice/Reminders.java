@@ -29,8 +29,8 @@ import org.json.JSONObject;
  *
  * Two times a day: the reminder time the person picked, and a later streak warning (WARN_HOUR) that only
  * speaks if a streak would end at midnight. Nothing is shown once today's goal is met.
- * Motu's pictures are PNGs the page draws from its own SVG (MainActivity.Bridge.saveArt), in files/motu/.
- * Every reminder shows the same judgemental Motu (the "judge" mood in src/motu.js).
+ * Ursu's pictures are PNGs the page draws from its own SVG (MainActivity.Bridge.saveArt), in files/motu/.
+ * Every reminder shows the same judgemental Ursu (the "judge" mood in src/motu.js).
  */
 public class Reminders extends BroadcastReceiver {
   static final String PREFS = "reminders", CHANNEL = "reminders";
@@ -98,10 +98,10 @@ public class Reminders extends BroadcastReceiver {
     } else if (streak > 0) {
       if (warn && !ends) return;                      // the streak survives tonight anyway
       title = warn ? "Your " + streak + "-day streak ends at midnight" : "Keep your " + streak + "-day streak going";
-      text = warn ? "One short lesson is enough to save it." : "A short lesson today keeps it alive. Motu is waiting.";
+      text = warn ? "One short lesson is enough to save it." : "A short lesson today keeps it alive. Ursu is waiting.";
     } else {
       if (warn) return;                               // no streak to lose
-      title = away < 0 ? "Ready for your first Romanian lesson?" : "Motu misses you";
+      title = away < 0 ? "Ready for your first Romanian lesson?" : "Ursu misses you";
       text = away < 0 ? "A few questions are enough to start a streak." : "Come back for a quick lesson and start a new streak.";
     }
     post(c, title, text, "judge");
@@ -124,13 +124,13 @@ public class Reminders extends BroadcastReceiver {
     if (icon != null) b.setLargeIcon(icon);
     if (big != null) {
       Notification.BigPictureStyle s = new Notification.BigPictureStyle().bigPicture(big).setSummaryText(text);
-      if (icon != null) s.bigLargeIcon((Bitmap) null);  // the big picture already shows Motu
+      if (icon != null) s.bigLargeIcon((Bitmap) null);  // the big picture already shows Ursu
       b.setStyle(s);
     }
     try { nm.notify(NOTE_ID, b.build()); } catch (SecurityException e) { } // notifications not allowed
   }
 
-  /** Motu's picture, or the "hello" one an older build drew, until the page has been opened once to draw the new one. */
+  /** Ursu's picture, or the "hello" one an older build drew, until the page has been opened once to draw the new one. */
   static Bitmap art(Context c, String name) {
     File dir = new File(c.getFilesDir(), "motu"), f = new File(dir, name + ".png");
     if (!f.exists()) f = new File(dir, name.replaceFirst("-.*", "-hello") + ".png");

@@ -1,36 +1,35 @@
 /* ---- rewards beyond XP. Two kinds, kept apart on purpose:
    - streak rewards (PERKS): features that open at a best-ever streak (streakCalc in src/fun.js), so they never
-     lock again when a streak ends. Motu's Hindi greeting, the word of the day, "Your Hindi so far", review rounds.
+     lock again when a streak ends. Ursu's Hindi greeting, the word of the day, "Your Hindi so far", review rounds.
    - the pearl shop (SHOP): looks only. Pearls (मोती) come from the first 100% on each lesson or unit test,
      worked out from best scores (which sync as a max), less what the shop items cost (app.owned, merged as a
      union in mergeFun). The choice in use is app.look {confetti, motu, accent, voice}. ---- */
 const PEARL = {lesson:10, test:25};
 const PERKS = [
-  {id:"greet", days:3, icon:"💬", name:"Motu speaks Hindi", desc:"Motu greets you in Hindi on the home page, using words you have learnt"},
+  {id:"greet", days:3, icon:"💬", name:"Ursu speaks Hindi", desc:"Ursu greets you in Hindi on the home page, using words you have learnt"},
   {id:"wotd", days:7, icon:"📜", name:"Word of the day", desc:"A word from your units on the home page every day"},
   {id:"sofar", days:14, icon:"🌳", name:"Your Hindi so far", desc:"Every word you have studied, unit by unit"},
   {id:"modes", days:25, icon:"🎧", name:"Review rounds", desc:"Listening, sentence-building and grand-mix rounds from completed units"}
 ];
 const perkOn = id => streakNow().best >= PERKS.find(p => p.id === id).days;
 const MOTU_PAL = {
-  blue:{name:"India blue", body:"#2f5fd0", belly:"#4b7ce8", wing:"#2853c0", crest:"#22a87e", fan:"#1f9a73", fanln:"#168062", eye1:"#ffc04d", eye2:"#2f4fc0", brow:"#1b2f7a"},
-  white:{name:"White", body:"#dedbe8", belly:"#f1f0f7", wing:"#c8c4d6", crest:"#d4d0e0", fan:"#ecebf3", fanln:"#cdc9d8", eye1:"#f1e4bf", eye2:"#c3bed4", brow:"#5f5c74"},
-  cameo:{name:"Cameo", body:"#8b6b50", belly:"#a9896b", wing:"#715640", crest:"#b39a72", fan:"#c2a57c", fanln:"#a68a62", eye1:"#f1dcae", eye2:"#7a5a3f", brow:"#3f2c1d"},
-  purple:{name:"Purple", body:"#6a3fb5", belly:"#8c63d8", wing:"#532f97", crest:"#2f9a7a", fan:"#3a8f79", fanln:"#2f7865", eye1:"#ffc04d", eye2:"#5a2fa8", brow:"#2c1660"},
-  charcoal:{name:"Charcoal", body:"#4c5363", belly:"#697184", wing:"#3d4351", crest:"#6f8a86", fan:"#5f6f6c", fanln:"#4e5c5a", eye1:"#d9c79a", eye2:"#3a4150", brow:"#1f232b"},
-  green:{name:"Green", body:"#2f8f5b", belly:"#4fb37d", wing:"#247349", crest:"#2f8f5b", fan:"#c49a2c", fanln:"#a37f20", eye1:"#39a06d", eye2:"#1f4fa0", brow:"#174a2e"}
+  brown:{name:"Brown", body:"#8c5a3a", belly:"#c99a6d", dark:"#74472c", snout:"#dcb48a", pad:"#d9a77a", brow:"#2a1b14"},
+  honey:{name:"Honey", body:"#c48a3c", belly:"#e7bf7e", dark:"#a06d28", snout:"#f0d6a4", pad:"#f0c88a", brow:"#4a2e12"},
+  cinnamon:{name:"Cinnamon", body:"#a8512f", belly:"#d98d63", dark:"#86391f", snout:"#e8b48f", pad:"#e5a080", brow:"#3a170a"},
+  black:{name:"Black", body:"#3b3535", belly:"#6a6060", dark:"#2a2525", snout:"#8a7f78", pad:"#8a7068", brow:"#141010"},
+  cream:{name:"Cream", body:"#ece6dc", belly:"#fbf8f1", dark:"#cfc5b6", snout:"#f6f0e4", pad:"#e8c9bd", brow:"#5a4a3c"}
 };
 const ACCENTS = {violet:{name:"Violet", sw:["#7a4fd6", "#f6407e", "#ff8a3d"]}, marigold:{name:"Marigold", sw:["#b85c00", "#ffb627", "#e0531f"]},
   peacock:{name:"Peacock", sw:["#00806f", "#14879a", "#2f5fd0"]}, rose:{name:"Rose", sw:["#c0306a", "#f6407e", "#ff8fab"]}, indigo:{name:"Indigo", sw:["#3b4fc4", "#4f8cff", "#7a4fd6"]}};
 const CONFETTI_NAMES = {classic:"Paper confetti", marigold:"Marigold petals", rose:"Rose petals", jasmine:"Jasmine flowers"};
 const SHOP = [
   ...["marigold", "rose", "jasmine"].map(k => ({id:"cf-" + k, kind:"confetti", key:k, name:CONFETTI_NAMES[k], price:60})),
-  ...["white", "cameo", "purple", "charcoal", "green"].map(k => ({id:"mo-" + k, kind:"motu", key:k, name:`${MOTU_PAL[k].name} Motu`, price:80})),
+  ...["honey", "cinnamon", "black", "cream"].map(k => ({id:"mo-" + k, kind:"motu", key:k, name:`${MOTU_PAL[k].name} Ursu`, price:80})),
   ...["marigold", "peacock", "rose", "indigo"].map(k => ({id:"ac-" + k, kind:"accent", key:k, name:`${ACCENTS[k].name} colours`, price:100})),
   {id:"voice", kind:"voice", name:"Choose the reading voice", price:150}
 ];
-const SHOP_FREE = {confetti:"classic", motu:"blue", accent:"violet"};
-const SHOP_KINDS = [["confetti", "Confetti", "Thrown when you pass a lesson, reach a goal or level up."], ["motu", "Motu's colours", "Peafowl come in more colours than blue."],
+const SHOP_FREE = {confetti:"classic", motu:"brown", accent:"violet"};
+const SHOP_KINDS = [["confetti", "Confetti", "Thrown when you pass a lesson, reach a goal or level up."], ["motu", "Ursu's colours", "Brown bears come in other colours too."],
   ["accent", "App colours", "The accent colour of buttons, bars and highlights, in light and dark mode."], ["voice", "Reading voice", "Pick which voice reads the Hindi aloud."]];
 
 /* ---- pearls ---- */
@@ -46,9 +45,9 @@ function pearlSVG(h){
   return `<svg class="pearl" viewBox="0 0 20 20" width="${h}" height="${h}" aria-hidden="true" focusable="false"><defs><radialGradient id="pearl-g" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f3eefc"/><stop offset=".8" stop-color="#d8cdea"/><stop offset="1" stop-color="#b9a9d6"/></radialGradient></defs><circle cx="10" cy="10" r="8.6" fill="url(#pearl-g)" stroke="#a796c8" stroke-width=".8"/><ellipse cx="7.2" cy="6.6" rx="2.3" ry="1.5" fill="#fff" opacity=".9"/></svg>`;
 }
 
-/* ---- the look in use: app colours on <html>, Motu's plumage as custom properties ---- */
+/* ---- the look in use: app colours on <html>, Ursu's fur as custom properties ---- */
 const motuVars = k => Object.entries(MOTU_PAL[k] || {}).filter(([p]) => p !== "name").map(([p, c]) => `--m-${p}:${c}`).join(";");
-function lookOf(kind){ const L = app.look || {}, k = L[kind] || (kind === "motu" ? L.moti : undefined);  /* L.moti: the key before Moti became Motu */ return k && (k === SHOP_FREE[kind] || owns(`${kind === "confetti" ? "cf" : kind === "motu" ? "mo" : "ac"}-${k}`)) ? k : SHOP_FREE[kind]; }
+function lookOf(kind){ const L = app.look || {}, k = L[kind] || (kind === "motu" ? L.moti : undefined);  /* L.moti: the key before Moti became Ursu */ return k && (k === SHOP_FREE[kind] || owns(`${kind === "confetti" ? "cf" : kind === "motu" ? "mo" : "ac"}-${k}`)) ? k : SHOP_FREE[kind]; }
 function applyLook(){
   const h = document.documentElement, ac = lookOf("accent");
   if (ac === "violet") h.removeAttribute("data-accent"); else h.setAttribute("data-accent", ac);
@@ -97,7 +96,7 @@ const dayPick = (n, salt) => { let h = (today() * 2654435761 + salt * 40503) >>>
 function greetHTML(){
   const G = DATA.greetings || [];
   if (!G.length || !perkOn("greet")) return "";
-  // only units begun, so Motu uses words you have met (not every unit "Unlock every unit" opens)
+  // only units begun, so Ursu uses words you have met (not every unit "Unlock every unit" opens)
   const max = Math.max(UNITS[0].n, ...UNITS.filter(u => Object.keys(ust(u).best).length).map(u => u.n)), pool = G.filter(g => g.u <= max && (g.if !== "yesterday" || xpOn(today() - 1) > 0));
   if (!pool.length) return "";
   const g = pool[dayPick(pool.length, 1)];
@@ -154,8 +153,8 @@ function shopItemHTML(it){
 }
 function shopFreeHTML(kind){
   const cur = lookOf(kind) === SHOP_FREE[kind];
-  const name = kind === "confetti" ? CONFETTI_NAMES.classic : kind === "motu" ? `${MOTU_PAL.blue.name} Motu` : `${ACCENTS.violet.name} colours`;
-  const prev = kind === "confetti" ? `<button class="chip shtry" data-try="classic">Try</button>` : kind === "motu" ? `<span class="shmotu" style="${motuVars("blue")}">${motuSVG("hello", {h:54})}</span>`
+  const name = kind === "confetti" ? CONFETTI_NAMES.classic : kind === "motu" ? `${MOTU_PAL.brown.name} Ursu` : `${ACCENTS.violet.name} colours`;
+  const prev = kind === "confetti" ? `<button class="chip shtry" data-try="classic">Try</button>` : kind === "motu" ? `<span class="shmotu" style="${motuVars("brown")}">${motuSVG("hello", {h:54})}</span>`
     : `<span class="shsw">${ACCENTS.violet.sw.map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
   return `<div class="shitem got">${prev}<b>${esc(name)}</b>${cur ? `<span class="score ok">In use</span>` : `<button class="chip" data-usefree="${kind}">Use</button>`}</div>`;
 }

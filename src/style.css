@@ -1,33 +1,33 @@
 /* Layout: one 660px column. Home = lesson list with scores; runner = one question per screen, explanation panel under it, check bar at the bottom. */
 :root{
-  --paper:#f2f1f5; --card:#ffffff; --ink:#24212b; --muted:#625e6d; --line:#dad7e2;
-  --accent:#7a4fd6; --btn:#5a35b5; --btn-ink:#ffffff;
+  --paper:#f1f3f8; --card:#ffffff; --ink:#1f2430; --muted:#586073; --line:#d8dde8;
+  --accent:#2150b8; --btn:#1b3f96; --btn-ink:#ffffff;
   --good:#1c7f45; --good-bg:#e3f4ea; --bad:#b93232; --bad-bg:#fbe6e6; --info:#2c5cb8; --info-bg:#e6eefb;
   --al-s:78%; --al-l:87%;
   --sc0:hsl(268 62% 42%); --sc1:hsl(195 90% 31%); --sc2:hsl(150 80% 28%); --sc3:hsl(28 90% 38%); --sc4:hsl(340 70% 42%);
   --fem:hsl(330 72% 43%); --masc:hsl(205 85% 36%);
-  --grad:linear-gradient(120deg,#ff8a3d 0%,#f6407e 45%,#8e3fe0 100%); --gold:#a86a00; --gold-bg:#fff1cc; --glow:rgba(246,64,126,.28); --hero:linear-gradient(135deg,#fff 0%,#fbf2ff 60%,#fff2ea 100%);
+  --grad:linear-gradient(120deg,#2a5bd7 0%,#f2ab12 50%,#d62839 100%); --gold:#a86a00; --gold-bg:#fff1cc; --glow:rgba(42,91,215,.28); --hero:linear-gradient(135deg,#fff 0%,#eef3ff 60%,#fff6e0 100%);
   --display:"Tiro Devanagari Hindi","Mukta","Noto Sans Devanagari",serif;
   --body:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#18171c; --card:#222028; --ink:#eceaf2; --muted:#a6a2b2; --line:#393642;
-    --accent:#a88cf2; --btn:#a88cf2; --btn-ink:#1b1233;
+    --paper:#14171e; --card:#1e222b; --ink:#e9ecf3; --muted:#a2a9b8; --line:#363c49;
+    --accent:#86a9ff; --btn:#86a9ff; --btn-ink:#0c1a3d;
     --good:#58cf8c; --good-bg:#143524; --bad:#ff8585; --bad-bg:#3d1a22; --info:#8ab4ff; --info-bg:#172741;
     --al-s:45%; --al-l:30%;
     --sc0:hsl(268 90% 76%); --sc1:hsl(195 85% 62%); --sc2:hsl(150 65% 60%); --sc3:hsl(32 95% 62%); --sc4:hsl(340 90% 74%); --fem:hsl(330 92% 80%); --masc:hsl(200 95% 76%);
-    --grad:linear-gradient(120deg,#ff9a52 0%,#ff5c93 45%,#a874ff 100%); --gold:#ffcf5c; --gold-bg:#3a2e12; --glow:rgba(255,92,147,.3); --hero:linear-gradient(135deg,#2a2433 0%,#2b2038 60%,#33241f 100%);
+    --grad:linear-gradient(120deg,#5b8bff 0%,#ffc83d 50%,#ff5a67 100%); --gold:#ffcf5c; --gold-bg:#3a2e12; --glow:rgba(91,139,255,.3); --hero:linear-gradient(135deg,#1c2433 0%,#1f2538 60%,#332a1c 100%);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#18171c; --card:#222028; --ink:#eceaf2; --muted:#a6a2b2; --line:#393642;
-  --accent:#a88cf2; --btn:#a88cf2; --btn-ink:#1b1233;
+  --paper:#14171e; --card:#1e222b; --ink:#e9ecf3; --muted:#a2a9b8; --line:#363c49;
+  --accent:#86a9ff; --btn:#86a9ff; --btn-ink:#0c1a3d;
   --good:#58cf8c; --good-bg:#143524; --bad:#ff8585; --bad-bg:#3d1a22; --info:#8ab4ff; --info-bg:#172741;
   --al-s:45%; --al-l:30%;
   --sc0:hsl(268 90% 76%); --sc1:hsl(195 85% 62%); --sc2:hsl(150 65% 60%); --sc3:hsl(32 95% 62%); --sc4:hsl(340 90% 74%); --fem:hsl(330 92% 80%); --masc:hsl(200 95% 76%);
-    --grad:linear-gradient(120deg,#ff9a52 0%,#ff5c93 45%,#a874ff 100%); --gold:#ffcf5c; --gold-bg:#3a2e12; --glow:rgba(255,92,147,.3); --hero:linear-gradient(135deg,#2a2433 0%,#2b2038 60%,#33241f 100%);
+    --grad:linear-gradient(120deg,#5b8bff 0%,#ffc83d 50%,#ff5a67 100%); --gold:#ffcf5c; --gold-bg:#3a2e12; --glow:rgba(91,139,255,.3); --hero:linear-gradient(135deg,#1c2433 0%,#1f2538 60%,#332a1c 100%);
   color-scheme:dark;
 }
 *{box-sizing:border-box}

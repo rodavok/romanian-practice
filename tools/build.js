@@ -32,7 +32,7 @@ const css = ["src/style.css", "src/draw.css", "src/words.css", "src/fun.css", "s
 const js = ["src/engine.js", "src/fun.js", "src/motu.js", "src/draw.js", "src/words.js", "src/gloss.js", "src/rewards.js", "src/reasons.js", "src/start.js"].map(read).join("\n");
 const shell = read("src/shell.html");
 const endings = JSON.parse(fs.readFileSync(path.join(ROOT, "content/endings.json"), "utf8")).endings;
-// Motu's Hindi greetings (a streak reward), checked against the ledger by tools/validate.js.
+// Ursu's Hindi greetings (a streak reward), checked against the ledger by tools/validate.js.
 const greetings = require(path.join(ROOT, "content/authoring/greetings.js"));
 const data = JSON.stringify({units, ledger, audio, sounds, strokes, words: wordIndex, endings, greetings}).replace(/</g, "\\u003c");
 const out = shell.replace("/*CSS*/", () => css).replace("/*DATA*/", () => `window.HINDI = ${data};`).replace("/*ENGINE*/", () => js);

@@ -155,7 +155,7 @@ function funResults(pct, n, newPearls){
   const a = funSnapshot(), earned = run.xp + bonus, g = goalXP(), lv = levelOf(a.total);
   const goalHit = b.today < g && a.today >= g, lvUp = a.level > b.level, stUp = a.streak > b.streak;
   const big = pct >= PASS || goalHit || lvUp || !!newPearls;
-  // Motu's face follows the score alone (the confetti also celebrates a goal or a level)
+  // Ursu's face follows the score alone (the confetti also celebrates a goal or a level)
   const [mood, say] = pct === 100 ? ["wow", "Perfect! Every single one."] : pct >= PASS ? ["right", "Nicely done!"]
     : pct >= 50 ? ["hello", "Getting there. One more go?"] : ["wrong", "That was a tricky one. Look over the misses with me."];
   const html = `<div class="funres${big ? " fbig" : ""}">
@@ -248,7 +248,7 @@ function heroHTML(){
   const days = [...Array(7)].map((_, i) => d0 - 6 + i), wd = d => new Date(d * 86400000).toLocaleDateString(undefined, {weekday:"narrow", timeZone:"UTC"});
   const msg = t ? (t >= g ? "Goal done for today. Anything more is a bonus." : `${g - t} XP to today's goal.`)
     : st ? `${keptNow.length ? `Ghee kept your diya lit while you were away. ` : ""}Practise today to keep your ${st}-day streak.` : "Answer a question to start a streak.";
-  // Motu: asleep until today's first answer (awake for someone who has never practised), happy once the goal is met
+  // Ursu: asleep until today's first answer (awake for someone who has never practised), happy once the goal is met
   const mood = !t && xpTotal() ? "rest" : t >= g ? "right" : "hello";
   return `<section class="hero">
     <div class="mhead">${motuSVG(mood, {h:84})}<p class="bubble">${greetHTML()}${esc(msg)}</p></div>

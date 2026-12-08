@@ -256,7 +256,7 @@ function speakSource(text){
 /* hooks (optional, used by speakDraw in src/draw.js): start() when the sound begins, end(ms heard), fail() */
 function speak(text, hooks){
   text = text.replace(/___/g, "").replace(/[।]/g, "").trim();
-  // Motu's beak opens for this reading (src/motu.js); end or fail closes it unless a newer reading has begun
+  // Ursu's mouth opens for this reading (src/motu.js); end or fail closes it unless a newer reading has begun
   const h = hooks || {}, n = motuTalk(true), call = (f, ...a) => { if (f !== "start") motuTalk(false, n); try { if (h[f]) h[f](...a); } catch (e) {} };
   try {
     if (AUDIO[text]) {
