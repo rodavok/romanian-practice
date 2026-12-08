@@ -74,7 +74,7 @@ const BADGES = [
   {id:"goal", icon:"🎯", name:"Goal getter", desc:"Reach your daily goal"},
   {id:"streak3", icon:"📅", name:"Three days", desc:"A 3-day streak"},
   {id:"streak7", icon:"🗓️", name:"A whole week", desc:"A 7-day streak"},
-  {id:"streak30", icon:"🏆", name:"Month of Hindi", desc:"A 30-day streak"},
+  {id:"streak30", icon:"🏆", name:`Month of ${LANG.name}`, desc:"A 30-day streak"},
   {id:"test", icon:"🏅", name:"Unit cleared", desc:"Pass a unit test"},
   {id:"review", icon:"🔁", name:"Fresh memory", desc:"Finish a daily review"},
   {id:"half", icon:"🧭", name:"Halfway", desc:`Pass ${Math.ceil(UNITS.length / 2)} unit tests`},
@@ -132,11 +132,11 @@ function comboChip(bump){
   const c = run ? run.combo : 0;
   return `<span id="combo" class="combo-chip${c >= 2 ? "" : " off"}${bump && c >= 2 ? " bump" : ""}" aria-label="${c} right in a row">🔥 ${c}</span>`;
 }
-const PRAISE = [["Correct!"], ["Nice!"], ["Great!"], ["Yes!"], ["शाबाश!", "śābāś", "well done"], ["बहुत अच्छा!", "bahut acchā", "very good"], ["वाह!", "vāh", "wow"]];
+const PRAISE = [["Correct!"], ["Nice!"], ["Great!"], ["Yes!"], ["Bravo!", "", "well done"], ["Foarte bine!", "", "very good"], ["Excelent!", "", "excellent"]];
 function praiseHTML(g){
   if (g.milestone) return `${g.combo} in a row!`;
   const p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-  return p[1] ? `<span class="hi" lang="hi">${p[0]}</span> <span class="tr">${p[1]}</span> <span class="pgloss">${p[2]}</span>` : p[0];
+  return p[2] ? `<span class="hi" lang="${LANG.code}">${p[0]}</span>${p[1] ? ` <span class="tr">${p[1]}</span>` : ""} <span class="pgloss">${p[2]}</span>` : p[0];
 }
 function gainHTML(g){
   const n = g.xp + g.bonus;
@@ -260,7 +260,7 @@ function heroHTML(){
     </div>
     <div class="week">${days.map(d => { const x = xpOn(d); return `<span class="day${x ? " on" : ""}${kept.has(d) ? " kept" : ""}${x >= g ? " met" : ""}${d === d0 ? " now" : ""}" title="${kept.has(d) ? "Kept by a spare log" : `${x} XP`}"><i>${x >= g ? "★" : x ? diyaSVG(true, 22) : kept.has(d) ? gheeSVG(20) : ""}</i><small>${wd(d)}</small></span>`; }).join("")}</div>
     ${perkNextHTML(sc.best)}
-    ${nx ? `<button class="go cta" id="cont"><span>Continue</span><small>${nx.label.split(/\s+/).some(isHi) ? `<span class="hi" lang="hi">${esc(nx.label)}</span>` : esc(nx.label)} · ${esc(nx.sub)}</small></button>` : ""}
+    ${nx ? `<button class="go cta" id="cont"><span>Continue</span><small>${qText(nx.label)} · ${esc(nx.sub)}</small></button>` : ""}
     <div class="goalrow"><span class="note">Daily goal</span><div class="seg" role="group" aria-label="Daily goal">${GOALS.map(x => `<button data-goal="${x.xp}" aria-pressed="${x.xp === g}" title="${x.name}">${x.xp} XP</button>`).join("")}</div></div>
   </section>`;
 }

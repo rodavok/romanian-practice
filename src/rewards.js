@@ -1,14 +1,14 @@
 /* ---- rewards beyond XP. Two kinds, kept apart on purpose:
    - streak rewards (PERKS): features that open at a best-ever streak (streakCalc in src/fun.js), so they never
-     lock again when a streak ends. Ursu's Hindi greeting, the word of the day, "Your Hindi so far", review rounds.
+     lock again when a streak ends. Ursu's greeting, the word of the day, "Your Romanian so far", review rounds.
    - the pearl shop (SHOP): looks only. Mărțișoare (the red-and-white charms given on 1 March) come from the first 100% on each lesson or unit test,
      worked out from best scores (which sync as a max), less what the shop items cost (app.owned, merged as a
      union in mergeFun). The choice in use is app.look {confetti, motu, accent, voice}. ---- */
 const PEARL = {lesson:10, test:25};
 const PERKS = [
-  {id:"greet", days:3, icon:"💬", name:"Ursu speaks Hindi", desc:"Ursu greets you in Hindi on the home page, using words you have learnt"},
+  {id:"greet", days:3, icon:"💬", name:`Ursu speaks ${LANG.name}`, desc:`Ursu greets you in ${LANG.name} on the home page, using words you have learnt`},
   {id:"wotd", days:7, icon:"📜", name:"Word of the day", desc:"A word from your units on the home page every day"},
-  {id:"sofar", days:14, icon:"🌳", name:"Your Hindi so far", desc:"Every word you have studied, unit by unit"},
+  {id:"sofar", days:14, icon:"🌳", name:`Your ${LANG.name} so far`, desc:"Every word you have studied, unit by unit"},
   {id:"modes", days:25, icon:"🎧", name:"Review rounds", desc:"Listening, sentence-building and grand-mix rounds from completed units"}
 ];
 const perkOn = id => streakNow().best >= PERKS.find(p => p.id === id).days;
@@ -30,7 +30,7 @@ const SHOP = [
 ];
 const SHOP_FREE = {confetti:"classic", motu:"brown", accent:"tricolour"};
 const SHOP_KINDS = [["confetti", "Confetti", "Thrown when you pass a lesson, reach a goal or level up."], ["motu", "Ursu's colours", "Brown bears come in other colours too."],
-  ["accent", "App colours", "The accent colour of buttons, bars and highlights, in light and dark mode."], ["voice", "Reading voice", "Pick which voice reads the Hindi aloud."]];
+  ["accent", "App colours", "The accent colour of buttons, bars and highlights, in light and dark mode."], ["voice", "Reading voice", `Pick which voice reads ${LANG.name} aloud.`]];
 
 /* ---- pearls ---- */
 function pearlsEarned(){
@@ -54,7 +54,7 @@ function applyLook(){
   Object.entries(MOTU_PAL[lookOf("motu")]).forEach(([p, c]) => { if (p !== "name") h.style.setProperty("--m-" + p, c); });
 }
 
-/* ---- reading voices: every Hindi browser voice, plus the claude.ai voices when the hosted page offers them.
+/* ---- reading voices: every browser voice for the language, plus the claude.ai voices when the hosted page offers them.
    Only offered where there are two or more to choose from. app.look.voice is "web:<voiceURI>" or "cloud:<name>". ---- */
 const CLOUD_VOICES = ["buttery", "airy", "glassy", "rounded"];
 function voiceChoices(){
@@ -109,7 +109,7 @@ function wotdHTML(){
   if (!hs.length) return "";
   const h = hs[dayPick(hs.length, 2)], u = wpHeadUnit(h);
   return `<section class="wotd"><div class="wotd-h"><small>Word of the day</small><small>Unit ${u}</small></div>
-    <div class="wotd-row"><button class="wotd-w" data-wp="${esc(h)}" title="Open the word page"><span class="hi" lang="hi">${hiColHTML(h)}</span><span class="tr">${esc(tr(h))}</span></button>
+    <div class="wotd-row"><button class="wotd-w" data-wp="${esc(h)}" title="Open the word page"><span class="hi" lang="${LANG.code}">${hiColHTML(h)}</span><span class="tr">${esc(tr(h))}</span></button>
     <span class="wotd-en">${esc(wpFirstEn(h, max))}</span>${hasAudio() ? `<button class="spk" data-say="${esc(h)}" aria-label="Hear it">${SPK}</button>` : ""}</div></section>`;
 }
 function sofarHTML(){
@@ -120,7 +120,7 @@ function sofarHTML(){
   const by = {}; Object.keys(WX.heads).forEach(h => { const n = wpHeadUnit(h); if (set.has(n) && wpFirstEn(h, max)) (by[n] = by[n] || []).push(h); });
   const nw = Object.values(by).reduce((a, x) => a + x.length, 0), gold = UNITS.reduce((a, u) => a + u._lessons.filter(l => ust(u).best[l.id] === 100).length, 0);
   const gc = glCount();
-  return `<details class="badges sofar"><summary>Your Hindi so far <span class="bcount">${nw} words</span></summary>
+  return `<details class="badges sofar"><summary>Your ${LANG.name} so far <span class="bcount">${nw} words</span></summary>
     <div class="sofar-stats"><span><b>${nw}</b><small>words studied</small></span><span><b>${studied.length}</b><small>units begun</small></span><span><b>${UNITS.filter(passed).length}</b><small>tests passed</small></span><span><b>${gold}</b><small>lessons at 100%</small></span><span><b>${gc.n}</b><small>grammar terms met</small></span></div>
     ${studied.filter(u => by[u.n]).map(u => `<h3>Unit ${u.n}: ${esc(u.title)} <small>${by[u.n].length} words</small></h3><div class="wchips">${by[u.n].sort((a, b) => a.localeCompare(b, "hi")).map(h => wpChip(h, wpFirstEn(h, max))).join("")}</div>`).join("")}
   </details>`;
@@ -146,7 +146,7 @@ function shopItemHTML(it){
   if (it.kind === "confetti") prev = `<button class="chip shtry" data-try="${it.key}">Try</button>`;
   else if (it.kind === "motu") prev = `<span class="shmotu" style="${motuVars(it.key)}">${motuSVG("hello", {h:54})}</span>`;
   else if (it.kind === "accent") prev = `<span class="shsw" data-accent-sw="${it.key}">${ACCENTS[it.key].sw.map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
-  if (it.kind === "voice" && !mine && voiceChoices().length < 2) return `<div class="shitem"><b>${esc(it.name)}</b><small class="note">Only one Hindi voice is available here, so there is nothing to choose between. The claude.ai page offers more.</small><span class="score">${pearlSVG(14)} ${it.price}</span></div>`;
+  if (it.kind === "voice" && !mine && voiceChoices().length < 2) return `<div class="shitem"><b>${esc(it.name)}</b><small class="note">Only one ${LANG.name} voice is available here, so there is nothing to choose between. The claude.ai page offers more.</small><span class="score">${pearlSVG(14)} ${it.price}</span></div>`;
   const act = mine ? (it.kind === "voice" ? "" : cur ? `<span class="score ok">In use</span>` : `<button class="chip" data-use="${it.id}">Use</button>`)
     : bal >= it.price ? `<button class="chip shbuy" data-buy="${it.id}">${pearlSVG(14)} ${it.price}</button>` : `<span class="score" title="${it.price - bal} more mărțișoare needed">${pearlSVG(14)} ${it.price}</span>`;
   return `<div class="shitem${mine ? " got" : ""}">${prev}<b>${esc(it.name)}</b>${act}</div>`;
@@ -161,7 +161,7 @@ function shopFreeHTML(kind){
 function voicePickHTML(){
   if (!owns("voice")) return "";
   const vs = voiceChoices(), cur = (app.look || {}).voice || "";
-  if (vs.length < 2) return `<p class="note">Only one Hindi voice is available here, so there is nothing to choose between. Other browsers and the claude.ai page may offer more.</p>`;
+  if (vs.length < 2) return `<p class="note">Only one ${LANG.name} voice is available here, so there is nothing to choose between. Other browsers and the claude.ai page may offer more.</p>`;
   return `<div class="shvoices" role="group" aria-label="Reading voice"><button class="chip" data-voice="" aria-pressed="${!cur}">Default</button>${vs.map(v => `<button class="chip" data-voice="${esc(v.id)}" aria-pressed="${cur === v.id}">${esc(v.name)}</button>`).join("")}</div>`;
 }
 function shopHTML(){
@@ -192,7 +192,7 @@ function wireRewards(){
   });
   root.querySelectorAll("[data-use]").forEach(b => b.onclick = () => { const it = SHOP.find(x => x.id === b.dataset.use); if (!it || !owns(it.id)) return; app.look[it.kind] = it.key; save(); applyLook(); redraw(); });
   root.querySelectorAll("[data-usefree]").forEach(b => b.onclick = () => { app.look[b.dataset.usefree] = SHOP_FREE[b.dataset.usefree]; save(); applyLook(); redraw(); });
-  root.querySelectorAll("[data-voice]").forEach(b => b.onclick = () => { app.look.voice = b.dataset.voice; save(); redraw(); speak("नमस्ते"); });
+  root.querySelectorAll("[data-voice]").forEach(b => b.onclick = () => { app.look.voice = b.dataset.voice; save(); redraw(); speak(LANG.sample); });
   root.querySelectorAll("[data-say]").forEach(b => { b.onclick = e => { e.stopPropagation(); speak(b.dataset.say); }; b.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); b.click(); } }; });
   root.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
     const m = MODES.find(x => x.id === b.dataset.mode), items = m.make(UNITS.filter(passed));

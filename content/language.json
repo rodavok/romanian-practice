@@ -8,15 +8,29 @@
  "short": "Romanian",
  "tutor": "Romanian tutor",
  "storagePrefix": "romanian-practice",
- "mark": ["«", "»"],
+ "mark": [
+  "«",
+  "»"
+ ],
  "punct": ".,;:!?…„“”\"'’()‹›—–",
  "romanise": false,
  "wordPages": false,
  "soundColours": false,
  "genders": [
-  {"id": "m", "label": "masculine"},
-  {"id": "f", "label": "feminine"},
-  {"id": "n", "label": "neuter"}
+  {
+   "id": "m",
+   "label": "masculine"
+  },
+  {
+   "id": "f",
+   "label": "feminine"
+  },
+  {
+   "id": "n",
+   "label": "neuter"
+  }
  ],
- "ttsRate": 0.9
+ "ttsRate": 0.9,
+ "glyph": "Ă",
+ "sample": "Bună ziua!"
 }

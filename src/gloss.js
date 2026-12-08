@@ -47,8 +47,8 @@ function glMeet(it, why, quiet){
   if (!WX || !it || it.t === "match") return [];
   const keys = glM().find((why || []).join(" ")).filter(glOpenTerm).map(id => "t:" + id);
   wpIndex();
-  const n = it._u.n, forms = [it.word, it.hi, isHi(it.a || "") ? it.a : "", ...(it.say ? words(it.say) : []), ...(it.t === "tiles" ? it.ans : [])];
-  [...new Set(forms.filter(Boolean).flatMap(f => isHi(f) ? f.split(/\s+/).map(wpClean) : []))].forEach(f => {
+  const n = it._u.n, forms = [it.word, it.hi, it.tl ? it.a : "", ...(it.say ? words(it.say) : []), ...(it.t === "tiles" ? it.ans : [])];
+  [...new Set(forms.filter(Boolean).flatMap(f => f.split(/\s+/).map(wpClean).filter(Boolean)))].forEach(f => {
     const heads = [...new Set([...(wpHead(f) ? [f] : []), ...(WP_OF[f] || [])])];
     heads.forEach(h => (wpHead(h).rl || []).forEach(id => {
       const r = WX.rules[id], mem = r && r.m.find(x => x[0] === h);

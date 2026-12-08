@@ -4,13 +4,12 @@
    separately: why the chosen answer is wrong, then why the right one is right. The true options are the sentences the
    Why panel shows, split as there. The other options are sentences from explanations elsewhere in the same unit that
    name none of this item's words and come from another lesson. Words are compared by headword through the word index,
-   so जाना also rules out गया. A sentence that states a general rule could be true of any item, so it is never a wrong
-   option: one with no whole Hindi word, one that names an ending (-ते), one with “every”, “always”, “never” and the like,
+   so a verb also rules out its other forms. A sentence that states a general rule could be true of any item, so it is never a wrong
+   option: one with no whole «marked» word, one that names an ending («-ul»), one with “every”, “always”, “never” and the like,
    one about “a …”/“an …” in general, and one that leans on its context (“That …”, “It …”). The check is not scored, Continue skips it, and the Why panel always follows. ---- */
-const RQ_WORD = /(?<![-ऀ-ॿ])[ऀ-ॿ][ऀ-ॿ‌‍]*(?![-ऀ-ॿ])/g;
-const rqWords = s => (String(s).match(RQ_WORD) || []).filter(w => !/^[ऀ-ःऺ-ॏॢॣ]/.test(w)); // whole words, not endings
+const rqWords = s => [...String(s).matchAll(MARK_RE)].flatMap(m => m[1].split(/[\s\/]+/)).map(stripPunct).filter(w => w && !isEndingSpan(w)); // whole marked words, not endings
 const RQ_CONTEXT = /^(That|This|These|Those|It|Its|It's|Here|There|Both|Neither|Either|Also|Even|But|So|Then|Such|Otherwise|Again|Only|The same|The other|Same|A|An|Any|Every|All|Most|Some|When|Whenever|If|With|Without|In|After|Before)\b/;
-const RQ_GENERAL = /(?<![\wऀ-ॿ])-[ऀ-ॿ]|\b(every|all|always|never|any|usually|generally|normally|often|whatever|whoever|whenever|most|only)\b/i;
+const RQ_GENERAL = new RegExp(reEsc(MK_OPEN) + "-|-" + reEsc(MK_CLOSE) + "|\\b(every|all|always|never|any|usually|generally|normally|often|whatever|whoever|whenever|most|only)\\b", "i");
 function rqHeads(s){
   wpIndex();
   const o = new Set();

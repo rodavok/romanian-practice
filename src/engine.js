@@ -1,36 +1,35 @@
 "use strict";
-/* Hindi practice engine. Content arrives as window.HINDI = {units:[...], ledger:{...}, audio:{...}}.
+/* Practice engine. Content arrives as window.APP_DATA = {lang, units, ledger, audio, ...} (tools/build.js); the language is src/lang.js.
    Item schema: see content/SCHEMA.md. Behaviour follows pilot/index.html. */
-const DATA = window.HINDI;
+const DATA = window.APP_DATA;
 const UNITS = DATA.units.slice().sort((a, b) => a.n - b.n);
 const TR = {};
 Object.keys(DATA.ledger).forEach(k => Object.assign(TR, DATA.ledger[k].forms));
-/* word endings named in explanations, written -े or -वा-: the core and its romanisation (content/endings.json) */
+/* word endings named in explanations, written «-ul»: the core and a short note (content/endings.json) */
 const ENDINGS = DATA.endings || {};
-Object.entries(ENDINGS).forEach(([h, r]) => { TR["-" + h] = "-" + r; TR["-" + h + "-"] = "-" + r + "-"; });
+if (LANG.romanise) Object.entries(ENDINGS).forEach(([h, r]) => { TR["-" + h] = "-" + r; TR["-" + h + "-"] = "-" + r + "-"; });
 UNITS.forEach(u => Object.assign(TR, u.distractors || {}, u.untaught || {}));
 const GLOSS = Object.assign({}, ...UNITS.map(u => u.gloss || {}));
-/* Optional pre-recorded clips: { "हिन्दी text": "data:audio/... or URL" }. Used first when present. */
+/* Optional pre-recorded clips: { "text": "data:audio/... or URL" }. Used first when present. */
 const AUDIO = DATA.audio || {};
 
 const BASE_SKILLS = {vocab:"Vocabulary", listen:"Listening", build:"Sentence building"};
 /* Easy (index 0) is retired: kept only so old runs in a lesson's history keep their label; anyone on it moves to Standard */
 const LEVELS = [{name:"Easy", opts:3, extra:1, pairs:4, gone:true},{name:"Standard", opts:4, extra:2, pairs:5},{name:"Hard", opts:6, extra:6, pairs:7}];
 const PASS = 80;
-const isHi = s => /[ऀ-ॿ]/.test(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plainEn = s => s.replace(/\[[\d+]+\]/g, "").replace(/[{}]/g, "");
-const words = s => s.split(/\s+/).filter(w => w && !/^[।?!,.…]+$/.test(w));
-function tr(s){
+function tr(s){   // romanisation, for languages that show one (LANG.romanise)
+  if (!LANG.romanise) return "";
   return s.split(/\s+/).map(w => {
-    const core = w.replace(/[।?!,.…“”"'()]/g, "");
+    const core = stripPunct(w);
     if (!core) return "";
     if (core === "___") return "___";
-    return TR[core] ?? (isHi(core) ? "" : core);
+    return TR[core] ?? "";
   }).filter(Boolean).join(" ");
 }
-const hiHTML = s => `<span><span class="hi" lang="hi">${esc(s)}</span>${tr(s) ? `<span class="tr"> ${esc(tr(s))}</span>` : ""}</span>`;
-const show1 = s => isHi(s) ? hiHTML(s) : esc(s);
+const hiHTML = s => `<span><span class="hi" lang="${LANG.code}">${esc(s)}</span>${tr(s) ? `<span class="tr"> ${esc(tr(s))}</span>` : ""}</span>`;
+const show1 = (s, tl) => tl ? hiHTML(s) : esc(s);
 /* an item's say on a passage is one or two of its whole lines joined by a space, in passage order: their indexes, or null */
 const passLines = (pass, say) => {
   if (!say) return [];
@@ -41,7 +40,7 @@ const passLines = (pass, say) => {
   return null;
 };
 /* a reading passage (unit.passages): its sentences with romanisation, shown above each question about it */
-const passageHTML = it => it.pass ? `<div class="passage"><div class="phead"><h3>${esc(it.pass.title || "Read")}</h3>${hasAudio() ? `<button class="spk" id="pspk" aria-label="Hear the passage">${SPK}</button>` : ""}</div>${it.pass.hi.map((l, i) => `<p class="pline" data-line="${i}"><span class="hi" lang="hi">${esc(l)}</span><span class="tr">${esc(tr(l))}</span></p>`).join("")}</div>` : "";
+const passageHTML = it => it.pass ? `<div class="passage"><div class="phead"><h3>${esc(it.pass.title || "Read")}</h3>${hasAudio() ? `<button class="spk" id="pspk" aria-label="Hear the passage">${SPK}</button>` : ""}</div>${it.pass.hi.map((l, i) => `<p class="pline" data-line="${i}"><span class="hi" lang="${LANG.code}">${esc(l)}</span><span class="tr">${esc(tr(l))}</span></p>`).join("")}</div>` : "";
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const sample = (a, n) => shuffle(a).slice(0, n);
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
@@ -185,7 +184,7 @@ function backupText(){
 }
 function restoreBackup(text){
   let b; try { b = JSON.parse(text); } catch (e) { throw new Error("That isn't a backup file (it isn't valid JSON)."); }
-  if (!b || b.kind !== BACKUP_TAG || !b.data || typeof b.data !== "object") throw new Error("That file isn't a Hindi practice backup.");
+  if (!b || b.kind !== BACKUP_TAG || !b.data || typeof b.data !== "object") throw new Error(`That file isn't a ${LANG.name} practice backup.`);
   const now = Date.now(); let n = 0;
   sync.allKeys().forEach(k => {
     const imp = b.data[k.slice(PFX.length)];
@@ -236,11 +235,11 @@ function wireBackup(){
   document.getElementById("bkpaste").onclick = () => { if (!ta.value.trim()) return msg("Paste the backup text into the box first."); tryRestore(ta.value.trim()); };
 }
 
-/* ---- audio: recorded clip, then a Hindi browser voice, then the hosted page's voice ---- */
+/* ---- audio: recorded clip, then a browser voice for the language, then the hosted page's voice ---- */
 let voice = null, cloudTTS = null, askClaude = null;
 function pickVoice(){
   if (!("speechSynthesis" in window)) return;
-  voice = speechSynthesis.getVoices().find(v => /^hi(-|_|$)/i.test(v.lang)) || null;
+  voice = speechSynthesis.getVoices().find(v => new RegExp("^" + LANG.code + "(-|_|$)", "i").test(v.lang)) || null;
   rerender();
 }
 const audioSource = () => Object.keys(AUDIO).length ? "recorded clips" : voice ? "browser voice" : cloudTTS ? "built-in voice" : "";
@@ -248,14 +247,14 @@ const hasAudio = () => !!audioSource();
 /* the source speak() will use for this text: a clip, a browser voice (the one picked in the shop, else the first
    Hindi one) or the hosted voice. src/draw.js times the pen by it. */
 function speakSource(text){
-  if (AUDIO[text.replace(/___/g, "").replace(/[।]/g, "").trim()]) return "clip";
+  if (AUDIO[text.replace(/___/g, "").trim()]) return "clip";
   const ch = chosenVoice();
   if (ch && ch.cloud) return "cloud";
   return (ch && ch.web) || voice ? "browser" : cloudTTS ? "cloud" : "";
 }
 /* hooks (optional, used by speakDraw in src/draw.js): start() when the sound begins, end(ms heard), fail() */
 function speak(text, hooks){
-  text = text.replace(/___/g, "").replace(/[।]/g, "").trim();
+  text = text.replace(/___/g, "").trim();
   // Ursu's mouth opens for this reading (src/motu.js); end or fail closes it unless a newer reading has begun
   const h = hooks || {}, n = motuTalk(true), call = (f, ...a) => { if (f !== "start") motuTalk(false, n); try { if (h[f]) h[f](...a); } catch (e) {} };
   try {
@@ -268,13 +267,13 @@ function speak(text, hooks){
     if (wv && !(ch && ch.cloud)){
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.voice = wv; u.lang = wv.lang; u.rate = 0.85;
+      u.voice = wv; u.lang = wv.lang; u.rate = LANG.ttsRate;
       let t0 = 0;
       u.onstart = () => { t0 = performance.now(); call("start"); };
       u.onend = () => call("end", t0 ? performance.now() - t0 : 0);
       u.onerror = () => call("fail");
       speechSynthesis.speak(u);
-    } else if (cloudTTS) cloudTTS.speak(text, Object.assign({language:"hi", rate:0.85}, ch && ch.cloud ? {voice:ch.cloud} : {})).then(r => call("end", r && r.playedMs), () => call("fail"));
+    } else if (cloudTTS) cloudTTS.speak(text, Object.assign({language:LANG.code, rate:LANG.ttsRate}, ch && ch.cloud ? {voice:ch.cloud} : {})).then(r => call("end", r && r.playedMs), () => call("fail"));
     else call("fail");
   } catch (e) { call("fail"); }
 }
@@ -310,7 +309,7 @@ function prepare(u){
   const V = u._V;
   const testSpec = u.test || {vocab:5};
   u._lessons = [
-    {id:"words", title:"Words: read and choose", desc:"Hindi to English and back", n:14, make:() => sample(V, 14).map((w, i) => vocabItem(u, w, i % 2 ? "e2h" : "h2e"))},
+    {id:"words", title:"Words: read and choose", desc:`${LANG.name} to English and back`, n:14, make:() => sample(V, 14).map((w, i) => vocabItem(u, w, i % 2 ? "e2h" : "h2e"))},
     {id:"listen", title:"Words: listen and choose", desc:"Hear a word, pick its meaning", n:10, needsAudio:true, make:() => sample(V, 10).map(w => vocabItem(u, w, "listen"))},
     {id:"match", title:"Match pairs", desc:"Words and their meanings", n:3, unit:"rounds", make:() => [0, 1, 2].map(n => matchItem(u, n))},
     ...u.lessons.map(l => ({id:l.id, title:l.title, desc:l.desc, n:l.items.length, make:() => lessonItems(ids(l.id))})),
@@ -330,9 +329,9 @@ function vocabItem(u, w, mode){ // mode: h2e, e2h, listen
   const same = pool.filter(o => o.c === w.c);
   const ds = sample(same.length >= need ? same : pool, need);
   const base = {kind:"vocab", word:w.hi, _u:u};
-  if (mode === "h2e") return {...base, id:`v:${w.hi}:h2e`, t:"mc", skill:"vocab", q:"What does this mean?", hi:w.hi, audio:true, opts:[w.en, ...ds.map(d => d.en)], a:w.en};
-  if (mode === "e2h") return {...base, id:`v:${w.hi}:e2h`, t:"mc", skill:"vocab", q:`Which word means “${w.en}”?`, opts:[w.hi, ...ds.map(d => d.hi)], a:w.hi, say:w.hi};
-  return {...base, id:`v:${w.hi}:listen`, t:"listen", skill:"listen", q:"Listen. What did you hear?", sayNow:w.hi, opts:[w.en, ...ds.map(d => d.en)], a:w.en, reveal:w.hi};
+  if (mode === "h2e") return {...base, id:`v:${w.hi}:h2e`, t:"mc", tl:false, skill:"vocab", q:"What does this mean?", hi:w.hi, audio:true, opts:[w.en, ...ds.map(d => d.en)], a:w.en};
+  if (mode === "e2h") return {...base, id:`v:${w.hi}:e2h`, t:"mc", tl:true, skill:"vocab", q:`Which word means “${w.en}”?`, opts:[w.hi, ...ds.map(d => d.hi)], a:w.hi, say:w.hi};
+  return {...base, id:`v:${w.hi}:listen`, t:"listen", tl:false, skill:"listen", q:"Listen. What did you hear?", sayNow:w.hi, opts:[w.en, ...ds.map(d => d.en)], a:w.en, reveal:w.hi};
 }
 /* "Can't listen now": the same word as a silent read-and-choose item, with no speaker button and no sound of its own */
 function quietItem(it){
@@ -380,7 +379,7 @@ function reviewItems(){
 
 /* ---- why: the points shown under "Why", one sentence per bullet ---- */
 function wordWhy(w){
-  return [`${w.hi} means “${w.en}”.`, ...(w.c === "n" && w.g ? [`${w.hi} is a ${w.g === "m" ? "masculine" : "feminine"} noun.`] : [])];
+  return [`${MK_OPEN}${w.hi}${MK_CLOSE} means “${w.en}”.`, ...(w.c === "n" && w.g ? [`${MK_OPEN}${w.hi}${MK_CLOSE} is a ${genderLabel(w.g)} noun.`] : [])];
 }
 /* after a right answer */
 function rightWhy(it){
@@ -393,36 +392,36 @@ function explain(it, chosen){
   if (it.t === "match") return {bad: [], good: []};
   if (it.t !== "tiles" && it.kind === "vocab"){
     const V = it._u._V, c = V.find(x => x.hi === chosen || x.en === chosen), w = V.find(x => x.hi === it.word);
-    return {bad: c ? [`${c.hi} means “${c.en}”.`] : [], good: w ? wordWhy(w) : []};
+    return {bad: c ? [`${MK_OPEN}${c.hi}${MK_CLOSE} means “${c.en}”.`] : [], good: w ? wordWhy(w) : []};
   }
   const bad = it.t === "tiles" ? explainTiles(it, chosen) : it.wrongMap[chosen] ? [it.wrongMap[chosen]] : [];
   return {bad, good: it.why && !bad.some(p => p.includes(it.why)) ? [it.why] : []};
 }
-/* sentences of a point: split after . ! ? (not a spaced Hindi “ ?” or e.g.) when the next sentence starts with a capital,
-   Hindi, a digit or a quote. A short English lead-in such as “Not a word.” stays with the sentence after it. */
-const sentences = s => String(s).split(/(?<=[^\s.][.!?])(?<!\b(?:e\.g|i\.e|etc|cf|vs)\.)\s+(?=[A-Z0-9ऀ-ॿ“"(])/).map(x => x.trim()).filter(Boolean)
-  .reduce((a, x) => { const p = a[a.length - 1]; if (p && p.split(/\s+/).length < 4 && !/[ऀ-ॿ]/.test(p)) a[a.length - 1] += " " + x; else a.push(x); return a; }, []);
-/* text with each Hindi word followed by its romanisation, both in sound colours where the glyphs are known */
-const ENDING_RE = /(?<![\wऀ-ॿ])-([ऀ-ॿ]+)(-?)(?![\wऀ-ॿ])/g;
-function richText(s){
-  const ends = [];   // word endings are set aside first so the word pass below does not take them
-  return glLinkText(esc(s).replace(ENDING_RE, (m, h, t) => ENDINGS[h] != null ? `\u0001${ends.push(endingHTML(h, t)) - 1}\u0002` : m), ends)
-    .replace(/[ऀ-ॣ०-ॿ][ऀ-ॣ०-ॿ‌‍]*(?:-[ऀ-ॣ०-ॿ]+)*/g, m => {
-      const r = romHTML(m);
-      return `<span class="hw">${hiColHTML(m)}${r ? `<span class="tr"> ${r}</span>` : ""}</span>`;
-    })
-    .replace(/\u0001(\d+)\u0002/g, (m, k) => ends[+k]);
+/* sentences of a point: split after . ! ? (not e.g.) when the next sentence starts with a capital, a digit, a quote or a «marked» word.
+   A short English lead-in such as “Not a word.” stays with the sentence after it. */
+const sentences = s => String(s).split(new RegExp("(?<=[^\\s.][.!?])(?<!\\b(?:e\\.g|i\\.e|etc|cf|vs)\\.)\\s+(?=[A-ZĂÂÎȘȚ0-9" + reEsc(MK_OPEN) + "“\"(])")).map(x => x.trim()).filter(Boolean)
+  .reduce((a, x) => { const p = a[a.length - 1]; if (p && p.split(/\s+/).length < 4 && !hasMarks(p)) a[a.length - 1] += " " + x; else a.push(x); return a; }, []);
+/* each «marked» span of prose, shown as target-language text: a word or phrase, or an ending (hyphen at one end) with its note */
+function spanHTML(t){
+  const unesc = x => x.replace(/&amp;/g, "&");
+  return t.split("/").map(part => isEndingSpan(part) ? endingHTML(unesc(part)) : `<span class="hw"><span class="hi" lang="${LANG.code}">${part}</span></span>`).join("/");
 }
-/* a word ending: the Hindi first, then its romanisation, which stays even with romanised hints off.
-   A vowel sign is drawn on a dotted circle, which shows where it attaches, so it needs no hyphen. */
-const endingHTML = (h, t = "") => `<span class="hw he">${/^[ँंःा-ौ]/.test(h) ? "" : `<span class="hy">-</span>`}${hiColHTML(h)}${t ? `<span class="hy">${t}</span>` : ""}<span class="tr tre"> -${romHTML(h) || esc(ENDINGS[h])}${t}</span></span>`;
-/* question text: plain, except that word endings are shown as in explanations */
-const qText = s => esc(s).replace(ENDING_RE, (m, h, t) => ENDINGS[h] != null ? endingHTML(h, t) : m);
+function richText(s){
+  const hold = [];   // marked spans are set aside first so the glossary pass does not touch them
+  return glLinkText(esc(s).replace(MARK_RE, (m, t) => `\u0001${hold.push(spanHTML(t)) - 1}\u0002`), hold)
+    .replace(/\u0001(\d+)\u0002/g, (m, k) => hold[+k]);
+}
+/* a word ending: a hyphen at the side where it attaches, with the note from content/endings.json as its tooltip */
+const endingHTML = w => { const core = w.replace(/^-|-$/g, ""), note = ENDINGS[core]; return `<span class="hw he"${note ? ` title="${esc(note)}"` : ""}>${w.startsWith("-") ? `<span class="hy">-</span>` : ""}<span class="hi" lang="${LANG.code}">${esc(core)}</span>${w.endsWith("-") ? `<span class="hy">-</span>` : ""}</span>`; };
+/* question text: plain, except that «marked» words and endings are shown as target text */
+const qText = s => esc(s).replace(MARK_RE, (m, t) => spanHTML(t));
+/* a plain target-language answer, in the why headings */
+const tlHTML = s => `<span class="hw"><span class="hi" lang="${LANG.code}">${esc(s)}</span></span>`;
 /* "masculine" and "feminine" are coloured wherever they appear on screen: every text node added is checked */
-const GENDER = /\b(?:feminine|masculine)s?\b/i;
+const GENDER = /\b(?:feminine|masculine|neuter)s?\b/i, GENDER_SPLIT = /(\b(?:feminine|masculine|neuter)s?\b)/i;
 function genderize(node){
   if (!node || !document.body.contains(node)) return;
-  const skip = ".gf,.gm,textarea,script,style,svg,.dw-sr";
+  const skip = ".gf,.gm,.gn,textarea,script,style,svg,.dw-sr";
   const texts = [];
   if (node.nodeType === 3){ if (GENDER.test(node.data) && !node.parentElement.closest(skip)) texts.push(node); }
   else if (node.nodeType === 1 && !node.closest(skip)){
@@ -431,9 +430,9 @@ function genderize(node){
   }
   texts.forEach(t => {
     const frag = document.createDocumentFragment();
-    t.data.split(/(\b(?:feminine|masculine)s?\b)/i).forEach((part, i) => {
+    t.data.split(GENDER_SPLIT).forEach((part, i) => {
       if (!part) return;
-      if (i % 2){ const s = document.createElement("span"); s.className = /^f/i.test(part) ? "gf" : "gm"; s.textContent = part; frag.appendChild(s); }
+      if (i % 2){ const s = document.createElement("span"); s.className = /^f/i.test(part) ? "gf" : /^n/i.test(part) ? "gn" : "gm"; s.textContent = part; frag.appendChild(s); }
       else frag.appendChild(document.createTextNode(part));
     });
     t.replaceWith(frag);
@@ -446,24 +445,24 @@ function genderWatch(){
 /* the Why panel: a red section for why the chosen answer is wrong, a blue one for why the right answer is right,
    headed “Why <chosen> is wrong” and “Why <right answer> is right” */
 const ansText = (it, a) => it.t === "tiles" ? a.join(" ") : a;
-const whyName = s => isHi(s) ? richText(s) : `“${esc(s)}”`;
+const whyName = (s, tl) => tl ? tlHTML(s) : `“${esc(s)}”`;
 function whyHTML({bad, good}, it, chosen){
   const seen = new Set(), list = ps => [...new Set(ps.flatMap(sentences))].filter(s => !seen.has(s) && seen.add(s));
   const sec = (cls, h, ss) => ss.length ? `<section class="why ${cls}"><h3>${h}</h3><ul>${ss.map(s => `<li>${richText(s)}</li>`).join("")}</ul></section>` : "";
-  return sec("why-bad", `Why ${whyName(ansText(it, chosen))} is wrong`, list(bad)) + sec("why-ok", `Why ${whyName(ansText(it, it.t === "tiles" ? it.ans : it.a))} is right`, list(good));
+  return sec("why-bad", `Why ${whyName(ansText(it, chosen), tlOf(it))} is wrong`, list(bad)) + sec("why-ok", `Why ${whyName(ansText(it, it.t === "tiles" ? it.ans : it.a), tlOf(it))} is right`, list(good));
 }
 function explainTiles(it, got){
   const ans = it.ans, key = a => a.slice().sort().join(" ");
-  if (key(ans) === key(got)) return [it.order || "You picked the right words but in the wrong order. Hindi puts the subject first and the verb last, with नहीं just before the verb. An adjective placed before a noun belongs to it (“a big room”). Placed after it, the adjective is what the sentence says about the noun (“the room is big”)."];
+  if (key(ans) === key(got)) return [it.order || "You picked the right words but in the wrong order."];
   const parts = [];
   const extraUsed = got.filter(w => !ans.includes(w));
   extraUsed.forEach(w => {
     if (it.wrongMap[w]) parts.push(it.wrongMap[w]);
-    else if (it._u.distractors && w in it._u.distractors) parts.push(`${w} is not a correct form here.`);
-    else { const v = it._u._V.find(x => x.hi === w); parts.push(`${w}${v ? ` (“${v.en}”)` : ""} does not belong in this sentence.`); }
+    else if (it._u.distractors && w in it._u.distractors) parts.push(`${MK_OPEN}${w}${MK_CLOSE} is not a correct form here.`);
+    else { const v = it._u._V.find(x => x.hi === w); parts.push(`${MK_OPEN}${w}${MK_CLOSE}${v ? ` (“${v.en}”)` : ""} does not belong in this sentence.`); }
   });
   const missing = ans.filter(w => !got.includes(w));
-  if (missing.length) parts.push(`You left out ${missing.join(", ")}.`);
+  if (missing.length) parts.push(`You left out ${missing.map(w => MK_OPEN + w + MK_CLOSE).join(", ")}.`);
   if (got.length !== ans.length && !parts.length) parts.push("The sentence has the wrong number of words.");
   if (!parts.length) parts.push("A word is repeated or in the wrong place.");
   return parts;
@@ -473,8 +472,8 @@ function explainTiles(it, got){
 function alignHTML(en, toks){
   const col = {}; let n = 0;
   const enH = esc(en).replace(/(\{[^}]+\}|[^\s\[\]{}]+)\[([\d+]+)\]/g, (m, w, ix) => { const c = n++ % 7; ix.split("+").forEach(i => col[+i] = c); return `<span class="al al${c}">${w.replace(/[{}]/g, "")}</span>`; });
-  const hiH = toks.map((w, i) => { const c = w.replace(/[।?!,.…]/g, ""); return `<span class="tok${i in col ? ` al al${col[i]}` : ""}"${wpAttr(c)}><span class="hi" lang="hi">${esc(w)}</span><span class="tr">${romHTML(c)}</span></span>`; }).join("");
-  const notes = [...new Set(toks.map(w => w.replace(/[।?!,.…]/g, "")).filter((w, i) => !(i in col) && GLOSS[w]))].map(w => `${w} ${GLOSS[w]}.`).join(" ");
+  const hiH = toks.map((w, i) => { const c = stripPunct(w); return `<span class="tok${i in col ? ` al al${col[i]}` : ""}"${wpAttr(c)}><span class="hi" lang="${LANG.code}">${esc(w)}</span><span class="tr">${romHTML(c)}</span></span>`; }).join("");
+  const notes = [...new Set(toks.map(w => stripPunct(w)).filter((w, i) => !(i in col) && GLOSS[w]))].map(w => `${w} ${GLOSS[w]}.`).join(" ");
   return `<div class="align"><div class="line">${hiH}</div><div class="enline">${enH}</div>${notes ? `<p class="note">${esc(notes)}</p>` : ""}</div>`;
 }
 const alignFor = it => it.t === "tiles" ? alignHTML(it.en, it.ans) : it.en && it.say ? alignHTML(it.en, words(it.say)) : "";
@@ -505,14 +504,14 @@ function romHTML(form){
 /* a form's letters in sound colours, sized to the text around it (the finished state of src/draw.js's pen) */
 function hiColHTML(form){
   const e = SND && SND.words[form];
-  if (!e) return `<span class="hi" lang="hi">${esc(form)}</span>`;
+  if (!e) return `<span class="hi" lang="${LANG.code}">${esc(form)}</span>`;
   const use = (n, x, y, c, clip) => `<use href="#${sid(n)}" transform="translate(${x} ${y})" class="dwf${c % 5}"${clip ? ` clip-path="url(#k-${sid(clip)})"` : ""}/>`;
-  return `<span class="hi hic" lang="hi"><span class="dw-sr">${esc(form)}</span>${e.t.map((t, i) => `<svg class="dw" viewBox="${t.vb[0]} -980 ${t.vb[1]} 1400" style="width:${(t.vb[1] / 1000).toFixed(3)}em" aria-hidden="true"><g transform="scale(1,-1)">${t.p.map(([n, x, y, c, plain, c2]) => use(n, x, y, c) + (plain ? use(plain, x, y, c2, n) : "")).join("")}</g></svg>${e.s && e.s[i] ? esc(e.s[i]) : ""}`).join("")}</span>`;
+  return `<span class="hi hic" lang="${LANG.code}"><span class="dw-sr">${esc(form)}</span>${e.t.map((t, i) => `<svg class="dw" viewBox="${t.vb[0]} -980 ${t.vb[1]} 1400" style="width:${(t.vb[1] / 1000).toFixed(3)}em" aria-hidden="true"><g transform="scale(1,-1)">${t.p.map(([n, x, y, c, plain, c2]) => use(n, x, y, c) + (plain ? use(plain, x, y, c2, n) : "")).join("")}</g></svg>${e.s && e.s[i] ? esc(e.s[i]) : ""}`).join("")}</span>`;
 }
 function soundsHTML(it){
   if (!SND) return "";
-  const cand = [it.word, it.hi, it.reveal, isHi(it.a || "") ? it.a : "", ...(it.say ? words(it.say) : []), ...(it.t === "tiles" ? it.ans : [])];
-  const forms = [...new Set(cand.filter(Boolean).flatMap(c => isHi(c) ? [c.replace(/[।?!,.…“”"'()]/g, "").trim()] : []))].filter(f => SND.words[f]).slice(0, 8);
+  const cand = [it.word, it.hi, it.reveal, it.tl ? it.a : "", ...(it.say ? words(it.say) : []), ...(it.t === "tiles" ? it.ans : [])];
+  const forms = [...new Set(cand.filter(Boolean).map(c => stripPunct(c).trim()))].filter(f => SND.words[f]).slice(0, 8);
   const cards = forms.map(soundHTML).join("");
   return cards ? `<details class="sounds"><summary>Sounds</summary><div class="sndgrid">${cards}</div><p class="note">One colour is one sound. A dotted “a” is the built-in a, a grey (a) is not pronounced. Letters that the script fuses into one shape share a colour.</p></details>` : "";
 }
@@ -521,10 +520,10 @@ function soundsHTML(it){
 function askPrompt(it, chosen){
   const right = it.t === "tiles" ? it.ans.join(" ") : it.a, mine = it.t === "tiles" ? chosen.join(" ") : chosen;
   const scope = UNITS.filter(u => u.n <= it._u.n).map(u => `Unit ${u.n}: ${u.scope}`).join("; ");
-  return `You are a patient Hindi tutor. A beginner got a practice question wrong. They have only studied: ${scope}.
-Explain in at most five short sentences why their answer is wrong and why the right answer is right. Name the specific rule. Give a romanisation after each Hindi word. Do not use grammar beyond what they have studied. Plain text only, no lists or headings.
+  return `You are a patient ${LANG.tutor}. A beginner got a practice question wrong. They have only studied: ${scope}.
+Explain in at most five short sentences why their answer is wrong and why the right answer is right. Name the specific rule. ${LANG.romanise ? `Give a romanisation after each ${LANG.name} word. ` : ""}Do not use grammar beyond what they have studied. Plain text only, no lists or headings.
 
-${it.pass ? `Passage:\n${it.pass.hi.join("\n")}\n` : ""}Question: ${it.q}${it.t === "tiles" ? `\nEnglish sentence: ${plainEn(it.en)}` : ""}${it.hi ? `\nHindi shown: ${it.hi}` : ""}${it.reveal ? `\nWord played aloud: ${it.reveal}` : ""}
+${it.pass ? `Passage:\n${it.pass.hi.join("\n")}\n` : ""}Question: ${it.q}${it.t === "tiles" ? `\nEnglish sentence: ${plainEn(it.en)}` : ""}${it.hi ? `\n${LANG.name} shown: ${it.hi}` : ""}${it.reveal ? `\nWord played aloud: ${it.reveal}` : ""}
 ${it.opts ? `Choices: ${(it._opts || it.opts).join(" | ")}` : `Word tiles offered: ${[...it.ans, ...it.extra].join(" | ")}`}
 Learner's answer: ${mine}
 Right answer: ${right}${it.why ? `\nRule note: ${it.why}` : ""}`;
@@ -605,12 +604,12 @@ const UICON = {
 const unitIcon = (u, cls = "") => UICON[u.n]
   ? `<span class="uicon${cls}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${UICON[u.n]}</svg>${cls ? "" : `<em>${u.n}</em>`}</span>`
   : `<span class="n">${u.n}</span>`;
-const audioWarnHTML = () => hasAudio() ? "" : `<div class="warn">No Hindi voice is available here, so words will not be read aloud and the listening lessons are off. Opening this page in Google Chrome usually fixes that.</div>`;
+const audioWarnHTML = () => hasAudio() ? "" : `<div class="warn">No ${LANG.name} voice is available here, so words will not be read aloud and the listening lessons are off. Opening this page in Google Chrome usually fixes that.</div>`;
 const tglHTML = (id, on, icon, name, desc) => `<button class="tgl" id="${id}" role="switch" aria-checked="${on}"><i class="ti">${icon}</i><span class="tl">${name}<small>${desc}</small></span><b class="sw" aria-hidden="true"></b></button>`;
 function settingsHTML(){
   const lv = L();
   return `<div class="setlist">
-      ${tglHTML("trbtn", app.translit, "ā", "Always show romanisation", "Off: you can still peek at it with the ā button while answering")}
+      ${LANG.romanise ? tglHTML("trbtn", app.translit, "ā", "Always show romanisation", "Off: you can still peek at it with the ā button while answering") : ""}
       ${tglHTML("sfxbtn", app.sfx, ICON.note, "Sound effects", "Chimes for right and wrong answers")}
       ${tglHTML("rqbtn", app.reasons, "?", "Reason check", "After each answer, pick the reasons it is right or wrong before the explanation opens")}
       <span class="astat${hasAudio() ? "" : " off"}">${hasAudio() ? ICON.spk : ICON.mute}${hasAudio() ? "Audio: " + audioSource() : "No audio"}</span>
@@ -626,10 +625,10 @@ function settingsHTML(){
   <h2>Progress</h2>
   <p class="note" id="syncnote">${esc(sync.label())}</p>
   ${backupHTML()}
-  <p class="note keys">Keys: 1 to 6 choose, Enter checks, R shows romanisation while answering.</p>`;
+  <p class="note keys">Keys: 1 to 6 choose, Enter checks${LANG.romanise ? ", R shows romanisation while answering" : ""}.</p>`;
 }
 function wireSettings(){
-  document.getElementById("trbtn").onclick = () => { app.translit = !app.translit; save(); rerender(); };
+  const trb = document.getElementById("trbtn"); if (trb) trb.onclick = () => { app.translit = !app.translit; save(); rerender(); };
   document.getElementById("rqbtn").onclick = () => { app.reasons = !app.reasons; save(); rerender(); };
   document.getElementById("sfxbtn").onclick = () => { app.sfx = !app.sfx; save(); if (app.sfx) sfx("right"); rerender(); };
   root.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { app.level = +b.dataset.lv; save(); rerender(); });
@@ -646,7 +645,7 @@ function unitsHTML(){
   return `<div class="lessons">
     ${UNITS.map(u => { const s = ust(u), open = unlocked(u), tb = s.best.test;
       const doneL = u._lessons.filter(l => !l.test && (s.best[l.id] || 0) >= PASS).length, totL = u._lessons.filter(l => !l.test).length;
-      return `<button class="lesson unit" data-u="${u.id}" ${open ? "" : "disabled"}>${unitIcon(u)}<span><b>${esc(u.title)}</b> <span class="hi" lang="hi" style="color:var(--muted)">${esc(u.titleHi)}</span><small>${esc(u.scope)}</small><div class="bar" style="margin-top:6px"><i style="width:${Math.round(100 * doneL / totL)}%"></i></div><small>${doneL} of ${totL} lessons at ${PASS}%+</small></span>${!open ? `<span class="score">Locked</span>` : tb == null ? `<span class="score">Test: new</span>` : `<span class="score${tb >= PASS ? " ok" : ""}">Test ${tb}%</span>`}</button>`; }).join("")}
+      return `<button class="lesson unit" data-u="${u.id}" ${open ? "" : "disabled"}>${unitIcon(u)}<span><b>${esc(u.title)}</b> ${u.titleHi ? `<span class="hi" lang="${LANG.code}" style="color:var(--muted)">${esc(u.titleHi)}</span>` : ""}<small>${esc(u.scope)}</small><div class="bar" style="margin-top:6px"><i style="width:${Math.round(100 * doneL / totL)}%"></i></div><small>${doneL} of ${totL} lessons at ${PASS}%+</small></span>${!open ? `<span class="score">Locked</span>` : tb == null ? `<span class="score">Test: new</span>` : `<span class="score${tb >= PASS ? " ok" : ""}">Test ${tb}%</span>`}</button>`; }).join("")}
   </div>`;
 }
 function reviewHTML(){
@@ -685,13 +684,13 @@ function home(){
   const nb = BADGES.filter(b => app.badges[b.id]).length, best = streakNow().best, np = PERKS.filter(p => best >= p.days).length;
   const tile = (attr, icon, name, sub, extra = "") => `<button class="navtile${extra}" ${attr}><span class="ni">${icon}</span><span class="nt"><b>${name}</b><small>${sub}</small></span></button>`;
   root.innerHTML = `
-  <header class="top"><h1 class="hihead"><span class="hi" lang="hi">हिन्दी</span></h1></header>
+  <header class="top"><h1 class="hihead"><span class="hi" lang="${LANG.code}">${esc(LANG.native)}</span></h1></header>
   ${audioWarnHTML()}
   ${heroHTML()}
   ${wotdHTML()}
   <nav class="hnav" aria-label="Sections">
     ${tile(`data-go="review"`, "↻", "Daily review", rp.done.length ? esc(r.text) : "Opens when you pass a unit test", rp.done.length && r.nrev && !r.doneToday ? " due" : "")}
-    ${tile(`data-go="units"`, `<span lang="hi">क</span>`, "Units", `${openN} open · ${passedN} of ${UNITS.length} tests passed`)}
+    ${tile(`data-go="units"`, `<span lang="${LANG.code}">${esc(LANG.glyph || "A")}</span>`, "Units", `${openN} open · ${passedN} of ${UNITS.length} tests passed`)}
     ${tile(`data-go="rewards"`, pearlSVG(26), "Rewards", `${np} of ${PERKS.length} streak rewards · ${pearls()} mărțișoare · ${nb} of ${BADGES.length} badges`)}
     ${glTerms().length ? tile(`data-gl="*"`, "📖", "Glossary", `${glCount().n} of ${glCount().of} unlocked`) : ""}
     ${tile(`data-go="settings"`, ICON.gear, "Settings", `${esc(LEVELS[app.level].name)} level · backup and restore`, " set")}
@@ -710,7 +709,7 @@ function unitView(u){
   root.innerHTML = `
   <div class="navrow"><button class="navbtn" id="back">${ICON.back}All units</button><button class="navbtn" id="setbtn" aria-label="Settings">${ICON.gear}Settings</button></div>
   <header class="top uhead">
-    ${UICON[u.n] ? unitIcon(u, " big") : ""}<h1>Unit ${u.n}: ${esc(u.title)}<span class="hi" lang="hi">${esc(u.titleHi)}</span></h1>
+    ${UICON[u.n] ? unitIcon(u, " big") : ""}<h1>Unit ${u.n}: ${esc(u.title)}${u.titleHi ? `<span class="hi" lang="${LANG.code}">${esc(u.titleHi)}</span>` : ""}</h1>
   </header>
   ${audioWarnHTML()}
   <p class="note">${qText(u.scope)}.</p>
@@ -718,7 +717,7 @@ function unitView(u){
   <h2>Lessons</h2>
   <div class="lessons">
     ${u._lessons.map((l, i) => { const b = s.best[l.id]; const off = l.needsAudio && !hasAudio();
-      return `<button class="lesson${l.test ? " test" : ""}" data-l="${l.id}" ${off ? "disabled" : ""}><span class="n">${l.test ? "★" : i + 1}</span><span><b>${l.title.split(/\s+/).some(isHi) ? `<span class="hi" lang="hi">${esc(l.title)}</span>` : esc(l.title)}</b><small>${qText(l.desc)} · ${l.n} ${l.unit || "questions"}</small></span>${b == null ? `<span class="score">New</span>` : b === 100 ? `<span class="score gold">★ 100%</span>` : `<span class="score${b >= PASS ? " ok" : ""}">Best ${b}%</span>`}</button>`; }).join("")}
+      return `<button class="lesson${l.test ? " test" : ""}" data-l="${l.id}" ${off ? "disabled" : ""}><span class="n">${l.test ? "★" : i + 1}</span><span><b>${qText(l.title)}</b><small>${qText(l.desc)} · ${l.n} ${l.unit || "questions"}</small></span>${b == null ? `<span class="score">New</span>` : b === 100 ? `<span class="score gold">★ 100%</span>` : `<span class="score${b >= PASS ? " ok" : ""}">Best ${b}%</span>`}</button>`; }).join("")}
     ${missed.length ? `<button class="lesson" data-l="mistakes"><span class="n">↺</span><span><b>Practise your mistakes</b><small>Questions you got wrong last time</small></span><span class="score">${missed.length} left</span></button>` : ""}
   </div>
   ${wordListHTML(u)}
@@ -742,15 +741,15 @@ const leave = () => { root.classList.remove("ending"); const u = run && run.u; i
 
 function show(){
   const it = run.items[run.i]; run.sel = null; run.done = false; run.rq = null;
-  const head = `<div class="runhead"><button class="navbtn" id="quit">${ICON.close}Quit</button><div class="bar runbar"><i style="width:${100 * run.i / run.items.length}%"></i></div><span class="count">${run.i + 1} / ${run.items.length}</span>${comboChip()}${app.translit ? "" : `<button class="x trpeek" id="trpeek" type="button" aria-pressed="false" aria-label="Show romanisation" title="Show romanisation (only if you're stuck)"><span aria-hidden="true">ā</span></button>`}</div>${!run.u ? `<p class="note">Unit ${it._u.n}</p>` : ""}<p class="q">${qText(it.q || "")}</p>${it.quiet ? `<p class="note quiet">No problem. Here is a quiet one instead, with nothing to hear.</p>` : ""}`;
+  const head = `<div class="runhead"><button class="navbtn" id="quit">${ICON.close}Quit</button><div class="bar runbar"><i style="width:${100 * run.i / run.items.length}%"></i></div><span class="count">${run.i + 1} / ${run.items.length}</span>${comboChip()}${!LANG.romanise || app.translit ? "" : `<button class="x trpeek" id="trpeek" type="button" aria-pressed="false" aria-label="Show romanisation" title="Show romanisation (only if you're stuck)"><span aria-hidden="true">ā</span></button>`}</div>${!run.u ? `<p class="note">Unit ${it._u.n}</p>` : ""}<p class="q">${qText(it.q || "")}</p>${it.quiet ? `<p class="note quiet">No problem. Here is a quiet one instead, with nothing to hear.</p>` : ""}`;
   let body = "";
   if (it.t === "mc" || it.t === "listen"){
     // fixed items list their wrong choices strongest first: Standard shows the first three, Hard the first five
     it._opts = shuffle(it.opts.slice(0, L().opts));
     if (it.t === "listen") body += `<div class="prompt" style="justify-content:center"><button class="spk big-spk" id="spk" aria-label="Play the word again">${SPK}</button></div><div style="display:flex;justify-content:center;margin:-4px 0 14px"><button class="navbtn" id="nolisten" type="button">${ICON.mute}Can't listen now</button></div>`;
     else if (it.pass) body += passageHTML(it);
-    else if (it.hi) body += `<div class="prompt"><div class="txt"><div class="big" lang="hi">${esc(it.hi)}</div><div class="tr">${esc(tr(it.hi))}</div></div>${it.audio && hasAudio() ? `<button class="spk" id="spk" aria-label="Hear it">${SPK}</button>` : ""}</div>`;
-    body += `<div class="opts">${it._opts.map((o, k) => `<button class="opt" data-k="${k}"><kbd>${k + 1}</kbd>${isHi(o) ? hiHTML(o) : `<span>${esc(o)}</span>`}</button>`).join("")}</div>`;
+    else if (it.hi) body += `<div class="prompt"><div class="txt"><div class="big" lang="${LANG.code}">${esc(it.hi)}</div><div class="tr">${esc(tr(it.hi))}</div></div>${it.audio && hasAudio() ? `<button class="spk" id="spk" aria-label="Hear it">${SPK}</button>` : ""}</div>`;
+    body += `<div class="opts">${it._opts.map((o, k) => `<button class="opt" data-k="${k}"><kbd>${k + 1}</kbd>${tlOf(it) ? hiHTML(o) : `<span>${esc(o)}</span>`}</button>`).join("")}</div>`;
   } else if (it.t === "tiles"){
     const n = L().extra, more = n > it.extra.length ? sample(it._u._tilepool.filter(w => !it.ans.includes(w) && !it.extra.includes(w)), n - it.extra.length) : [];
     it._bank = shuffle([...it.ans, ...it.extra.slice(0, n), ...more]).map((w, k) => ({w, k})); run.sel = [];
@@ -794,7 +793,7 @@ function pick(k){
 }
 function drawTiles(){
   const it = run.items[run.i];
-  const tile = (o, used) => `<button class="tile${used ? " used" : ""}" data-k="${o.k}" ${used || run.done ? "disabled" : ""}><span class="hi" lang="hi">${esc(o.w)}</span><span class="tr">${esc(TR[o.w] || "")}</span></button>`;
+  const tile = (o, used) => `<button class="tile${used ? " used" : ""}" data-k="${o.k}" ${used || run.done ? "disabled" : ""}><span class="hi" lang="${LANG.code}">${esc(o.w)}</span><span class="tr">${esc(TR[o.w] || "")}</span></button>`;
   document.getElementById("slot").innerHTML = run.sel.map(k => tile(it._bank.find(o => o.k === k))).join("");
   document.getElementById("bank").innerHTML = it._bank.map(o => tile(o, run.sel.includes(o.k))).join("");
   document.querySelectorAll("#bank .tile").forEach(b => b.onclick = () => { run.sel.push(+b.dataset.k); speak(it._bank.find(o => o.k === +b.dataset.k).w); drawTiles(); });
@@ -842,14 +841,14 @@ function finish(ok, chosen){
   save();
   barTo(100 * (run.i + 1) / run.items.length);
   const right = it.t === "tiles" ? it.ans.join(" ") : it.a;
-  if (!app.translit) trPeek(true); // answered: the explanation shows the romanisation
+  if (LANG.romanise && !app.translit) trPeek(true); // answered: the explanation shows the romanisation
   foot.hidden = false; foot.className = "foot " + (ok ? "good" : "bad");
   fb.innerHTML = `${motuSVG(ok ? "right" : "wrong", {h:50, crop:true, cls:"m-fb"})}<div class="fbt"><strong>${ok ? praiseHTML(gain) : "Not quite"}${gainHTML(gain)}</strong>${!ok && right ? `Right answer: ${showLink(right)}` : ""}${it.reveal ? ` The word was ${hiLink(it.reveal)}.` : ""}${it.t === "match" && !ok ? esc(why) : ""}</div>`;
   const detail = () => {
     const al = alignFor(it), snd = it.t !== "match" ? soundsHTML(it) : "";
     if (it.t !== "match" && (al || why.length || !ok || snd)){
       const d = document.createElement("div"); d.className = "detail";
-      const wl = it.kind === "vocab" && wpKnown(it.word) ? `<button class="wmore" data-wp="${esc(it.word)}">Open the word page for <span class="hi" lang="hi">${esc(it.word)}</span> ›</button>` : "";
+      const wl = it.kind === "vocab" && wpKnown(it.word) ? `<button class="wmore" data-wp="${esc(it.word)}">Open the word page for <span class="hi" lang="${LANG.code}">${esc(it.word)}</span> ›</button>` : "";
       d.innerHTML = `${whyHTML(ex, it, chosen)}${al ? `<h3>Word by word</h3>${al}${WX ? `<p class="note">Tap a word to open its page.</p>` : ""}` : ""}${wl}${snd}${!ok ? askHTML() : ""}`;
       if (d.innerHTML){ root.appendChild(d); wireAsk(d, it, chosen); }
     }
@@ -888,7 +887,7 @@ function results(){
     if (it.t === "match") return `<li>Match round: ${it.pairs.map(p => `${hiHTML(p[0])} = ${esc(p[1])}`).join(", ")}<span class="note">${esc(why)}</span></li>`;
     const mine = it.t === "tiles" ? chosen.join(" ") : chosen, right = it.t === "tiles" ? it.ans.join(" ") : it.a;
     return `<li><span>${it.t === "tiles" ? esc(plainEn(it.en)) : qText(it.q)}${it.pass ? ` <span class="note">(${esc(it.pass.title || "passage")})</span>` : ""}${it.hi ? ` ${hiHTML(it.hi)}` : ""}${it.reveal ? ` ${hiHTML(it.reveal)}` : ""}</span>
-      <div class="cmp"><span class="yours"><b>You chose</b>${show1(mine)}</span><span class="right"><b>Right answer</b>${showLink(right)}</span></div>
+      <div class="cmp"><span class="yours"><b>You chose</b>${show1(mine, tlOf(it))}</span><span class="right"><b>Right answer</b>${showLink(right, tlOf(it))}</span></div>
       ${whyHTML(ex, it, chosen)}${askHTML()}</li>`;
   };
   root.innerHTML = `

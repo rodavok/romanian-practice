@@ -26,7 +26,7 @@ function drWeight(text, kind){
   if (/ṛ/.test(text) && !asp) return 0.7;
   return 1.0 + asp;
 }
-const drUnitKey = src => "hindi-draw-unit:" + src;
+const drUnitKey = src => "draw-unit:" + src;
 function drUnit(src){ try { return +localStorage.getItem(drUnitKey(src)) || 100; } catch (e) { return 100; } }
 function drLearn(src, text, ms, W){
   if (!(ms > 150)) return;
@@ -36,7 +36,7 @@ function drLearn(src, text, ms, W){
 }
 
 /* which on-screen Hindi is being spoken: the word-by-word line, the prompt, the right option, or the answer note */
-const drClean = s => s.replace(/___/g, "").replace(/[।?!,.…“”"'()]/g, "").replace(/\s+/g, " ").trim();
+const drClean = s => s.replace(/___/g, "").replace(PUNCT_G, "").replace(/\s+/g, " ").trim();
 function drTargets(text){
   const want = drClean(text), txt = el => el.dataset.dwText ?? el.textContent;
   // while a word page is open, only its own marked text is drawn, never the screen underneath
@@ -102,7 +102,7 @@ function drBuild(els){
     if (SND.words[whole] && whole.includes(" ")) { items.push([el, text, [{form: whole, e: SND.words[whole], pre: "", post: ""}]]); return; }
     items.push([el, text, text.split(/(\s+)/).map(tok => {
       if (/^\s*$/.test(tok)) return {text: tok};
-      const m = tok.match(/^([।?!,.…“”"'()]*)(.*?)([।?!,.…“”"'()]*)$/), e = SND.words[m[2]];
+      const m = tok.match(new RegExp("^([" + PUNCT_CLASS + "]*)(.*?)([" + PUNCT_CLASS + "]*)$")), e = SND.words[m[2]];
       return e ? {form: m[2], e, pre: m[1], post: m[3]} : {text: tok};
     })]);
   });

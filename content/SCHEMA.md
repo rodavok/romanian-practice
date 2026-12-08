@@ -3,6 +3,20 @@
 One file per unit, `content/unitNN.json`, plus the cumulative `content/ledger.json`.
 `node tools/validate.js` checks all of it; `node tools/build.js` bundles it into `dist/index.html`.
 
+Romanian is written in Latin script, so it cannot be told from English by its letters. The language settings in `content/language.json` and the rules below say which text is Romanian. Where the examples further down still show Devanagari (they are carried over from the Hindi app), read them as Romanian text and ignore the romanisation, which is off (`romanise: false`).
+
+## Marking Romanian text
+
+- **Plain fields are Romanian already**: `hi`, `say`, `a` (when the choices are Romanian), `vocab.hi`, reading-passage lines, tile choices (`ans`, `alt`, `wrong`, `distractors`) and gloss keys. Write them with no marks. A marker inside one of these fields is refused.
+- **Inside English prose, wrap Romanian words in `«…»`**: `q`, `why`, wrong-choice explanations, lesson `title`/`desc`, unit `scope`, glosses, `en` is plain English (alignment marks only). `{}` is not used for this because it already means "two words" in alignment marks. «Casa» is the house; `casa` unmarked is just English.
+- **A marked word must be in the ledger** up to that unit (or be a declared `fake` / `later` form in a wrong choice or explanation). Unmarked words are English and are never checked against the ledger, so English «a» and «are» need no marks.
+- **Every multiple-choice item sets `tl: true|false`**: whether the *choices* are Romanian (`true`, for example "fill the gap") or English (`false`, for example "what does this mean"). `gap(...)` sets `true`, `meaning(...)` and `ask(...)` set `false`; pass `{tl}` in the extra argument of `mc(...)` otherwise. Tile items are always Romanian.
+- **Endings** are written with a hyphen at one end inside a mark (`«-ul»`, `«-uri»`) and must be listed in `content/endings.json`. They are exempt from the ledger check.
+- **Hyphenated forms** (`într-o`, `dă-mi`) count as one word, one alignment position and one ledger entry.
+- **Spelling**: NFC, and comma-below `ș`/`ț`, never cedilla `ş`/`ţ` (refused by `writeUnit` and the validator). Words are matched exactly, then with the first letter lower-cased, so a sentence-initial `Casa` finds `casa` in the ledger; proper names are listed with their capital.
+- **Genders**: `masculine`, `feminine` and `neuter` in `why` text are coloured by the app. `vocab.g` is `m`, `f` or `n` for nouns.
+- Flags in `language.json`: `romanise`, `wordPages` and `soundColours` are all `false` for Romanian; they switch off the Hindi-only romanisation toggle, word pages and sound colours. `CONTENT_DIR=<folder>` points every tool at another content folder (`tools/check-language.js` uses this for its sample unit).
+
 ## ledger.json
 
 ```json
@@ -11,7 +25,7 @@ One file per unit, `content/unitNN.json`, plus the cumulative `content/ledger.js
   "2": { ... } }
 ```
 
-- `forms`: every Hindi word form the book has taught by the end of that unit and that is not in an earlier unit's entry, with its romanisation. Inflected forms are listed separately (लड़का, लड़के, लड़कों are three entries). Proper names used in items go here too.
+- `forms`: every Romanian word form the book has taught by the end of that unit and that is not in an earlier unit's entry, with its romanisation (an empty string for Romanian). Inflected forms are listed separately (`băiat`, `băiatul`, `băieți` are three entries). Proper names used in items go here too.
 - `grammar`: the grammar points the unit introduces. Items may only rely on grammar from this unit or earlier.
 - A form is usable in unit N if it appears in the ledger entry for N or any earlier unit.
 
@@ -19,8 +33,8 @@ One file per unit, `content/unitNN.json`, plus the cumulative `content/ledger.js
 
 | key | meaning |
 | --- | --- |
-| `id`, `n` | `"unit2"`, `2`. `id` is also the localStorage key suffix (`hindi-practice:unit2`). |
-| `title`, `titleHi`, `scope`, `pages` | Display title, a Hindi subtitle, one-line scope (also sent to the LLM helper), book pages read. |
+| `id`, `n` | `"unit2"`, `2`. `id` is also the localStorage key suffix (`romanian-practice:unit2`). |
+| `title`, `titleHi`, `scope`, `pages` | Display title, an optional Romanian subtitle (plain, no marks), one-line scope (also sent to the LLM helper), book pages read. |
 | `skills` | `{ key: label }` for the item skills used in this unit. `vocab`, `listen` and `build` exist already. |
 | `vocab` | `[{ hi, en, c, g? }]`. `c`: `n` noun, `a` adjective, `p` pronoun, `v` verb, `x` other. `g`: `m`/`f`, required for nouns. Drives the generated word, listening and matching lessons. |
 | `gloss` | `{ hindiWord: "note" }` for words with no English counterpart in alignments (क्या, जी, को…). |

@@ -2,11 +2,11 @@
 // Builds dist/index.html: one self-contained page with every unit, the ledger, and any audio clips.
 // Usage: node tools/build.js
 const fs = require("fs"), path = require("path");
-const {ROOT, loadUnits, loadLedger} = require("./lib");
+const {ROOT, LANG, loadUnits, loadLedger} = require("./lib");
 
 const units = loadUnits().map(u => { delete u._file; return u; });
 const ledger = loadLedger();
-// Optional clips: audio/unitNN/manifest.json = {"हिन्दी": "file.mp3"}; embedded as data URIs.
+// Optional clips: audio/unitNN/manifest.json = {"text": "file.mp3"}; embedded as data URIs.
 const audio = {};
 const adir = path.join(ROOT, "audio");
 if (fs.existsSync(adir)) for (const d of fs.readdirSync(adir)){
@@ -20,22 +20,23 @@ if (fs.existsSync(adir)) for (const d of fs.readdirSync(adir)){
 }
 // Optional sound-colour glyph data, written by tools/glyphs.js.
 const gfile = path.join(ROOT, "content/glyphs.json");
-const sounds = fs.existsSync(gfile) ? JSON.parse(fs.readFileSync(gfile, "utf8")) : null;
+const sounds = LANG.soundColours && fs.existsSync(gfile) ? JSON.parse(fs.readFileSync(gfile, "utf8")) : null;
 // Word pages index, written by tools/words.js.
 const wfile = path.join(ROOT, "content/words.json");
-const wordIndex = fs.existsSync(wfile) ? JSON.parse(fs.readFileSync(wfile, "utf8")) : null;
+const wordIndex = LANG.wordPages && fs.existsSync(wfile) ? JSON.parse(fs.readFileSync(wfile, "utf8")) : null;
 // Optional centre lines for drawing a word while it is spoken, written by tools/strokes.js.
 const sfile = path.join(ROOT, "content/strokes.json");
 const strokes = sounds && fs.existsSync(sfile) ? JSON.parse(fs.readFileSync(sfile, "utf8")) : null;
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const css = ["src/style.css", "src/draw.css", "src/words.css", "src/fun.css", "src/motu.css", "src/rewards.css", "src/reasons.css"].map(read).join("\n");
-const js = ["src/engine.js", "src/fun.js", "src/motu.js", "src/draw.js", "src/words.js", "src/gloss.js", "src/rewards.js", "src/reasons.js", "src/start.js"].map(read).join("\n");
+const js = ["src/lang.js", "src/engine.js", "src/fun.js", "src/motu.js", "src/draw.js", "src/words.js", "src/gloss.js", "src/rewards.js", "src/reasons.js", "src/start.js"].map(read).join("\n");
 const shell = read("src/shell.html");
 const endings = JSON.parse(fs.readFileSync(path.join(ROOT, "content/endings.json"), "utf8")).endings;
-// Ursu's Hindi greetings (a streak reward), checked against the ledger by tools/validate.js.
-const greetings = require(path.join(ROOT, "content/authoring/greetings.js"));
-const data = JSON.stringify({units, ledger, audio, sounds, strokes, words: wordIndex, endings, greetings}).replace(/</g, "\\u003c");
-const out = shell.replace("/*CSS*/", () => css).replace("/*DATA*/", () => `window.HINDI = ${data};`).replace("/*ENGINE*/", () => js);
+// Ursu's greetings (a streak reward), checked against the ledger by tools/validate.js. Optional until the first units exist.
+const gpath = path.join(ROOT, "content/authoring/greetings.js");
+const greetings = fs.existsSync(gpath) ? require(gpath) : [];
+const data = JSON.stringify({lang: LANG, units, ledger, audio, sounds, strokes, words: wordIndex, endings, greetings}).replace(/</g, "\\u003c");
+const out = shell.replace("/*CSS*/", () => css).replace("/*DATA*/", () => `window.APP_DATA = ${data};`).replace("/*ENGINE*/", () => js);
 fs.mkdirSync(path.join(ROOT, "dist"), {recursive: true});
 fs.writeFileSync(path.join(ROOT, "dist/index.html"), out);
 // dist/artifact.html: the same page without the document skeleton, which the claude.ai artifact host adds itself.
@@ -50,11 +51,11 @@ fs.mkdirSync(WEB, {recursive: true});
 const pwaHead = `<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#f2f1f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#18171c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f3f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171e" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Romanian">
+<meta name="apple-mobile-web-app-title" content="${LANG.short}">
 `;
 const pwaBody = `<script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)))
@@ -68,9 +69,9 @@ fs.writeFileSync(path.join(WEB, "index.html"), web);
 const version = require("crypto").createHash("sha256").update(web).digest("hex").slice(0, 12);
 fs.writeFileSync(path.join(WEB, "sw.js"), read("src/sw.js").replace("/*VERSION*/", version));
 fs.writeFileSync(path.join(WEB, "manifest.webmanifest"), JSON.stringify({
-  name: "Romanian Practice", short_name: "Romanian", description: "Romanian practice, unit by unit.",
+  name: LANG.appName, short_name: LANG.short, description: `${LANG.name} practice, unit by unit.`,
   id: "./", start_url: "./", scope: "./", display: "standalone",
-  background_color: "#f2f1f5", theme_color: "#f2f1f5", lang: "en",
+  background_color: "#f1f3f8", theme_color: "#f1f3f8", lang: "en",
   icons: [
     {src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any"},
     {src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any"},
