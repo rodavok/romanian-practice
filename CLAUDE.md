@@ -4,7 +4,7 @@ A personal, Duolingo-style practice app for Romanian, unit by unit, built from t
 
 ## State of the fork
 
-This is the Hindi app's code with its content, book, signing key and Hindi-only assets removed. **The real course content does not exist yet**: with no units, `tools/lib.js` has nothing to build. The engine, authoring tools and validator are converted to a language config and were checked on a made-up sample unit (`tools/fixtures/sample`, `node tools/check-language.js`; build it with `CONTENT_DIR=<folder>`).
+This is the Hindi app's code with its content, book, signing key and Hindi-only assets removed. **Unit 1 is authored and the app builds** (`node tools/build.js`). The engine, authoring tools and validator are converted to a language config and were checked on a made-up sample unit (`tools/fixtures/sample`, `node tools/check-language.js`; build it with `CONTENT_DIR=<folder>`).
 
 - Kept as is: `src/` (engine, game layer, rewards, word pages, Reason check, Motu mascot, service worker), `tools/author.js`, `tools/validate.js`, `tools/build.js`, `tools/apk.js`, `android/`, `content/SCHEMA.md`.
 - Renamed: app id `app.romanianpractice`, `RomanianAndroid` bridge, `romanian-practice` cache names, `ro-RO` text-to-speech, new signing key created on first `tools/apk.js` run (alias `romanian`; never delete or regenerate it once an APK is installed).
@@ -44,7 +44,7 @@ This is the Hindi app's code with its content, book, signing key and Hindi-only 
 4. Replace the glyph/stroke/pen pipeline (`tools/glyphs.js`, `tools/strokes.js`, `src/draw.js`) with something suited to Latin script, for example colouring ă â î ș ț and sound groups, or drop it at first.
 5. Rework grammar tables for Romanian: three genders, five cases, enclitic definite article, verb conjugation, ending names in explanations (`content/endings.json` format).
 6. Mascot and theme. Done so far: the mascot is Ursu, a squat brown bear in a blue-yellow-red scarf (`src/motu.js`, six poses, a martisor charm for "wow", a nightcap for "rest"; the identifiers still say `motu` on purpose, so another mascot can be swapped in without touching the rest of the app). The shop has fur colours (brown, honey, cinnamon, black, cream) and the app's default accent and gradient are blue, yellow and red (`src/style.css`). Vampire and hedgehog sketches were drawn and set aside for later. The streak is a campfire (a flame over two crossed logs; `diyaSVG`), and every 7th streak day earns a spare log (`gheeSVG`) that keeps it burning through a missed day. Pearls became mărțișoare (a red-and-white cord with a gold charm; `pearlSVG`, the code still says pearls). Confetti is paper in the tricolour, poppy petals, sunflower petals or daisies; the shop's accent presets are Tricolour (default), Sunflower, Poppy, Fir and Plum. Still to do: the streak-reward texts that mention Hindi, and the app icon (`tools/icons.js`, which also needs a Latin font, not Noto Devanagari).
-7. Author unit 1, then run the per-unit pipeline.
+7. Unit 1 is done (75 items, see `PROGRESS.md`; scripts `content/authoring/unit01.js` and `unit01.read.js`). Next: unit 2 (`part0007`), then the per-unit pipeline. The doubts about the chapter are listed in `PROGRESS.md`.
 
 ## Rules for every unit (carried over from Hindi)
 
