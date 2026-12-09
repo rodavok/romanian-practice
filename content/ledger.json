@@ -50,5 +50,99 @@
     "title": "Addressing people: doamnă, domnule, domnișoară"
    }
   ]
+ },
+ "2": {
+  "forms": {
+   "cât": "",
+   "costă": "",
+   "asta": "",
+   "unde": "",
+   "este": "",
+   "aveți": "",
+   "avem": "",
+   "vreau": "",
+   "doriți": "",
+   "sunt": "",
+   "îmi": "",
+   "pare": "",
+   "rău": "",
+   "plata": "",
+   "nici": "",
+   "poate": "",
+   "atunci": "",
+   "aici": "",
+   "acolo": "",
+   "un": "",
+   "telefon": "",
+   "hotel": "",
+   "WC": "",
+   "taxi": "",
+   "ceai": "",
+   "bilet": "",
+   "câine": "",
+   "o": "",
+   "pâine": "",
+   "bere": "",
+   "sticlă": "",
+   "cameră": "",
+   "cafea": "",
+   "farmacie": "",
+   "restaurant": "",
+   "spital": "",
+   "om": "",
+   "copil": "",
+   "român": "",
+   "englez": "",
+   "vin": "",
+   "apă": "",
+   "minerală": "",
+   "stație": "",
+   "de": "",
+   "autobuz": "",
+   "metrou": "",
+   "benzină": "",
+   "aspirine": "",
+   "antinevralgice": "",
+   "țigări": "",
+   "lei": "",
+   "sută": "",
+   "două": "",
+   "sute": "",
+   "unu": "",
+   "doi": "",
+   "trei": "",
+   "patru": "",
+   "cinci": "",
+   "șapte": "",
+   "opt": "",
+   "nouă": "",
+   "zece": "",
+   "una": "",
+   "cu": "",
+   "câini": "",
+   "sticle": "",
+   "bilete": "",
+   "beri": "",
+   "taxiuri": "",
+   "români": ""
+  },
+  "grammar": [
+   {
+    "id": "negation",
+    "title": "Negation with nu before the verb"
+   },
+   {
+    "id": "intonation",
+    "title": "Three patterns of intonation"
+   },
+   {
+    "id": "a-an",
+    "title": "A and an: un and o, by gender"
+   },
+   {
+    "id": "plural",
+    "title": "Plurals: -i, -e, -uri; doi and două"
+   }
+  ]
  }
 }

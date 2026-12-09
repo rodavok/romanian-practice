@@ -34,7 +34,7 @@ function wpKnown(form){
 function wpAttr(form){ return wpKnown(form) ? ` data-wp="${esc(wpClean(form))}" role="button" tabindex="0"` : ""; }
 /* Hindi text that opens its word page when it is a single taught form */
 function hiLink(s){ return !/\s/.test(wpClean(s)) && wpKnown(s) ? `<span class="wlink"${wpAttr(s)}>${hiHTML(s)}</span>` : hiHTML(s); }
-function showLink(s, tl){ return tl ? hiLink(s) : esc(s); }
+function showLink(s, tl){ return tl ? hiLink(s) : qText(s); }
 function wpIsOpen(){ return wpStack.length > 0; }
 /* rules: open from their unit; each word is listed from the later of the rule's unit and its own */
 function wpRule(id){ return WX && WX.rules && WX.rules[id]; }

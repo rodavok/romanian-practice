@@ -3,10 +3,26 @@
 | Unit | Status | Fixed items | Vocab | Test | Source |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Done, validated, click-tested in headless Chromium | 75 | 26 | 22 | book chapter 1 (`book/text/part0006.txt`) |
+| 2 | Done, validated, click-tested in headless Chromium | 81 | 58 | 22 | book chapter 2 (`book/text/part0007.txt`) |
 
 Fixed items: greet 14, polite 13, talk 13, sound 11, spell 6, build 10, read 8 (two passages). Every multiple-choice item has five wrong choices. Declared 31 invalid spellings (`fake`) and no `later` forms yet.
 
 ## Items to review
+
+### Unit 2
+- Fixed items: ask 13, gender 10, plural 11, count 8, neg 11, sound 6, build 12, read 9 (two passages). Declared 13 invalid forms (`fake`) and 10 real untaught forms (`later`: definite plurals such as câinii, sticlele, berile, and sticlei, taxiul).
+- **Phrases as vocabulary.** The book lists nouns with their marker (`un hotel`, `o cameră`), so vocabulary entries are written that way. Words after «de» and «cu» appear only in the book's own phrases (`o stație de taxi`, `o sticlă cu vin`, `o sticlă cu apă minerală`); I composed no new «de» or «cu» phrases. The book writes both «sticlă cu vin» (word list) and «sticlă de vin» (dialogue), so I used «cu» in items and kept «de vin» out of any wrong choice.
+- **Gender labels.** The book states hotel and taxi, ceai and bilet as neuter, om and câine, român and englez as masculine, and sticlă and bere as feminine. For other nouns I gave the gender myself (telefon, restaurant, spital, autobuz, metrou, vin, WC neuter; copil masculine; pâine, cafea, cameră, stație, farmacie, benzină, apă feminine). Check these. The plural goods (aspirine, antinevralgice, țigări) have no gender in the vocabulary.
+- **`taxi` plural.** The book gives «două taxiuri». «două taxi» is also used, so `pl:4` has no «taxi» among its wrong choices.
+- **Numbers with lei.** Only 3–10 are used with «lei» (as in the book's exercise). «doi lei» is not used, and the form for 1 is not taught.
+- **`doi` and `două`.** The book shows doi with masculine nouns (doi câini, doi români, doi englezi) and două with feminine and neuter nouns (două sticle, două beri, două bilete, două taxiuri). Items follow that pattern; the book states no rule.
+- **`unu`/`una`.** Used only as wrong choices («the number one, not “a”»). The book gives no rule for when each is used.
+- **`îmi pare rău`** is treated as one phrase, so «îmi», «pare» and «rău» are separate ledger forms but only used together.
+- **`nici … nici`** is used as «nici cafea, nici ceai» with a comma between the parts; the book prints the dialogue without one.
+- **Intonation.** The chapter's three patterns are tested as stated (high pitch on the question word, on the key word of a yes/no question, a slight fall at the end of a statement). Unit 1's simpler “raise your voice at the end” rule is left as it was.
+- **Passages** have no speaker labels. The waiter's and customer's lines are told apart by what they say.
+- **Unused forms.** `englezi` is in the ledger (it is in the book's plural table) but no item uses it.
+- **Engine fix made during this unit:** English answer choices that contain «marked» Romanian words (or endings such as «-i») were shown with the raw guillemets; they now render as Romanian text, like the rest of the prose.
 
 ### Unit 1
 - **No page numbers.** The Kindle edition is reflowable; `pages` holds the chapter file instead.

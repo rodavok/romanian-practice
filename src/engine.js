@@ -29,7 +29,7 @@ function tr(s){   // romanisation, for languages that show one (LANG.romanise)
   }).filter(Boolean).join(" ");
 }
 const hiHTML = s => `<span><span class="hi" lang="${LANG.code}">${esc(s)}</span>${tr(s) ? `<span class="tr"> ${esc(tr(s))}</span>` : ""}</span>`;
-const show1 = (s, tl) => tl ? hiHTML(s) : esc(s);
+const show1 = (s, tl) => tl ? hiHTML(s) : qText(s);
 /* an item's say on a passage is one or two of its whole lines joined by a space, in passage order: their indexes, or null */
 const passLines = (pass, say) => {
   if (!say) return [];
@@ -445,7 +445,7 @@ function genderWatch(){
 /* the Why panel: a red section for why the chosen answer is wrong, a blue one for why the right answer is right,
    headed “Why <chosen> is wrong” and “Why <right answer> is right” */
 const ansText = (it, a) => it.t === "tiles" ? a.join(" ") : a;
-const whyName = (s, tl) => tl ? tlHTML(s) : `“${esc(s)}”`;
+const whyName = (s, tl) => tl ? tlHTML(s) : `“${qText(s)}”`;
 function whyHTML({bad, good}, it, chosen){
   const seen = new Set(), list = ps => [...new Set(ps.flatMap(sentences))].filter(s => !seen.has(s) && seen.add(s));
   const sec = (cls, h, ss) => ss.length ? `<section class="why ${cls}"><h3>${h}</h3><ul>${ss.map(s => `<li>${richText(s)}</li>`).join("")}</ul></section>` : "";
@@ -749,7 +749,7 @@ function show(){
     if (it.t === "listen") body += `<div class="prompt" style="justify-content:center"><button class="spk big-spk" id="spk" aria-label="Play the word again">${SPK}</button></div><div style="display:flex;justify-content:center;margin:-4px 0 14px"><button class="navbtn" id="nolisten" type="button">${ICON.mute}Can't listen now</button></div>`;
     else if (it.pass) body += passageHTML(it);
     else if (it.hi) body += `<div class="prompt"><div class="txt"><div class="big" lang="${LANG.code}">${esc(it.hi)}</div><div class="tr">${esc(tr(it.hi))}</div></div>${it.audio && hasAudio() ? `<button class="spk" id="spk" aria-label="Hear it">${SPK}</button>` : ""}</div>`;
-    body += `<div class="opts">${it._opts.map((o, k) => `<button class="opt" data-k="${k}"><kbd>${k + 1}</kbd>${tlOf(it) ? hiHTML(o) : `<span>${esc(o)}</span>`}</button>`).join("")}</div>`;
+    body += `<div class="opts">${it._opts.map((o, k) => `<button class="opt" data-k="${k}"><kbd>${k + 1}</kbd>${tlOf(it) ? hiHTML(o) : `<span>${qText(o)}</span>`}</button>`).join("")}</div>`;
   } else if (it.t === "tiles"){
     const n = L().extra, more = n > it.extra.length ? sample(it._u._tilepool.filter(w => !it.ans.includes(w) && !it.extra.includes(w)), n - it.extra.length) : [];
     it._bank = shuffle([...it.ans, ...it.extra.slice(0, n), ...more]).map((w, k) => ({w, k})); run.sel = [];
