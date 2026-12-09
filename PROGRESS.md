@@ -4,10 +4,24 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | Done, validated, click-tested in headless Chromium | 75 | 26 | 22 | book chapter 1 (`book/text/part0006.txt`) |
 | 2 | Done, validated, click-tested in headless Chromium | 81 | 58 | 22 | book chapter 2 (`book/text/part0007.txt`) |
+| 3 | Done, validated, click-tested in headless Chromium | 85 | 67 | 22 | book chapter 3 (`book/text/part0008.txt`) |
 
 Fixed items: greet 14, polite 13, talk 13, sound 11, spell 6, build 10, read 8 (two passages). Every multiple-choice item has five wrong choices. Declared 31 invalid spellings (`fake`) and no `later` forms yet.
 
 ## Items to review
+
+### Unit 3
+- Fixed items: intro 17, people 12, plural 15, howmany 9, number 10, build 12, read 10 (two passages). Declared 44 distractor forms (invalid `fake` forms among them) and 28 real untaught forms (`later`: definite forms such as copiii, casele, cărțile, plural nationalities and professions such as profesori, americani).
+- **Genders I supplied.** The book states few genders in this chapter. I gave inginer, medic, doctor, ziarist, profesor, student, american, rus, metru, leu, pește (masculine), the feminines (fată, zi, săptămână, casă, gară, grădină, carte, prăjitură, cofetărie, România, Anglia) and birou, fotoliu (neuter) myself. Check these, and check «medic» next to «doctor» (both glossed “doctor”; the book lists both).
+- **`doi`/`două` and `doisprezece`/`douăsprezece`.** Items follow the book's examples (masculine nouns take doi and doisprezece; feminine and neuter take două and douăsprezece). The book states no rule; `nu:2`–`nu:4` say “goes with”, not “must”.
+- **`lei`.** «un leu» is glossed “a lion, a leu (money)” because the book uses lei for the money and I wanted the plural to have a use. Only «douăzeci de lei» is used.
+- **Colloquial -șpe forms** (unșpe … nouășpe). The book gives them as colloquial; items only ask which short form belongs to which number, and I did not test doișpe or douășpe in sentences.
+- **No «un»/«o» after «sunt».** The book leaves «un» and «o» out when you give nationality or work («sunt ziarist»). `pe:10` states this as the book's pattern, not a universal rule.
+- **Real forms used as wrong choices.** Definite forms (copiii, casele) and plural nationalities (americani, profesori) are real Romanian that the unit has not taught. They sit in `later`, and each explanation says so (“a real form, meaning …, which the book does not teach yet”).
+- **Invented non-words** (`fake`) were chosen to avoid real words. I dropped «cofetări», «cafei» and «rușe»-style candidates that are real or risky, and replaced them with plainly invalid forms; I did not check every one in a dictionary.
+- **Not used because unglossed in the chapter:** «stau», «vreți». Unused forms were removed from the ledger list (ani, metri, pești, grădini, fotolii, douășpe, șapteșpe).
+- **Passages** (meeting, stay) have no speaker labels. The first uses Ana Costescu and Victor Porter; both names are mine apart from Porter.
+- **Endings** added to `content/endings.json`: ă, ea, ie, ou, iu, ură, ele, ii, ri, oară, or, zeci, șpe, sprezece.
 
 ### Unit 2
 - Fixed items: ask 13, gender 10, plural 11, count 8, neg 11, sound 6, build 12, read 9 (two passages). Declared 13 invalid forms (`fake`) and 10 real untaught forms (`later`: definite plurals such as câinii, sticlele, berile, and sticlei, taxiul).

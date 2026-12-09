@@ -1,0 +1,3149 @@
+{
+ "id": "unit3",
+ "n": 3,
+ "title": "Talking about yourself",
+ "titleHi": "Să ne prezentăm",
+ "scope": "Introducing yourself, saying where you are from and what you do, how much and how many, more plurals, and counting from 11 to 20.",
+ "pages": "book chapter 3 (book/text/part0008.txt)",
+ "skills": {
+  "intro": "Introductions",
+  "people": "Man or woman: people words",
+  "plural": "More plurals",
+  "howmany": "How many: câți, câte, cât",
+  "number": "Numbers 11 to 20",
+  "read": "Reading passages"
+ },
+ "vocab": [
+  {
+   "hi": "cum vă numiți",
+   "en": "what is your name?",
+   "c": "x"
+  },
+  {
+   "hi": "mă numesc",
+   "en": "my name is",
+   "c": "x"
+  },
+  {
+   "hi": "cum se spune pe românește",
+   "en": "how do you say in Romanian?",
+   "c": "x"
+  },
+  {
+   "hi": "de unde sunteți",
+   "en": "where are you from?",
+   "c": "x"
+  },
+  {
+   "hi": "sunteți",
+   "en": "you are",
+   "c": "v"
+  },
+  {
+   "hi": "am",
+   "en": "I have",
+   "c": "v"
+  },
+  {
+   "hi": "stați",
+   "en": "you are staying",
+   "c": "v"
+  },
+  {
+   "hi": "stăm",
+   "en": "we are staying",
+   "c": "v"
+  },
+  {
+   "hi": "știu",
+   "en": "I know",
+   "c": "v"
+  },
+  {
+   "hi": "depinde",
+   "en": "it depends",
+   "c": "v"
+  },
+  {
+   "hi": "eu",
+   "en": "I",
+   "c": "p"
+  },
+  {
+   "hi": "din",
+   "en": "from",
+   "c": "x"
+  },
+  {
+   "hi": "sau",
+   "en": "or",
+   "c": "x"
+  },
+  {
+   "hi": "apoi",
+   "en": "then, next",
+   "c": "x"
+  },
+  {
+   "hi": "până mâine",
+   "en": "until tomorrow",
+   "c": "x"
+  },
+  {
+   "hi": "azi",
+   "en": "today",
+   "c": "x"
+  },
+  {
+   "hi": "cât timp",
+   "en": "how long?",
+   "c": "x"
+  },
+  {
+   "hi": "în",
+   "en": "in",
+   "c": "x"
+  },
+  {
+   "hi": "o fată",
+   "en": "a girl",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un băiat",
+   "en": "a boy",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o zi",
+   "en": "a day",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o săptămână",
+   "en": "a week",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un ziarist",
+   "en": "a journalist (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o ziaristă",
+   "en": "a journalist (woman)",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un profesor",
+   "en": "a teacher (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o profesoară",
+   "en": "a teacher (woman)",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un student",
+   "en": "a student (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o studentă",
+   "en": "a student (woman)",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un medic",
+   "en": "a doctor",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "un doctor",
+   "en": "a doctor (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o doctoriță",
+   "en": "a doctor (woman)",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un inginer",
+   "en": "an engineer (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o ingineră",
+   "en": "an engineer (woman)",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un american",
+   "en": "an American (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o americancă",
+   "en": "an American (woman)",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o româncă",
+   "en": "a Romanian woman",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o englezoaică",
+   "en": "an Englishwoman",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "căsătorit",
+   "en": "married (man)",
+   "c": "a"
+  },
+  {
+   "hi": "căsătorită",
+   "en": "married (woman)",
+   "c": "a"
+  },
+  {
+   "hi": "România",
+   "en": "Romania",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "Anglia",
+   "en": "England, Britain",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un rus",
+   "en": "a Russian (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "un metru",
+   "en": "a metre",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "un leu",
+   "en": "a lion, a leu (money)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "un pește",
+   "en": "a fish",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "o casă",
+   "en": "a house",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o gară",
+   "en": "a station",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o grădină",
+   "en": "a garden",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o carte",
+   "en": "a book",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o prăjitură",
+   "en": "a tea cake",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o cofetărie",
+   "en": "a coffee house",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un birou",
+   "en": "an office, a desk",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "un fotoliu",
+   "en": "an armchair",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "câți",
+   "en": "how many (masculine)",
+   "c": "x"
+  },
+  {
+   "hi": "câte",
+   "en": "how many (feminine and neuter)",
+   "c": "x"
+  },
+  {
+   "hi": "câtă",
+   "en": "how much (feminine)",
+   "c": "x"
+  },
+  {
+   "hi": "unsprezece",
+   "en": "eleven",
+   "c": "x"
+  },
+  {
+   "hi": "doisprezece",
+   "en": "twelve (with masculine nouns)",
+   "c": "x"
+  },
+  {
+   "hi": "douăsprezece",
+   "en": "twelve (with feminine and neuter nouns)",
+   "c": "x"
+  },
+  {
+   "hi": "treisprezece",
+   "en": "thirteen",
+   "c": "x"
+  },
+  {
+   "hi": "paisprezece",
+   "en": "fourteen",
+   "c": "x"
+  },
+  {
+   "hi": "cincisprezece",
+   "en": "fifteen",
+   "c": "x"
+  },
+  {
+   "hi": "șaisprezece",
+   "en": "sixteen",
+   "c": "x"
+  },
+  {
+   "hi": "șaptesprezece",
+   "en": "seventeen",
+   "c": "x"
+  },
+  {
+   "hi": "optsprezece",
+   "en": "eighteen",
+   "c": "x"
+  },
+  {
+   "hi": "nouăsprezece",
+   "en": "nineteen",
+   "c": "x"
+  },
+  {
+   "hi": "douăzeci",
+   "en": "twenty",
+   "c": "x"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "intro",
+   "title": "Introductions",
+   "desc": "Names, where you are from, family, where you stay",
+   "skill": "intro",
+   "items": [
+    {
+     "id": "i:0",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Cum vă numiți?",
+     "audio": true,
+     "a": "What is your name?",
+     "wrong": [
+      [
+       "Where are you from?",
+       "«de unde sunteți» is where are you from."
+      ],
+      [
+       "How are you?",
+       "«ce mai faceți» is how are you."
+      ],
+      [
+       "How many children do you have?",
+       "«câți copii aveți» is how many children do you have."
+      ],
+      [
+       "What are you?",
+       "«ce sunteți» asks about your job."
+      ],
+      [
+       "Where are you staying?",
+       "«unde stați» is where are you staying."
+      ]
+     ],
+     "why": "«cum vă numiți» is what is your name?"
+    },
+    {
+     "id": "i:1",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Mă numesc George Porter.",
+     "audio": true,
+     "a": "My name is George Porter.",
+     "wrong": [
+      [
+       "Your name is George Porter.",
+       "«mă numesc» is my name is, not your name is."
+      ],
+      [
+       "His name is George Porter.",
+       "«mă numesc» is my name is, not his name is."
+      ],
+      [
+       "I know George Porter.",
+       "«știu» is I know, and it is not here."
+      ],
+      [
+       "Where is George Porter?",
+       "«unde este» is where is, and it is not here."
+      ],
+      [
+       "George Porter is English.",
+       "«englez» is English, and it is not here."
+      ]
+     ],
+     "why": "«mă numesc» is my name is, and the name follows it."
+    },
+    {
+     "id": "i:2",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “What is your name?”",
+     "hi": "Cum vă ___?",
+     "say": "Cum vă numiți?",
+     "en": "{What is your name}[0+1+2]?",
+     "a": "numiți",
+     "wrong": [
+      [
+       "numesc",
+       "«numesc» means I am called, and the question needs «numiți»."
+      ],
+      [
+       "stați",
+       "«stați» means you are staying."
+      ],
+      [
+       "sunteți",
+       "«sunteți» means you are."
+      ],
+      [
+       "aveți",
+       "«aveți» means you have."
+      ],
+      [
+       "spune",
+       "«spune» means says."
+      ]
+     ],
+     "why": "«cum vă numiți» is the whole question for “What is your name?”."
+    },
+    {
+     "id": "i:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “My name is Ana.”",
+     "hi": "___ numesc Ana.",
+     "say": "Mă numesc Ana.",
+     "en": "{My name is}[0+1] Ana[2].",
+     "a": "Mă",
+     "wrong": [
+      [
+       "Vă",
+       "«vă» means you, as in «cum vă numiți»."
+      ],
+      [
+       "Eu",
+       "«eu» means I. «eu numesc» is missing «mă»."
+      ],
+      [
+       "Se",
+       "«se» means it or one, as in «cum se spune»."
+      ],
+      [
+       "Cum",
+       "«cum» means how."
+      ],
+      [
+       "Ce",
+       "«ce» means what."
+      ]
+     ],
+     "why": "«mă numesc» is my name is. The book also writes «eu mă numesc» when it stresses “I”."
+    },
+    {
+     "id": "i:4",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "De unde sunteți?",
+     "audio": true,
+     "a": "Where are you from?",
+     "wrong": [
+      [
+       "Where are you staying?",
+       "«unde stați» is where are you staying."
+      ],
+      [
+       "Where is it?",
+       "«unde este» is where is."
+      ],
+      [
+       "Who are you?",
+       "«de unde sunteți» asks where you come from."
+      ],
+      [
+       "What are you?",
+       "«ce sunteți» asks about your job."
+      ],
+      [
+       "How long are you staying?",
+       "«cât timp stați» is how long are you staying."
+      ]
+     ],
+     "why": "«de unde sunteți» is where are you from?"
+    },
+    {
+     "id": "i:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “No, I am from England.”",
+     "hi": "Nu, sunt ___ Anglia.",
+     "say": "Nu, sunt din Anglia.",
+     "en": "No[0], {I am}[1] from[2] England[3].",
+     "a": "din",
+     "wrong": [
+      [
+       "în",
+       "«în» means in. The English says from."
+      ],
+      [
+       "la",
+       "«la» means at or to."
+      ],
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ],
+      [
+       "de",
+       "«de» means of."
+      ]
+     ],
+     "why": "«din» is from, as in «sunt din Anglia»."
+    },
+    {
+     "id": "i:6",
+     "t": "mc",
+     "q": "You are an Englishman and someone asks whether you are Romanian. What do you say?",
+     "a": "Nu, sunt englez.",
+     "wrong": [
+      [
+       "Da, sunt român.",
+       "«da sunt român» means yes, I am Romanian. You are English."
+      ],
+      [
+       "Nu, sunt englezoaică.",
+       "«nu sunt englezoaică» means no, I am an Englishwoman. You are a man."
+      ],
+      [
+       "Nu, sunt din România.",
+       "«nu sunt din România» means no, I am from Romania. You are English."
+      ],
+      [
+       "Nu, sunt căsătorit.",
+       "«nu sunt căsătorit» means no, I am married. It does not say where you are from."
+      ],
+      [
+       "Da, sunt englez.",
+       "«da sunt englez» means yes, I am English. It does not answer no."
+      ]
+     ],
+     "why": "The man says «nu, sunt englez». A woman would say «sunt englezoaică».",
+     "tl": true
+    },
+    {
+     "id": "i:7",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Sunteți căsătorit?",
+     "audio": true,
+     "a": "Are you married? (asking a man)",
+     "wrong": [
+      [
+       "Are you married? (asking a woman)",
+       "«căsătorit» ends the same way for a man, and «căsătorită» is for a woman."
+      ],
+      [
+       "Are you a student?",
+       "«student» is a student, and it is not here."
+      ],
+      [
+       "Do you have children?",
+       "«aveți copii» is do you have children."
+      ],
+      [
+       "Are you English?",
+       "«englez» is English, and it is not here."
+      ],
+      [
+       "Are you Romanian?",
+       "«român» is Romanian, and it is not here."
+      ]
+     ],
+     "why": "«căsătorit» is married, said to a man. To a woman the book says «căsătorită»."
+    },
+    {
+     "id": "i:8",
+     "t": "mc",
+     "q": "You want to ask a man whether he is married. What do you say?",
+     "a": "Sunteți căsătorit?",
+     "wrong": [
+      [
+       "Sunteți căsătorită?",
+       "«sunteți căsătorită» means are you married, said to a woman."
+      ],
+      [
+       "Aveți copii?",
+       "«aveți copii» means do you have children."
+      ],
+      [
+       "Sunteți român?",
+       "«sunteți român» means are you Romanian."
+      ],
+      [
+       "Sunteți ziarist?",
+       "«sunteți ziarist» means are you a journalist."
+      ],
+      [
+       "Unde stați?",
+       "«unde stați» means where are you staying."
+      ]
+     ],
+     "why": "«sunteți căsătorit?» is the question for a man. «sunteți căsătorită?» is for a woman.",
+     "tl": true
+    },
+    {
+     "id": "i:9",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Am un copil, o fată.",
+     "audio": true,
+     "a": "I have one child, a girl.",
+     "wrong": [
+      [
+       "I have one child, a boy.",
+       "«o fată» is a girl, and a boy is «un băiat»."
+      ],
+      [
+       "We have one child, a girl.",
+       "«am» is I have, and «avem» is we have."
+      ],
+      [
+       "Do you have a child, a girl?",
+       "«am» is I have. This is a statement."
+      ],
+      [
+       "I have two children, a girl and a boy.",
+       "«un copil» is one child, and there is only «o fată»."
+      ],
+      [
+       "You have one child, a girl.",
+       "«am» is I have, and «aveți» is you have."
+      ]
+     ],
+     "why": "«am» is I have, «un copil» is one child and «o fată» is a girl."
+    },
+    {
+     "id": "i:10",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Avem doi copii, o fată și un băiat.",
+     "audio": true,
+     "a": "We have two children, a girl and a boy.",
+     "wrong": [
+      [
+       "We have two children, two girls.",
+       "«o fată și un băiat» is a girl and a boy."
+      ],
+      [
+       "We have two children, two boys.",
+       "«o fată și un băiat» is a girl and a boy."
+      ],
+      [
+       "We have three children, a girl and two boys.",
+       "«doi copii» is two children."
+      ],
+      [
+       "I have two children, a girl and a boy.",
+       "«avem» is we have, and «am» is I have."
+      ],
+      [
+       "We have two girls and a boy.",
+       "«doi copii» is two children, and «o fată» is one girl."
+      ]
+     ],
+     "why": "«avem doi copii» is we have two children, and «o fată și un băiat» says which."
+    },
+    {
+     "id": "i:11",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Stăm la hotel.",
+     "audio": true,
+     "a": "We are staying in a hotel.",
+     "wrong": [
+      [
+       "Where are you staying?",
+       "«unde stați» is where are you staying."
+      ],
+      [
+       "We want a hotel.",
+       "«vreau» is I want, and it is not here."
+      ],
+      [
+       "We have a hotel.",
+       "«avem» is we have, and it is not here."
+      ],
+      [
+       "You are staying in a hotel.",
+       "«stăm» is we are staying, and «stați» is you are staying."
+      ],
+      [
+       "We are from a hotel.",
+       "«din» is from, and it is not here."
+      ]
+     ],
+     "why": "«stăm» is we are staying, and «la hotel» is in a hotel."
+    },
+    {
+     "id": "i:12",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Nu știu.",
+     "audio": true,
+     "a": "I do not know.",
+     "wrong": [
+      [
+       "I know.",
+       "«nu» makes the sentence negative."
+      ],
+      [
+       "I do not want.",
+       "«vreau» is I want, and «știu» is I know."
+      ],
+      [
+       "It depends.",
+       "«depinde» is it depends."
+      ],
+      [
+       "You do not know.",
+       "«știu» is I know, not you know."
+      ],
+      [
+       "We do not know.",
+       "«știu» is I know, not we know."
+      ]
+     ],
+     "why": "«știu» is I know, and «nu» goes before it."
+    },
+    {
+     "id": "i:13",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "O zi sau două zile.",
+     "audio": true,
+     "a": "One day or two days.",
+     "wrong": [
+      [
+       "One day and two days.",
+       "«sau» is or, not and."
+      ],
+      [
+       "One week or two days.",
+       "«o zi» is one day, and a week is «o săptămână»."
+      ],
+      [
+       "One day or two weeks.",
+       "«două zile» is two days."
+      ],
+      [
+       "Today or tomorrow.",
+       "«azi» is today, and «mâine» is tomorrow."
+      ],
+      [
+       "Two days.",
+       "«o zi sau» also says one day."
+      ]
+     ],
+     "why": "«o zi» is one day, «sau» is or and «două zile» is two days."
+    },
+    {
+     "id": "i:14",
+     "t": "mc",
+     "q": "You want to ask a visitor how long they are staying here. What do you say?",
+     "a": "Cât timp stați aici?",
+     "wrong": [
+      [
+       "Unde stați aici?",
+       "«unde stați aici» means where are you staying here. It does not ask how long."
+      ],
+      [
+       "Câți copii stați aici?",
+       "«câți copii stați aici» means how many children are you staying here, which makes no sense."
+      ],
+      [
+       "Cât costă aici?",
+       "«cât costă aici» means how much is it here. It asks the price."
+      ],
+      [
+       "De unde stați aici?",
+       "«de unde stați aici» means where from are you staying here, which makes no sense."
+      ],
+      [
+       "Ce stați aici?",
+       "«ce stați aici» means what are you staying here, which makes no sense."
+      ]
+     ],
+     "why": "«cât timp» is how long, and «stați» is you are staying.",
+     "tl": true
+    },
+    {
+     "id": "i:15",
+     "t": "mc",
+     "q": "You want to ask how to say something in Romanian. What do you say?",
+     "a": "Cum se spune pe românește?",
+     "wrong": [
+      [
+       "Cum vă numiți pe românește?",
+       "«cum vă numiți pe românește» means what is your name in Romanian. It asks for a name."
+      ],
+      [
+       "Ce se spune pe românește?",
+       "«ce se spune pe românește» means what is said in Romanian. It does not ask how to say something."
+      ],
+      [
+       "Cum sunteți pe românește?",
+       "«cum sunteți pe românește» means how are you in Romanian, which makes no sense."
+      ],
+      [
+       "De unde sunteți pe românește?",
+       "«de unde sunteți pe românește» means where are you from in Romanian, which makes no sense."
+      ],
+      [
+       "Vorbiți pe românește?",
+       "«vorbiți pe românește» means do you speak in Romanian. It does not ask how to say something."
+      ]
+     ],
+     "why": "The book gives «cum se spune pe românește?» for “How do you say it in Romanian?”.",
+     "tl": true
+    },
+    {
+     "id": "i:16",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Depinde.",
+     "audio": true,
+     "a": "It depends.",
+     "wrong": [
+      [
+       "I do not know.",
+       "«nu știu» is I do not know."
+      ],
+      [
+       "Maybe.",
+       "«poate» is maybe."
+      ],
+      [
+       "Then.",
+       "«atunci» is then."
+      ],
+      [
+       "Until tomorrow.",
+       "«până mâine» is until tomorrow."
+      ],
+      [
+       "Today.",
+       "«azi» is today."
+      ]
+     ],
+     "why": "«depinde» is it depends."
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "title": "Man or woman",
+   "desc": "Words for nationality, work and marriage",
+   "skill": "people",
+   "items": [
+    {
+     "id": "pe:0",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Mrs Enescu, are you Romanian?”",
+     "hi": "Doamnă Enescu, sunteți ___?",
+     "say": "Doamnă Enescu, sunteți româncă?",
+     "en": "Mrs[0] Enescu[1], {are you}[2] Romanian[3]?",
+     "a": "româncă",
+     "wrong": [
+      [
+       "român",
+       "«român» means Romanian, said of a man."
+      ],
+      [
+       "români",
+       "«români» means Romanians, more than one."
+      ],
+      [
+       "românce",
+       "«românce» is a real form, meaning Romanian women, which the book does not teach yet. You are speaking to one woman."
+      ],
+      [
+       "românca",
+       "«românca» is a real form, meaning the Romanian woman, which the book does not teach yet. The sentence needs the plain form."
+      ],
+      [
+       "românoaică",
+       "«românoaică» is not a Romanian word. The feminine of «român» is «româncă»."
+      ]
+     ],
+     "why": "A woman is «româncă». The book makes the feminine from the masculine: «român», «româncă»."
+    },
+    {
+     "id": "pe:1",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Mr Porter, are you English?”",
+     "hi": "Domnule Porter, sunteți ___?",
+     "say": "Domnule Porter, sunteți englez?",
+     "en": "Mr[0] Porter[1], {are you}[2] English[3]?",
+     "a": "englez",
+     "wrong": [
+      [
+       "englezoaică",
+       "«englezoaică» means an Englishwoman. You are speaking to a man."
+      ],
+      [
+       "englezi",
+       "«englezi» means Englishmen, more than one."
+      ],
+      [
+       "englezoaice",
+       "«englezoaice» means Englishwomen, more than one."
+      ],
+      [
+       "englezul",
+       "«englezul» is a real form, meaning the Englishman, which the book does not teach yet. The sentence needs the plain form."
+      ],
+      [
+       "englezoi",
+       "«englezoi» is not a Romanian word. The word for an Englishman is «englez»."
+      ]
+     ],
+     "why": "A man is «englez». A woman is «englezoaică»."
+    },
+    {
+     "id": "pe:2",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Mrs Enescu, are you a teacher?”",
+     "hi": "Doamnă Enescu, sunteți ___?",
+     "say": "Doamnă Enescu, sunteți profesoară?",
+     "en": "Mrs[0] Enescu[1], {are you}[2] a teacher[3]?",
+     "a": "profesoară",
+     "wrong": [
+      [
+       "profesor",
+       "«profesor» means a teacher, said of a man."
+      ],
+      [
+       "profesori",
+       "«profesori» is a real form, meaning teachers, which the book does not teach yet. You are speaking to one woman."
+      ],
+      [
+       "profesoare",
+       "«profesoare» is a real form, meaning women teachers, which the book does not teach yet. You are speaking to one woman."
+      ],
+      [
+       "profesoara",
+       "«profesoara» is a real form, meaning the woman teacher, which the book does not teach yet. The sentence needs the plain form."
+      ],
+      [
+       "profesorică",
+       "«profesorică» is not a Romanian word. The feminine of «profesor» is «profesoară»."
+      ]
+     ],
+     "why": "A woman teacher is «profesoară», with «-oară» in place of «-or». The book notes the feminine form is often quite different."
+    },
+    {
+     "id": "pe:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Mr Porter, are you a student?”",
+     "hi": "Domnule Porter, sunteți ___?",
+     "say": "Domnule Porter, sunteți student?",
+     "en": "Mr[0] Porter[1], {are you}[2] a student[3]?",
+     "a": "student",
+     "wrong": [
+      [
+       "studentă",
+       "«studentă» means a student, said of a woman."
+      ],
+      [
+       "studenți",
+       "«studenți» is a real form, meaning students, which the book does not teach yet. You are speaking to one man."
+      ],
+      [
+       "studente",
+       "«studente» is a real form, meaning women students, which the book does not teach yet. You are speaking to one man."
+      ],
+      [
+       "studentul",
+       "«studentul» is a real form, meaning the student, which the book does not teach yet. The sentence needs the plain form."
+      ],
+      [
+       "studentoaică",
+       "«studentoaică» is not a Romanian word. The feminine of «student» is «studentă»."
+      ]
+     ],
+     "why": "A man is «student», and a woman is «studentă»."
+    },
+    {
+     "id": "pe:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Mrs Enescu, are you married?”",
+     "hi": "Doamnă Enescu, sunteți ___?",
+     "say": "Doamnă Enescu, sunteți căsătorită?",
+     "en": "Mrs[0] Enescu[1], {are you}[2] married[3]?",
+     "a": "căsătorită",
+     "wrong": [
+      [
+       "căsătorit",
+       "«căsătorit» means married, said of a man."
+      ],
+      [
+       "căsătoriți",
+       "«căsătoriți» is a real form, meaning married, said of several people, which the book does not teach yet. You are speaking to one woman."
+      ],
+      [
+       "căsătorite",
+       "«căsătorite» is a real form, meaning married, said of several women, which the book does not teach yet. You are speaking to one woman."
+      ],
+      [
+       "căsătoriță",
+       "«căsătoriță» is not a Romanian word. The word for a married woman is «căsătorită»."
+      ],
+      [
+       "căsătorătă",
+       "«căsătorătă» is not a Romanian word. The word for a married woman is «căsătorită»."
+      ]
+     ],
+     "why": "To a woman the book says «căsătorită», and to a man «căsătorit»."
+    },
+    {
+     "id": "pe:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Mr Porter, are you a doctor?”",
+     "hi": "Domnule Porter, sunteți ___?",
+     "say": "Domnule Porter, sunteți doctor?",
+     "en": "Mr[0] Porter[1], {are you}[2] a doctor[3]?",
+     "a": "doctor",
+     "wrong": [
+      [
+       "doctoriță",
+       "«doctoriță» means a woman doctor. You are speaking to a man."
+      ],
+      [
+       "doctori",
+       "«doctori» is a real form, meaning doctors, which the book does not teach yet. You are speaking to one man."
+      ],
+      [
+       "doctorițe",
+       "«doctorițe» is a real form, meaning women doctors, which the book does not teach yet. You are speaking to one man."
+      ],
+      [
+       "doctorul",
+       "«doctorul» is a real form, meaning the doctor, which the book does not teach yet. The sentence needs the plain form."
+      ],
+      [
+       "doctoroaică",
+       "«doctoroaică» is not a Romanian word. The feminine of «doctor» is «doctoriță»."
+      ]
+     ],
+     "why": "A man is «doctor», and a woman is «doctoriță»."
+    },
+    {
+     "id": "pe:6",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Miss Enescu, are you a journalist?”",
+     "hi": "Domnișoară Enescu, sunteți ___?",
+     "say": "Domnișoară Enescu, sunteți ziaristă?",
+     "en": "Miss[0] Enescu[1], {are you}[2] a journalist[3]?",
+     "a": "ziaristă",
+     "wrong": [
+      [
+       "ziarist",
+       "«ziarist» means a journalist, said of a man."
+      ],
+      [
+       "ziariști",
+       "«ziariști» means journalists, more than one."
+      ],
+      [
+       "ziarista",
+       "«ziarista» is a real form, meaning the woman journalist, which the book does not teach yet. The sentence needs the plain form."
+      ],
+      [
+       "ziaristoaică",
+       "«ziaristoaică» is not a Romanian word. The feminine of «ziarist» is «ziaristă»."
+      ],
+      [
+       "ziaristoase",
+       "«ziaristoase» is not a Romanian word. The feminine of «ziarist» is «ziaristă»."
+      ]
+     ],
+     "why": "A woman is «ziaristă», and a man is «ziarist»."
+    },
+    {
+     "id": "pe:7",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Mr Porter, are you American?”",
+     "hi": "Domnule Porter, sunteți ___?",
+     "say": "Domnule Porter, sunteți american?",
+     "en": "Mr[0] Porter[1], {are you}[2] American[3]?",
+     "a": "american",
+     "wrong": [
+      [
+       "americancă",
+       "«americancă» means an American, said of a woman."
+      ],
+      [
+       "americani",
+       "«americani» is a real form, meaning Americans, which the book does not teach yet. You are speaking to one man."
+      ],
+      [
+       "americanca",
+       "«americanca» is a real form, meaning the American woman, which the book does not teach yet. The sentence needs the plain form."
+      ],
+      [
+       "americane",
+       "«americane» is a real form, meaning American women, which the book does not teach yet. You are speaking to one man."
+      ],
+      [
+       "americanoaică",
+       "«americanoaică» is not a Romanian word. The feminine of «american» is «americancă»."
+      ]
+     ],
+     "why": "A man is «american», and a woman is «americancă»."
+    },
+    {
+     "id": "pe:8",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Sunt studentă.",
+     "audio": true,
+     "a": "I am a student. (a woman speaking)",
+     "wrong": [
+      [
+       "I am a student. (a man speaking)",
+       "«studentă» is the feminine form, and a man says «student»."
+      ],
+      [
+       "I am a teacher. (a woman speaking)",
+       "«profesoară» is a woman teacher, and «studentă» is a woman student."
+      ],
+      [
+       "She is a student.",
+       "«sunt» is I am, not she is."
+      ],
+      [
+       "We are students.",
+       "«sunt» is I am, and «studentă» is one woman."
+      ],
+      [
+       "I want a student.",
+       "«vreau» is I want, and it is not here."
+      ]
+     ],
+     "why": "«sunt» is I am and «studentă» is a woman student. The «o» is left out after «sunt»."
+    },
+    {
+     "id": "pe:9",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Sunt ziarist.",
+     "audio": true,
+     "a": "I am a journalist. (a man speaking)",
+     "wrong": [
+      [
+       "I am a journalist. (a woman speaking)",
+       "«ziaristă» is the feminine form, and a man says «ziarist»."
+      ],
+      [
+       "I am a doctor. (a man speaking)",
+       "«doctor» is a doctor, and «ziarist» is a journalist."
+      ],
+      [
+       "I am a teacher. (a man speaking)",
+       "«profesor» is a teacher, and «ziarist» is a journalist."
+      ],
+      [
+       "I am an engineer. (a man speaking)",
+       "«inginer» is an engineer, and «ziarist» is a journalist."
+      ],
+      [
+       "He is a journalist.",
+       "«sunt» is I am, not he is."
+      ]
+     ],
+     "why": "«sunt» is I am and «ziarist» is a man journalist. The «un» is left out after «sunt»."
+    },
+    {
+     "id": "pe:10",
+     "t": "mc",
+     "q": "Why is there no «un» in «Sunt român»?",
+     "a": "The book leaves «un» and «o» out after the verb with nationality and work",
+     "wrong": [
+      [
+       "«român» is a feminine word",
+       "«român» is the masculine form, and the feminine is «româncă»."
+      ],
+      [
+       "«sunt» already means “a”",
+       "«sunt» means I am."
+      ],
+      [
+       "The sentence is a question",
+       "It is a statement."
+      ],
+      [
+       "«un» is only used in the plural",
+       "«un» is used in the singular, as in «un român»."
+      ],
+      [
+       "It is a mistake the book allows",
+       "The book gives «sunt român» as the correct way to say it."
+      ]
+     ],
+     "why": "The book says «un» and «o» are not used after the verb when you give your nationality or work: «sunt român», «sunt ziarist».",
+     "tl": false
+    },
+    {
+     "id": "pe:11",
+     "t": "mc",
+     "q": "How does the book say feminine words for nationality and work are usually made?",
+     "a": "From the masculine words",
+     "wrong": [
+      [
+       "By adding «un» in front",
+       "«un» is the marker for masculine and neuter nouns."
+      ],
+      [
+       "By adding «o» in front only",
+       "The word itself changes, as in «student», «studentă»."
+      ],
+      [
+       "They are the same as the masculine words",
+       "The book gives different forms, such as «englez» and «englezoaică»."
+      ],
+      [
+       "They have no connection to the masculine words",
+       "The book says they are usually derived from the masculine ones."
+      ],
+      [
+       "By always adding «-ul»",
+       "«-ul» is the article ending, not a feminine ending."
+      ]
+     ],
+     "why": "The book says the feminine forms are usually derived from the masculine ones, though sometimes they are quite different.",
+     "tl": false
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "title": "More plurals",
+   "desc": "How endings change",
+   "skill": "plural",
+   "items": [
+    {
+     "id": "pl:0",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two children.”",
+     "hi": "Aici sunt doi ___.",
+     "say": "Aici sunt doi copii.",
+     "en": "Here[0] are[1] two[2] children[3].",
+     "a": "copii",
+     "wrong": [
+      [
+       "copil",
+       "«copil» means child, one only."
+      ],
+      [
+       "copiii",
+       "«copiii» is a real form, meaning the children, which the book does not teach yet. The sentence has «doi», two."
+      ],
+      [
+       "copiluri",
+       "«copiluri» is not a Romanian word. The plural of «copil» is «copii»."
+      ],
+      [
+       "copili",
+       "«copili» is not a Romanian word. The plural of «copil» is «copii»."
+      ],
+      [
+       "copiie",
+       "«copiie» is not a Romanian word. The plural of «copil» is «copii»."
+      ]
+     ],
+     "why": "«copil» takes «-i» in the plural, and the last letter changes: «copii»."
+    },
+    {
+     "id": "pl:1",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two Russians.”",
+     "hi": "Aici sunt doi ___.",
+     "say": "Aici sunt doi ruși.",
+     "en": "Here[0] are[1] two[2] Russians[3].",
+     "a": "ruși",
+     "wrong": [
+      [
+       "rus",
+       "«rus» means Russian, one only."
+      ],
+      [
+       "rușii",
+       "«rușii» is a real form, meaning the Russians, which the book does not teach yet. The sentence has «doi», two."
+      ],
+      [
+       "rușe",
+       "«rușe» is not a Romanian word. The plural of «rus» is «ruși»."
+      ],
+      [
+       "rușuri",
+       "«rușuri» is not a Romanian word. The plural of «rus» is «ruși»."
+      ]
+     ],
+     "why": "«rus» takes «-i» in the plural, and the last letter changes: «ruși».",
+     "few": true
+    },
+    {
+     "id": "pl:2",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two houses.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două case.",
+     "en": "Here[0] are[1] two[2] houses[3].",
+     "a": "case",
+     "wrong": [
+      [
+       "casă",
+       "«casă» means house, one only."
+      ],
+      [
+       "casele",
+       "«casele» is a real form, meaning the houses, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "cași",
+       "«cași» is not a Romanian word. The plural of «casă» is «case»."
+      ],
+      [
+       "caze",
+       "«caze» is not a Romanian word. The plural of «casă» is «case»."
+      ],
+      [
+       "casuri",
+       "«casuri» is not a Romanian word. The plural of «casă» is «case»."
+      ]
+     ],
+     "why": "A feminine noun in «-ă» swaps it for «-e» or «-i». «casă» takes «-e»: «case»."
+    },
+    {
+     "id": "pl:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two rooms.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două camere.",
+     "en": "Here[0] are[1] two[2] rooms[3].",
+     "a": "camere",
+     "wrong": [
+      [
+       "cameră",
+       "«cameră» means room, one only."
+      ],
+      [
+       "camerele",
+       "«camerele» is a real form, meaning the rooms, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "camări",
+       "«camări» is not a Romanian word. The plural of «cameră» is «camere»."
+      ],
+      [
+       "cameri",
+       "«cameri» is not a Romanian word. The plural of «cameră» is «camere»."
+      ],
+      [
+       "camerăi",
+       "«camerăi» is not a Romanian word. The plural of «cameră» is «camere»."
+      ]
+     ],
+     "why": "«cameră» takes «-e»: «camere»."
+    },
+    {
+     "id": "pl:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two stations.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două gări.",
+     "en": "Here[0] are[1] two[2] stations[3].",
+     "a": "gări",
+     "wrong": [
+      [
+       "gară",
+       "«gară» means station, one only."
+      ],
+      [
+       "gare",
+       "«gare» is not a Romanian word. The plural of «gară» is «gări»."
+      ],
+      [
+       "garuri",
+       "«garuri» is not a Romanian word. The plural of «gară» is «gări»."
+      ],
+      [
+       "gărăi",
+       "«gărăi» is not a Romanian word. The plural of «gară» is «gări»."
+      ]
+     ],
+     "why": "«gară» takes «-i»: «gări». The book gives both «-e» and «-i» for nouns in «-ă».",
+     "few": true
+    },
+    {
+     "id": "pl:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two loaves.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două pâini.",
+     "en": "Here[0] are[1] two[2] loaves[3].",
+     "a": "pâini",
+     "wrong": [
+      [
+       "pâine",
+       "«pâine» means bread or a loaf, one only."
+      ],
+      [
+       "pâinile",
+       "«pâinile» is a real form, meaning the loaves, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "pâinuri",
+       "«pâinuri» is not a Romanian word. The plural of «pâine» is «pâini»."
+      ],
+      [
+       "pâineri",
+       "«pâineri» is not a Romanian word. The plural of «pâine» is «pâini»."
+      ]
+     ],
+     "why": "A noun ending in «-e» replaces it with «-i»: «pâine», «pâini».",
+     "few": true
+    },
+    {
+     "id": "pl:6",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two books.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două cărți.",
+     "en": "Here[0] are[1] two[2] books[3].",
+     "a": "cărți",
+     "wrong": [
+      [
+       "carte",
+       "«carte» means book, one only."
+      ],
+      [
+       "cărțile",
+       "«cărțile» is a real form, meaning the books, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "cărțuri",
+       "«cărțuri» is not a Romanian word. The plural of «carte» is «cărți»."
+      ],
+      [
+       "cărte",
+       "«cărte» is not a Romanian word. The plural of «carte» is «cărți»."
+      ],
+      [
+       "cartă",
+       "«cartă» is not a Romanian word. The plural of «carte» is «cărți»."
+      ]
+     ],
+     "why": "A noun ending in «-e» replaces it with «-i», and the vowel also changes: «carte», «cărți»."
+    },
+    {
+     "id": "pl:7",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two tea cakes.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două prăjituri.",
+     "en": "Here[0] are[1] two[2] {tea cakes}[3].",
+     "a": "prăjituri",
+     "wrong": [
+      [
+       "prăjitură",
+       "«prăjitură» means tea cake, one only."
+      ],
+      [
+       "prăjiturile",
+       "«prăjiturile» is a real form, meaning the tea cakes, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "prăjiture",
+       "«prăjiture» is not a Romanian word. The plural of «prăjitură» is «prăjituri»."
+      ],
+      [
+       "prăjiturăi",
+       "«prăjiturăi» is not a Romanian word. The plural of «prăjitură» is «prăjituri»."
+      ],
+      [
+       "prăjituruă",
+       "«prăjituruă» is not a Romanian word. The plural of «prăjitură» is «prăjituri»."
+      ]
+     ],
+     "why": "A noun ending in «-ură» replaces it with «-uri»: «prăjitură», «prăjituri»."
+    },
+    {
+     "id": "pl:8",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two coffee houses.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două cofetării.",
+     "en": "Here[0] are[1] two[2] {coffee houses}[3].",
+     "a": "cofetării",
+     "wrong": [
+      [
+       "cofetărie",
+       "«cofetărie» means coffee house, one only."
+      ],
+      [
+       "cofetăriile",
+       "«cofetăriile» is a real form, meaning the coffee houses, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "cofetăre",
+       "«cofetăre» is not a Romanian word. The plural of «cofetărie» is «cofetării»."
+      ],
+      [
+       "cofetăriuri",
+       "«cofetăriuri» is not a Romanian word. The plural of «cofetărie» is «cofetării»."
+      ],
+      [
+       "cofetăriui",
+       "«cofetăriui» is not a Romanian word. The plural of «cofetărie» is «cofetării»."
+      ]
+     ],
+     "why": "A noun ending in «-ie» replaces it with «-ii»: «cofetărie», «cofetării»."
+    },
+    {
+     "id": "pl:9",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I want two cups of coffee.”",
+     "hi": "Vreau două ___.",
+     "say": "Vreau două cafele.",
+     "en": "{I want}[0] two[1] {cups of coffee}[2].",
+     "a": "cafele",
+     "wrong": [
+      [
+       "cafea",
+       "«cafea» means coffee, one only."
+      ],
+      [
+       "cafelele",
+       "«cafelele» is a real form, meaning the cups of coffee, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "cafeuri",
+       "«cafeuri» is not a Romanian word. The plural of «cafea» is «cafele»."
+      ],
+      [
+       "cafeli",
+       "«cafeli» is not a Romanian word. The plural of «cafea» is «cafele»."
+      ],
+      [
+       "cafeaie",
+       "«cafeaie» is not a Romanian word. The plural of «cafea» is «cafele»."
+      ]
+     ],
+     "why": "A noun ending in «-ea» replaces it with «-ele»: «cafea», «cafele»."
+    },
+    {
+     "id": "pl:10",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two offices.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două birouri.",
+     "en": "Here[0] are[1] two[2] offices[3].",
+     "a": "birouri",
+     "wrong": [
+      [
+       "birou",
+       "«birou» means office or desk, one only."
+      ],
+      [
+       "birourile",
+       "«birourile» is a real form, meaning the offices, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "birori",
+       "«birori» is not a Romanian word. The plural of «birou» is «birouri»."
+      ],
+      [
+       "biroi",
+       "«biroi» is not a Romanian word. The plural of «birou» is «birouri»."
+      ],
+      [
+       "birouuri",
+       "«birouuri» is not a Romanian word. The plural of «birou» is «birouri»."
+      ]
+     ],
+     "why": "A neuter noun ending in «-ou» adds «-ri»: «birou», «birouri»."
+    },
+    {
+     "id": "pl:11",
+     "t": "mc",
+     "q": "What does a feminine noun ending in «-ă» take in the plural, according to the book?",
+     "a": "«-e» or «-i»",
+     "wrong": [
+      [
+       "«-uri» only",
+       "The book gives «-uri» for nouns in «-ură», and neuter nouns."
+      ],
+      [
+       "«-ele»",
+       "The book gives «-ele» for nouns in «-ea»."
+      ],
+      [
+       "«-ii»",
+       "The book gives «-ii» for nouns in «-ie» and «-iu»."
+      ],
+      [
+       "«-ri»",
+       "The book gives «-ri» for neuter nouns in «-ou»."
+      ],
+      [
+       "No change",
+       "The book gives «-e» or «-i» for these nouns."
+      ]
+     ],
+     "why": "The book says the «-ă» is replaced by «-e» or «-i»: «casă», «case»; «gară», «gări».",
+     "tl": false
+    },
+    {
+     "id": "pl:12",
+     "t": "mc",
+     "q": "What happens to a noun ending in «-ea», like «cafea», in the plural?",
+     "a": "The ending becomes «-ele»",
+     "wrong": [
+      [
+       "The ending becomes «-i»",
+       "The book gives «-i» for nouns in «-e», like «carte»."
+      ],
+      [
+       "The ending becomes «-ii»",
+       "The book gives «-ii» for nouns in «-ie» and «-iu»."
+      ],
+      [
+       "The ending becomes «-uri»",
+       "The book gives «-uri» for nouns in «-ură»."
+      ],
+      [
+       "The ending becomes «-ri»",
+       "The book gives «-ri» for neuter nouns in «-ou»."
+      ],
+      [
+       "There is no change",
+       "The book gives «-ele» for these nouns."
+      ]
+     ],
+     "why": "The book says nouns ending in «-ea» change it to «-ele»: «cafea», «cafele».",
+     "tl": false
+    },
+    {
+     "id": "pl:13",
+     "t": "mc",
+     "q": "How do neuter nouns ending in «-ou», like «birou», form the plural?",
+     "a": "They add «-ri»",
+     "wrong": [
+      [
+       "They add «-i»",
+       "The book gives «birouri», with «-ri» added."
+      ],
+      [
+       "They add «-e»",
+       "The book gives «birouri», with «-ri» added."
+      ],
+      [
+       "They replace «-ou» with «-ii»",
+       "The book gives «-ii» for nouns in «-iu», like «fotoliu»."
+      ],
+      [
+       "They replace «-ou» with «-ele»",
+       "The book gives «-ele» for nouns in «-ea»."
+      ],
+      [
+       "They do not change",
+       "The book gives «birouri» as the plural."
+      ]
+     ],
+     "why": "The book says neuter nouns in «-ou» add «-ri»: «birou», «birouri».",
+     "tl": false
+    },
+    {
+     "id": "pl:14",
+     "t": "mc",
+     "q": "What happens to a noun ending in «-ie», like «cofetărie», in the plural?",
+     "a": "«-ie» becomes «-ii»",
+     "wrong": [
+      [
+       "«-ie» becomes «-i»",
+       "The book gives «-i» for nouns in «-e», like «pâine», and «-ii» for «-ie»."
+      ],
+      [
+       "«-ie» becomes «-ele»",
+       "The book gives «-ele» for nouns in «-ea»."
+      ],
+      [
+       "«-ie» becomes «-uri»",
+       "The book gives «-uri» for nouns in «-ură»."
+      ],
+      [
+       "«-ie» becomes «-e»",
+       "The book gives «-ii» for nouns in «-ie»."
+      ],
+      [
+       "There is no change",
+       "The book gives «-ii» for these nouns."
+      ]
+     ],
+     "why": "The book says nouns ending in «-ie» change it to «-ii»: «cofetărie», «cofetării».",
+     "tl": false
+    }
+   ]
+  },
+  {
+   "id": "howmany",
+   "title": "How many?",
+   "desc": "Câți, câte, cât and câtă",
+   "skill": "howmany",
+   "items": [
+    {
+     "id": "h:0",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How many children do you have?”",
+     "hi": "___ copii aveți?",
+     "say": "Câți copii aveți?",
+     "en": "{How many}[0] children[1] {do you have}[2]?",
+     "a": "Câți",
+     "wrong": [
+      [
+       "Câte",
+       "«câte» goes with feminine and neuter plural nouns. «copii» is masculine and plural."
+      ],
+      [
+       "Cât",
+       "«cât» goes with masculine and neuter singular nouns, and with adjectives. «copii» is masculine and plural."
+      ],
+      [
+       "Câtă",
+       "«câtă» goes with feminine singular nouns. «copii» is masculine and plural."
+      ],
+      [
+       "Unde",
+       "«unde» is where, not how many."
+      ],
+      [
+       "Cum",
+       "«cum» is how, not how many."
+      ]
+     ],
+     "why": "«copii» is masculine plural, so the book uses «câți». The word changes to agree with the noun."
+    },
+    {
+     "id": "h:1",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How many girls do you have?”",
+     "hi": "___ fete aveți?",
+     "say": "Câte fete aveți?",
+     "en": "{How many}[0] girls[1] {do you have}[2]?",
+     "a": "Câte",
+     "wrong": [
+      [
+       "Câți",
+       "«câți» goes with masculine plural nouns. «fete» is feminine and plural."
+      ],
+      [
+       "Cât",
+       "«cât» goes with masculine and neuter singular nouns, and with adjectives. «fete» is feminine and plural."
+      ],
+      [
+       "Câtă",
+       "«câtă» goes with feminine singular nouns. «fete» is feminine and plural."
+      ],
+      [
+       "Unde",
+       "«unde» is where, not how many."
+      ],
+      [
+       "Cum",
+       "«cum» is how, not how many."
+      ]
+     ],
+     "why": "«fete» is feminine plural, so the book uses «câte»."
+    },
+    {
+     "id": "h:2",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How many offices are here?”",
+     "hi": "___ birouri sunt aici?",
+     "say": "Câte birouri sunt aici?",
+     "en": "{How many}[0] offices[1] are[2] here[3]?",
+     "a": "Câte",
+     "wrong": [
+      [
+       "Câți",
+       "«câți» goes with masculine plural nouns. «birouri» is neuter and plural."
+      ],
+      [
+       "Cât",
+       "«cât» goes with masculine and neuter singular nouns, and with adjectives. «birouri» is neuter and plural."
+      ],
+      [
+       "Câtă",
+       "«câtă» goes with feminine singular nouns. «birouri» is neuter and plural."
+      ],
+      [
+       "Unde",
+       "«unde» is where, not how many."
+      ],
+      [
+       "Cum",
+       "«cum» is how, not how many."
+      ]
+     ],
+     "why": "«birouri» is neuter plural, so the book uses «câte», the same word as for feminine plurals."
+    },
+    {
+     "id": "h:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How many boys do you have?”",
+     "hi": "___ băieți aveți?",
+     "say": "Câți băieți aveți?",
+     "en": "{How many}[0] boys[1] {do you have}[2]?",
+     "a": "Câți",
+     "wrong": [
+      [
+       "Câte",
+       "«câte» goes with feminine and neuter plural nouns. «băieți» is masculine and plural."
+      ],
+      [
+       "Cât",
+       "«cât» goes with masculine and neuter singular nouns, and with adjectives. «băieți» is masculine and plural."
+      ],
+      [
+       "Câtă",
+       "«câtă» goes with feminine singular nouns. «băieți» is masculine and plural."
+      ],
+      [
+       "Unde",
+       "«unde» is where, not how many."
+      ],
+      [
+       "Cum",
+       "«cum» is how, not how many."
+      ]
+     ],
+     "why": "«băieți» is masculine plural, so the book uses «câți»."
+    },
+    {
+     "id": "h:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How many tickets would you like?”",
+     "hi": "___ bilete doriți?",
+     "say": "Câte bilete doriți?",
+     "en": "{How many}[0] tickets[1] {would you like}[2]?",
+     "a": "Câte",
+     "wrong": [
+      [
+       "Câți",
+       "«câți» goes with masculine plural nouns. «bilete» is neuter and plural."
+      ],
+      [
+       "Cât",
+       "«cât» goes with masculine and neuter singular nouns, and with adjectives. «bilete» is neuter and plural."
+      ],
+      [
+       "Câtă",
+       "«câtă» goes with feminine singular nouns. «bilete» is neuter and plural."
+      ],
+      [
+       "Unde",
+       "«unde» is where, not how many."
+      ],
+      [
+       "Cum",
+       "«cum» is how, not how many."
+      ]
+     ],
+     "why": "«bilete» is neuter plural, so the book uses «câte»."
+    },
+    {
+     "id": "h:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How long are you staying here?”",
+     "hi": "___ timp stați aici?",
+     "say": "Cât timp stați aici?",
+     "en": "{How long}[0+1] {are you staying}[2] here[3]?",
+     "a": "Cât",
+     "wrong": [
+      [
+       "Câți",
+       "«câți» goes with masculine plural nouns. «timp» is singular."
+      ],
+      [
+       "Câte",
+       "«câte» goes with feminine and neuter plural nouns. «timp» is singular."
+      ],
+      [
+       "Câtă",
+       "«câtă» goes with feminine singular nouns. «timp» is singular."
+      ],
+      [
+       "Unde",
+       "«unde» is where, not how many."
+      ],
+      [
+       "Cum",
+       "«cum» is how, not how many."
+      ]
+     ],
+     "why": "«cât timp» is how long. «timp» is singular, so «cât» does not change."
+    },
+    {
+     "id": "h:6",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Câte cafele doriți?",
+     "audio": true,
+     "a": "How many cups of coffee would you like?",
+     "wrong": [
+      [
+       "How many boys would you like?",
+       "«cafele» is cups of coffee."
+      ],
+      [
+       "How much is a cup of coffee?",
+       "«cât costă» is how much, and this has «câte»."
+      ],
+      [
+       "Do you have coffee?",
+       "«aveți» is do you have, and this has «câte» and «doriți»."
+      ],
+      [
+       "Where is the coffee?",
+       "«unde este» is where is, and it is not here."
+      ],
+      [
+       "How many cups of coffee do you have?",
+       "«doriți» is you would like, and «aveți» is you have."
+      ]
+     ],
+     "why": "«câte» is how many with a feminine plural, «cafele» is cups of coffee and «doriți» is you would like."
+    },
+    {
+     "id": "h:7",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Câți englezi sunt aici?",
+     "audio": true,
+     "a": "How many Englishmen are here?",
+     "wrong": [
+      [
+       "How many Englishwomen are here?",
+       "«englezi» is the masculine plural, and Englishwomen is «englezoaice»."
+      ],
+      [
+       "How many Englishmen do you have?",
+       "«sunt aici» is are here, and «aveți» is you have."
+      ],
+      [
+       "Where are the Englishmen?",
+       "«unde este» is where is, and this has «câți»."
+      ],
+      [
+       "How many Englishmen do you want?",
+       "«sunt aici» is are here, and it is not a question about wanting."
+      ],
+      [
+       "How much is an Englishman?",
+       "«cât costă» is how much, and this has «câți»."
+      ]
+     ],
+     "why": "«câți» is how many with a masculine plural, «englezi» is Englishmen and «sunt aici» is are here."
+    },
+    {
+     "id": "h:8",
+     "t": "mc",
+     "q": "Which form goes with feminine and neuter plural nouns, as in «___ zile» and «___ birouri»?",
+     "a": "câte",
+     "wrong": [
+      [
+       "câți",
+       "«câți» means how many, with masculine plural nouns."
+      ],
+      [
+       "cât",
+       "«cât» means how much, with singular nouns."
+      ],
+      [
+       "câtă",
+       "«câtă» means how much, with feminine singular nouns."
+      ],
+      [
+       "unde",
+       "«unde» means where."
+      ],
+      [
+       "cum",
+       "«cum» means how."
+      ]
+     ],
+     "why": "«câte» goes with feminine and neuter plural nouns, and «câți» with masculine plural nouns.",
+     "tl": true
+    }
+   ]
+  },
+  {
+   "id": "number",
+   "title": "Numbers 11 to 20",
+   "desc": "Eleven to twenty, and de after twenty",
+   "skill": "number",
+   "items": [
+    {
+     "id": "nu:0",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are fourteen bottles.”",
+     "hi": "Aici sunt ___ sticle.",
+     "say": "Aici sunt paisprezece sticle.",
+     "en": "Here[0] are[1] fourteen[2] bottles[3].",
+     "a": "paisprezece",
+     "wrong": [
+      [
+       "treisprezece",
+       "«treisprezece» means thirteen."
+      ],
+      [
+       "cincisprezece",
+       "«cincisprezece» means fifteen."
+      ],
+      [
+       "șaisprezece",
+       "«șaisprezece» means sixteen."
+      ],
+      [
+       "doisprezece",
+       "«doisprezece» means twelve."
+      ],
+      [
+       "unsprezece",
+       "«unsprezece» means eleven."
+      ]
+     ],
+     "why": "«paisprezece» is fourteen."
+    },
+    {
+     "id": "nu:1",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I want fifteen tickets.”",
+     "hi": "Vreau ___ bilete.",
+     "say": "Vreau cincisprezece bilete.",
+     "en": "{I want}[0] fifteen[1] tickets[2].",
+     "a": "cincisprezece",
+     "wrong": [
+      [
+       "paisprezece",
+       "«paisprezece» means fourteen."
+      ],
+      [
+       "șaisprezece",
+       "«șaisprezece» means sixteen."
+      ],
+      [
+       "șaptesprezece",
+       "«șaptesprezece» means seventeen."
+      ],
+      [
+       "treisprezece",
+       "«treisprezece» means thirteen."
+      ],
+      [
+       "optsprezece",
+       "«optsprezece» means eighteen."
+      ]
+     ],
+     "why": "«cincisprezece» is fifteen."
+    },
+    {
+     "id": "nu:2",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are twelve boys.”",
+     "hi": "Aici sunt ___ băieți.",
+     "say": "Aici sunt doisprezece băieți.",
+     "en": "Here[0] are[1] twelve[2] boys[3].",
+     "a": "doisprezece",
+     "wrong": [
+      [
+       "douăsprezece",
+       "«douăsprezece» means twelve, with feminine and neuter nouns. «băieți» is masculine."
+      ],
+      [
+       "unsprezece",
+       "«unsprezece» means eleven."
+      ],
+      [
+       "treisprezece",
+       "«treisprezece» means thirteen."
+      ],
+      [
+       "douăzeci",
+       "«douăzeci» means twenty."
+      ],
+      [
+       "doi",
+       "«doi» means two."
+      ]
+     ],
+     "why": "Twelve has two forms. «doisprezece» goes with masculine nouns, and «băieți» is masculine."
+    },
+    {
+     "id": "nu:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are twelve girls.”",
+     "hi": "Aici sunt ___ fete.",
+     "say": "Aici sunt douăsprezece fete.",
+     "en": "Here[0] are[1] twelve[2] girls[3].",
+     "a": "douăsprezece",
+     "wrong": [
+      [
+       "doisprezece",
+       "«doisprezece» means twelve, with masculine nouns. «fete» is feminine."
+      ],
+      [
+       "unsprezece",
+       "«unsprezece» means eleven."
+      ],
+      [
+       "treisprezece",
+       "«treisprezece» means thirteen."
+      ],
+      [
+       "douăzeci",
+       "«douăzeci» means twenty."
+      ],
+      [
+       "două",
+       "«două» means two."
+      ]
+     ],
+     "why": "Twelve has two forms. «douăsprezece» goes with feminine and neuter nouns, and «fete» is feminine."
+    },
+    {
+     "id": "nu:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are twelve offices.”",
+     "hi": "Aici sunt ___ birouri.",
+     "say": "Aici sunt douăsprezece birouri.",
+     "en": "Here[0] are[1] twelve[2] offices[3].",
+     "a": "douăsprezece",
+     "wrong": [
+      [
+       "doisprezece",
+       "«doisprezece» means twelve, with masculine nouns. «birouri» is neuter."
+      ],
+      [
+       "unsprezece",
+       "«unsprezece» means eleven."
+      ],
+      [
+       "treisprezece",
+       "«treisprezece» means thirteen."
+      ],
+      [
+       "douăzeci",
+       "«douăzeci» means twenty."
+      ],
+      [
+       "două",
+       "«două» means two."
+      ]
+     ],
+     "why": "«douăsprezece» goes with feminine and neuter nouns, and «birou» is neuter."
+    },
+    {
+     "id": "nu:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I want twenty tickets.”",
+     "hi": "Vreau douăzeci ___ bilete.",
+     "say": "Vreau douăzeci de bilete.",
+     "en": "{I want}[0] {twenty tickets}[1+2+3].",
+     "a": "de",
+     "wrong": [
+      [
+       "din",
+       "«din» means from."
+      ],
+      [
+       "la",
+       "«la» means at or to."
+      ],
+      [
+       "în",
+       "«în» means in."
+      ],
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ]
+     ],
+     "why": "From twenty upwards the book joins the noun to the number with «de»: «douăzeci de»."
+    },
+    {
+     "id": "nu:6",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Douăzeci de lei.",
+     "audio": true,
+     "a": "Twenty lei.",
+     "wrong": [
+      [
+       "Two lei.",
+       "«douăzeci» is twenty, and two is «doi» or «două»."
+      ],
+      [
+       "Twelve lei.",
+       "«doisprezece» is twelve, and «douăzeci» is twenty."
+      ],
+      [
+       "Two hundred lei.",
+       "«două sute» is two hundred, and «douăzeci» is twenty."
+      ],
+      [
+       "Ten lei.",
+       "«zece» is ten, and «douăzeci» is twenty."
+      ],
+      [
+       "Nineteen lei.",
+       "«nouăsprezece» is nineteen, and «douăzeci» is twenty."
+      ]
+     ],
+     "why": "«douăzeci» is twenty, and «lei» is the money. The book joins them with «de»."
+    },
+    {
+     "id": "nu:7",
+     "t": "mc",
+     "q": "Which is the colloquial short form of «paisprezece»?",
+     "a": "paișpe",
+     "wrong": [
+      [
+       "treișpe",
+       "«treișpe» means the short form of thirteen."
+      ],
+      [
+       "cinșpe",
+       "«cinșpe» means the short form of fifteen."
+      ],
+      [
+       "șaișpe",
+       "«șaișpe» means the short form of sixteen."
+      ],
+      [
+       "unșpe",
+       "«unșpe» means the short form of eleven."
+      ],
+      [
+       "opșpe",
+       "«opșpe» means the short form of eighteen."
+      ]
+     ],
+     "why": "In colloquial speech the book shortens «-sprezece» to «-șpe», so «paisprezece» becomes «paișpe».",
+     "tl": true
+    },
+    {
+     "id": "nu:8",
+     "t": "mc",
+     "q": "Which is the colloquial short form of «cincisprezece»?",
+     "a": "cinșpe",
+     "wrong": [
+      [
+       "paișpe",
+       "«paișpe» means the short form of fourteen."
+      ],
+      [
+       "treișpe",
+       "«treișpe» means the short form of thirteen."
+      ],
+      [
+       "șaișpe",
+       "«șaișpe» means the short form of sixteen."
+      ],
+      [
+       "doișpe",
+       "«doișpe» means the short form of twelve."
+      ],
+      [
+       "nouășpe",
+       "«nouășpe» means the short form of nineteen."
+      ]
+     ],
+     "why": "«cincisprezece» becomes «cinșpe» in colloquial speech.",
+     "tl": true
+    },
+    {
+     "id": "nu:9",
+     "t": "mc",
+     "q": "What does the book say about the ending «-sprezece» in colloquial speech?",
+     "a": "It is shortened to «-șpe»",
+     "wrong": [
+      [
+       "It is shortened to «-zeci»",
+       "«-zeci» is the ending of twenty."
+      ],
+      [
+       "It is dropped altogether",
+       "The book keeps a short ending, «-șpe»."
+      ],
+      [
+       "It is lengthened",
+       "The book says it is reduced."
+      ],
+      [
+       "It becomes «-ri»",
+       "«-ri» is a plural ending for nouns in «-ou»."
+      ],
+      [
+       "It is the same in colloquial speech",
+       "The book gives a reduced form, «-șpe»."
+      ]
+     ],
+     "why": "The book says that in colloquial speech «-sprezece» is reduced to «-șpe»: «unșpe», «doișpe», «paișpe».",
+     "tl": false
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Build a sentence",
+   "desc": "Tap the words in order",
+   "skill": "build",
+   "items": [
+    {
+     "id": "b:0",
+     "t": "tiles",
+     "en": "{What is your name}[0+1+2]?",
+     "ans": [
+      "cum",
+      "vă",
+      "numiți"
+     ],
+     "wrong": [
+      [
+       "numesc",
+       "«numesc» goes with «mă», as in «mă numesc», and the English asks about you."
+      ],
+      [
+       "sunteți",
+       "«sunteți» is you are, and the English asks for a name."
+      ]
+     ],
+     "why": "«cum vă numiți» is the whole question for “What is your name?”."
+    },
+    {
+     "id": "b:1",
+     "t": "tiles",
+     "en": "{My name is}[0+1] George[2].",
+     "ans": [
+      "mă",
+      "numesc",
+      "George"
+     ],
+     "wrong": [
+      [
+       "numiți",
+       "«numiți» goes with «vă», as in «cum vă numiți», and the English says my."
+      ],
+      [
+       "sunteți",
+       "«sunteți» is you are, and the English says my name is."
+      ]
+     ],
+     "why": "«mă numesc» is my name is, and the name comes after it."
+    },
+    {
+     "id": "b:2",
+     "t": "tiles",
+     "en": "{Where are you from}[0+1+2]?",
+     "ans": [
+      "de",
+      "unde",
+      "sunteți"
+     ],
+     "wrong": [
+      [
+       "din",
+       "«din» is from, but the question is «de unde sunteți»."
+      ],
+      [
+       "stați",
+       "«stați» is you are staying, and the English says from."
+      ]
+     ],
+     "why": "«de unde sunteți» is the whole question for “Where are you from?”."
+    },
+    {
+     "id": "b:3",
+     "t": "tiles",
+     "en": "{Are you}[0] Romanian[1]?",
+     "ans": [
+      "sunteți",
+      "român"
+     ],
+     "wrong": [
+      [
+       "sunt",
+       "«sunt» is I am, and the English says you."
+      ],
+      [
+       "din",
+       "«din» is from, and the English does not say from."
+      ]
+     ],
+     "why": "«sunteți român» asks the question, and no «un» comes after the verb. Your voice rises at the end."
+    },
+    {
+     "id": "b:4",
+     "t": "tiles",
+     "en": "No[0], {I am}[1] English[2] (a man).",
+     "ans": [
+      "nu",
+      "sunt",
+      "englez"
+     ],
+     "wrong": [
+      [
+       "englezoaică",
+       "«englezoaică» is an Englishwoman, and the English says a man."
+      ],
+      [
+       "sunteți",
+       "«sunteți» is you are, and the English says I am."
+      ]
+     ],
+     "why": "«nu sunt englez» is no, I am English, said by a man. No «un» comes after the verb."
+    },
+    {
+     "id": "b:5",
+     "t": "tiles",
+     "en": "{We have}[0] two[1] children[2].",
+     "ans": [
+      "avem",
+      "doi",
+      "copii"
+     ],
+     "wrong": [
+      [
+       "două",
+       "«două» goes with feminine and neuter nouns, and «copii» is masculine."
+      ],
+      [
+       "copil",
+       "«copil» is one child, and the English says two."
+      ]
+     ],
+     "why": "«avem» is we have, «doi» is two for masculine nouns, and «copii» is the plural of «copil»."
+    },
+    {
+     "id": "b:6",
+     "t": "tiles",
+     "en": "{How many}[0] children[1] {do you have}[2]?",
+     "ans": [
+      "câți",
+      "copii",
+      "aveți"
+     ],
+     "wrong": [
+      [
+       "câte",
+       "«câte» goes with feminine and neuter plural nouns, and «copii» is masculine."
+      ],
+      [
+       "cât",
+       "«cât» goes with singular nouns, and «copii» is plural."
+      ]
+     ],
+     "why": "«câți» is how many with a masculine plural noun, and «aveți» is you have."
+    },
+    {
+     "id": "b:7",
+     "t": "tiles",
+     "en": "{How many}[0] girls[1] {do you have}[2]?",
+     "ans": [
+      "câte",
+      "fete",
+      "aveți"
+     ],
+     "wrong": [
+      [
+       "câți",
+       "«câți» goes with masculine plural nouns, and «fete» is feminine."
+      ],
+      [
+       "câtă",
+       "«câtă» goes with feminine singular nouns, and «fete» is plural."
+      ]
+     ],
+     "why": "«câte» is how many with a feminine plural noun, and «aveți» is you have."
+    },
+    {
+     "id": "b:8",
+     "t": "tiles",
+     "en": "{I am}[0] {a journalist}[1] (a woman).",
+     "ans": [
+      "sunt",
+      "ziaristă"
+     ],
+     "wrong": [
+      [
+       "ziarist",
+       "«ziarist» is a man journalist, and the English says a woman."
+      ],
+      [
+       "un",
+       "«un» is not used after «sunt» with work words."
+      ]
+     ],
+     "why": "«sunt ziaristă» is I am a journalist, said by a woman. No «o» comes after the verb."
+    },
+    {
+     "id": "b:9",
+     "t": "tiles",
+     "en": "{We are staying}[0] {in a hotel}[1+2].",
+     "ans": [
+      "stăm",
+      "la",
+      "hotel"
+     ],
+     "wrong": [
+      [
+       "stați",
+       "«stați» is you are staying, and the English says we."
+      ],
+      [
+       "un",
+       "«un» is not used in «la hotel», the book's pattern."
+      ]
+     ],
+     "why": "«stăm» is we are staying, and «la hotel» is in a hotel."
+    },
+    {
+     "id": "b:10",
+     "t": "tiles",
+     "en": "{I do not know}[0+1].",
+     "ans": [
+      "nu",
+      "știu"
+     ],
+     "wrong": [
+      [
+       "da",
+       "«da» is yes, and the English says not."
+      ],
+      [
+       "depinde",
+       "«depinde» is it depends, and the English says I do not know."
+      ]
+     ],
+     "why": "«știu» is I know, and «nu» goes before it."
+    },
+    {
+     "id": "b:11",
+     "t": "tiles",
+     "en": "Twelve[0] girls[1].",
+     "ans": [
+      "douăsprezece",
+      "fete"
+     ],
+     "wrong": [
+      [
+       "doisprezece",
+       "«doisprezece» goes with masculine nouns, and «fete» is feminine."
+      ],
+      [
+       "douăzeci",
+       "«douăzeci» is twenty, and the English says twelve."
+      ]
+     ],
+     "why": "«douăsprezece» is twelve with feminine and neuter nouns, and «fete» is the plural of «fată»."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "title": "Read and answer",
+   "desc": "A short passage, then questions about it",
+   "skill": "read",
+   "items": [
+    {
+     "id": "rd:0",
+     "t": "mc",
+     "tl": false,
+     "p": "meeting",
+     "q": "What is the woman's name?",
+     "a": "Ana Costescu",
+     "wrong": [
+      [
+       "Ana Porter",
+       "«Porter» is the man's name, and her name is «Costescu»."
+      ],
+      [
+       "Victor Costescu",
+       "«Victor» is the man's first name, and her first name is «Ana»."
+      ],
+      [
+       "Victor Porter",
+       "This is the man's name, not hers."
+      ],
+      [
+       "Ana Enescu",
+       "The first line says «Ana Costescu»."
+      ],
+      [
+       "George Porter",
+       "The first line says «mă numesc Ana Costescu»."
+      ]
+     ],
+     "why": "The first line says «mă numesc Ana Costescu», my name is Ana Costescu.",
+     "say": "Bună ziua. Mă numesc Ana Costescu.",
+     "en": "{Good day}[0+1]. {My name is}[2+3] Ana[4] Costescu[5]."
+    },
+    {
+     "id": "rd:1",
+     "t": "mc",
+     "tl": false,
+     "p": "meeting",
+     "q": "Where is Mr Porter from?",
+     "a": "England",
+     "wrong": [
+      [
+       "Romania",
+       "He says «sunt din Anglia». «România» is where the woman is from."
+      ],
+      [
+       "America",
+       "He says «sunt din Anglia», England."
+      ],
+      [
+       "Russia",
+       "He says «sunt din Anglia», England."
+      ],
+      [
+       "France",
+       "He says «sunt din Anglia», England."
+      ],
+      [
+       "Ireland",
+       "He says «sunt din Anglia», England."
+      ]
+     ],
+     "why": "The question is «de unde sunteți», where are you from, and he answers «sunt din Anglia».",
+     "say": "De unde sunteți, domnule Porter? Sunt din Anglia.",
+     "en": "{Where are you from}[0+1+2], Mr[3] Porter[4]? {I am}[5] from[6] England[7]."
+    },
+    {
+     "id": "rd:2",
+     "t": "mc",
+     "tl": false,
+     "p": "meeting",
+     "q": "What does the woman do?",
+     "a": "She is a teacher",
+     "wrong": [
+      [
+       "She is a journalist",
+       "«ziarist» is what the man says about himself."
+      ],
+      [
+       "She is a doctor",
+       "She says «profesoară», a teacher."
+      ],
+      [
+       "She is a student",
+       "She says «profesoară», a teacher."
+      ],
+      [
+       "She is an engineer",
+       "She says «profesoară», a teacher."
+      ],
+      [
+       "She does not say",
+       "She says «sunt profesoară»."
+      ]
+     ],
+     "why": "She says «sunt profesoară», I am a teacher.",
+     "say": "Da, sunt româncă. Sunt profesoară.",
+     "en": "Yes[0], {I am}[1] Romanian[2]. {I am}[3] a teacher[4]."
+    },
+    {
+     "id": "rd:3",
+     "t": "mc",
+     "tl": false,
+     "p": "meeting",
+     "q": "What does the man do?",
+     "a": "He is a journalist",
+     "wrong": [
+      [
+       "He is a teacher",
+       "«profesoară» is what the woman says about herself."
+      ],
+      [
+       "He is a doctor",
+       "He says «ziarist», a journalist."
+      ],
+      [
+       "He is a student",
+       "He says «ziarist», a journalist."
+      ],
+      [
+       "He is an engineer",
+       "He says «ziarist», a journalist."
+      ],
+      [
+       "He does not say",
+       "He says «sunt ziarist»."
+      ]
+     ],
+     "why": "He says «sunt ziarist», I am a journalist.",
+     "say": "Sunt ziarist. Sunteți căsătorită?",
+     "en": "{I am}[0] a journalist[1]. {Are you}[2] married[3]?"
+    },
+    {
+     "id": "rd:4",
+     "t": "mc",
+     "tl": false,
+     "p": "meeting",
+     "q": "What children does the woman have?",
+     "a": "A girl and a boy",
+     "wrong": [
+      [
+       "Two girls",
+       "She says «o fată și un băiat», a girl and a boy."
+      ],
+      [
+       "Two boys",
+       "She says «o fată și un băiat», a girl and a boy."
+      ],
+      [
+       "A boy only",
+       "She says «doi copii», two children."
+      ],
+      [
+       "Three children",
+       "She says «doi copii», two children."
+      ],
+      [
+       "None",
+       "She says «am doi copii», I have two children."
+      ]
+     ],
+     "why": "She says «am doi copii, o fată și un băiat», I have two children, a girl and a boy.",
+     "say": "Da, am doi copii, o fată și un băiat.",
+     "en": "Yes[0], {I have}[1] two[2] children[3], a[4] girl[5] and[6] a[7] boy[8]."
+    },
+    {
+     "id": "rd:5",
+     "t": "mc",
+     "tl": false,
+     "p": "meeting",
+     "q": "Does Mr Porter have children?",
+     "a": "No, he does not",
+     "wrong": [
+      [
+       "Yes, two",
+       "The woman has two children, and he says «nu am copii»."
+      ],
+      [
+       "Yes, a girl",
+       "He says «nu am copii», I do not have children."
+      ],
+      [
+       "Yes, a boy",
+       "He says «nu am copii», I do not have children."
+      ],
+      [
+       "Yes, three",
+       "He says «nu am copii», I do not have children."
+      ],
+      [
+       "He does not say",
+       "He says «eu nu am copii»."
+      ]
+     ],
+     "why": "He says «eu nu am copii», I do not have children, and then «sunt căsătorit», I am married.",
+     "say": "Eu nu am copii. Sunt căsătorit.",
+     "en": "I[0] {do not have}[1+2] children[3]. {I am}[4] married[5]."
+    },
+    {
+     "id": "rd:6",
+     "t": "mc",
+     "tl": false,
+     "p": "stay",
+     "q": "Where are the visitors staying now?",
+     "a": "In a hotel",
+     "wrong": [
+      [
+       "In a house",
+       "The house comes later, after tomorrow."
+      ],
+      [
+       "In a garden",
+       "They say «stăm la hotel», we are staying in a hotel."
+      ],
+      [
+       "In a station",
+       "They say «stăm la hotel», we are staying in a hotel."
+      ],
+      [
+       "In an office",
+       "They say «stăm la hotel», we are staying in a hotel."
+      ],
+      [
+       "They do not say",
+       "They say «stăm la hotel»."
+      ]
+     ],
+     "why": "The answer is «stăm la hotel», we are staying in a hotel.",
+     "say": "Da, stăm la hotel.",
+     "en": "Yes[0], {we are staying}[1] {in a hotel}[2+3]."
+    },
+    {
+     "id": "rd:7",
+     "t": "mc",
+     "tl": false,
+     "p": "stay",
+     "q": "How long do they think they will stay?",
+     "a": "A day or two",
+     "wrong": [
+      [
+       "A week",
+       "The answer is «o zi sau două zile», a day or two."
+      ],
+      [
+       "Two weeks",
+       "The answer is «o zi sau două zile», a day or two."
+      ],
+      [
+       "A month",
+       "The answer is «o zi sau două zile», a day or two."
+      ],
+      [
+       "Until today",
+       "The answer is «o zi sau două zile», a day or two."
+      ],
+      [
+       "They are sure",
+       "They say «nu știu», I do not know."
+      ]
+     ],
+     "why": "They say «nu știu», I do not know, and then «poate o zi sau două zile», maybe a day or two.",
+     "say": "Cât timp stați aici? Nu știu. Poate o zi sau două zile.",
+     "en": "{How long}[0+1] {are you staying}[2] here[3]? {I do not know}[4+5]. Maybe[6] a[7] day[8] or[9] two[10] days[11]."
+    },
+    {
+     "id": "rd:8",
+     "t": "mc",
+     "tl": false,
+     "p": "stay",
+     "q": "What children do they have?",
+     "a": "Two girls and a boy",
+     "wrong": [
+      [
+       "Two boys and a girl",
+       "The answer is «două fete și un băiat», two girls and a boy."
+      ],
+      [
+       "Three girls",
+       "The answer is «două fete și un băiat», two girls and a boy."
+      ],
+      [
+       "A girl and a boy",
+       "The answer is «trei copii», three children."
+      ],
+      [
+       "Three boys",
+       "The answer is «două fete și un băiat», two girls and a boy."
+      ],
+      [
+       "None",
+       "The answer begins with «da», yes."
+      ]
+     ],
+     "why": "The answer is «am trei copii, două fete și un băiat», I have three children, two girls and a boy.",
+     "say": "Aveți copii? Da, am trei copii, două fete și un băiat.",
+     "en": "{Do you have}[0] children[1]? Yes[2], {I have}[3] three[4] children[5], two[6] girls[7] and[8] a[9] boy[10]."
+    },
+    {
+     "id": "rd:9",
+     "t": "mc",
+     "tl": false,
+     "p": "stay",
+     "q": "Where will they stay after tomorrow?",
+     "a": "In a house",
+     "wrong": [
+      [
+       "In a hotel",
+       "They stay in a hotel only until tomorrow."
+      ],
+      [
+       "In a garden",
+       "They say «apoi la o casă», then in a house."
+      ],
+      [
+       "In a station",
+       "They say «apoi la o casă», then in a house."
+      ],
+      [
+       "In a coffee house",
+       "They say «apoi la o casă», then in a house."
+      ],
+      [
+       "They do not say",
+       "They say «apoi la o casă»."
+      ]
+     ],
+     "why": "They say «până mâine stăm la hotel, apoi la o casă», until tomorrow we are staying in a hotel, then in a house.",
+     "say": "Până mâine stăm la hotel, apoi la o casă.",
+     "en": "{Until tomorrow}[0+1] {we are staying}[2] {in a hotel}[3+4], then[5] {in a}[6+7] house[8]."
+    }
+   ]
+  }
+ ],
+ "test": {
+  "vocab": 5,
+  "intro": 2,
+  "people": 2,
+  "plural": 2,
+  "howmany": 3,
+  "number": 2,
+  "build": 3,
+  "read": 3
+ },
+ "passages": {
+  "meeting": {
+   "title": "Two people meet",
+   "hi": [
+    "Bună ziua. Mă numesc Ana Costescu.",
+    "Bună ziua. Mă numesc Victor Porter.",
+    "De unde sunteți, domnule Porter?",
+    "Sunt din Anglia.",
+    "Sunteți româncă?",
+    "Da, sunt româncă. Sunt profesoară.",
+    "Sunt ziarist. Sunteți căsătorită?",
+    "Da, am doi copii, o fată și un băiat.",
+    "Eu nu am copii. Sunt căsătorit."
+   ]
+  },
+  "stay": {
+   "title": "A stay in Romania",
+   "hi": [
+    "Bună seara. Stați în România?",
+    "Da, stăm la hotel.",
+    "Cât timp stați aici?",
+    "Nu știu. Poate o zi sau două zile.",
+    "Aveți copii?",
+    "Da, am trei copii, două fete și un băiat.",
+    "Până mâine stăm la hotel, apoi la o casă."
+   ]
+  }
+ },
+ "distractors": {
+  "românoaică": "",
+  "englezoi": "",
+  "profesorică": "",
+  "studentoaică": "",
+  "căsătoriță": "",
+  "căsătorătă": "",
+  "doctoroaică": "",
+  "ziaristoaică": "",
+  "ziaristoase": "",
+  "americanoaică": "",
+  "copiluri": "",
+  "copili": "",
+  "copiie": "",
+  "rușe": "",
+  "rușuri": "",
+  "cași": "",
+  "caze": "",
+  "casuri": "",
+  "camări": "",
+  "cameri": "",
+  "camerăi": "",
+  "gare": "",
+  "garuri": "",
+  "gărăi": "",
+  "pâinuri": "",
+  "pâineri": "",
+  "cărțuri": "",
+  "cărte": "",
+  "cartă": "",
+  "prăjiture": "",
+  "prăjiturăi": "",
+  "prăjituruă": "",
+  "cofetăre": "",
+  "cofetăriuri": "",
+  "cofetăriui": "",
+  "cafeuri": "",
+  "cafeli": "",
+  "cafeaie": "",
+  "birori": "",
+  "biroi": "",
+  "birouuri": "",
+  "fotolie": "",
+  "fotoli": "",
+  "grădine": ""
+ },
+ "untaught": {
+  "românce": "",
+  "românca": "",
+  "englezul": "",
+  "profesori": "",
+  "profesoare": "",
+  "profesoara": "",
+  "studenți": "",
+  "studente": "",
+  "studentul": "",
+  "căsătoriți": "",
+  "căsătorite": "",
+  "doctori": "",
+  "doctorițe": "",
+  "doctorul": "",
+  "ziarista": "",
+  "americani": "",
+  "americanca": "",
+  "americane": "",
+  "copiii": "",
+  "rușii": "",
+  "casele": "",
+  "camerele": "",
+  "pâinile": "",
+  "cărțile": "",
+  "prăjiturile": "",
+  "cofetăriile": "",
+  "cafelele": "",
+  "birourile": ""
+ }
+}

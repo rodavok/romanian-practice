@@ -8,6 +8,20 @@
   "e": "plural of many feminine and neuter nouns",
   "uri": "plural of many neuter nouns",
   "lor": "the plural article, genitive and dative",
-  "ei": "the feminine genitive and dative article"
+  "ei": "the feminine genitive and dative article",
+  "ă": "the usual ending of a feminine noun in the singular",
+  "ea": "the ending of nouns like cafea",
+  "ie": "the ending of nouns like cofetărie",
+  "ou": "the ending of neuter nouns like birou",
+  "iu": "the ending of nouns like fotoliu",
+  "ură": "the ending of nouns like prăjitură",
+  "ele": "plural of nouns in -ea",
+  "ii": "plural of nouns in -ie and -iu",
+  "ri": "added to neuter nouns in -ou",
+  "șpe": "the colloquial short form of -sprezece",
+  "sprezece": "the ending of the numbers 11 to 19",
+  "oară": "the feminine ending of nouns like profesoară",
+  "or": "the masculine ending of nouns like profesor",
+  "zeci": "the ending of twenty and the tens"
  }
 }
