@@ -1,10 +1,10 @@
 "use strict";
 // Writes the app icon: ș, s with a comma below (drawn from the bundled Lato Black font, so no font is needed to view
 // it), in white with a navy outline on a diagonal blue → yellow → red gradient (the flag's colours), with a soft
-// shadow, a glass highlight across the top and two sparkles.
+// shadow and two sparkles.
 //   src/icons/icon.svg, icon-192.png, icon-512.png   rounded tile with clear corners ("any" purpose, favicon)
 //   src/icons/icon-maskable-512.png, apple-touch-icon.png   full-bleed square (the platform cuts its own shape)
-//   android/res/drawable/ic_launcher_background.xml   the gradient and highlight (adaptive-icon background)
+//   android/res/drawable/ic_launcher_background.xml   the gradient (adaptive-icon background)
 //   android/res/drawable/ic_launcher_foreground.xml   the glyph with its outline, shadow and sparkles
 //   android/res/drawable/ic_launcher_monochrome.xml   the glyph alone, for themed (monochrome) icons
 //   android/res/drawable/ic_notify.xml   the glyph alone at 24dp, filling the square: the status-bar icon for reminders
@@ -18,7 +18,7 @@ const TEXT = "ș", STROKE = 24; // a thin stroke round the outline softens the c
 const OUTLINE = 110;            // the navy outline behind the white glyph, so it reads on the yellow too
 // background: the flag's colours, blue at the top-left corner through yellow to red at the bottom-right. Blue meets
 // yellow through light tints, since a straight blend of the two passes through a muddy grey-green.
-const STOPS = [[0, "#002B7F"], [0.2, "#2F63D6"], [0.34, "#9DBBFF"], [0.43, "#FFF1A6"], [0.52, "#FCD116"], [0.76, "#F2622A"], [1, "#B00D1F"]];
+const STOPS = [[0, "#0030B0"], [0.22, "#1B5CFF"], [0.36, "#6FA0FF"], [0.44, "#FFE44D"], [0.52, "#FFC800"], [0.76, "#FF4A12"], [1, "#D0001C"]];
 const SHADOW = "#000c2e", EDGE = "#0b1f5c";
 
 async function main(){
@@ -48,8 +48,7 @@ async function main(){
     const R = rounded ? 0.225 * S : 0, clip = rounded ? ` clip-path="url(#tile)"` : "";
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}"><defs>` +
       `<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">${STOPS.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>` +
-      `<radialGradient id="vig" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>` +
-      `<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".36"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>` +
+      `<radialGradient id="vig" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>` +
       `<radialGradient id="shine" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
       `<linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>` +
       `<filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>` +
@@ -59,12 +58,10 @@ async function main(){
       `<rect width="${S}" height="${S}" fill="url(#bg)"/>` +
       `<rect width="${S}" height="${S}" fill="url(#vig)"/>` +
       // soft bloom behind the glyph, then its shadow, then the glyph
-      `<circle cx="${S / 2}" cy="${S * 0.47}" r="${S * 0.3}" fill="url(#shine)" opacity=".22"/>` +
+      `<circle cx="${S / 2}" cy="${S * 0.47}" r="${S * 0.3}" fill="url(#shine)" opacity=".12"/>` +
       `<g transform="translate(0 14)" opacity=".55" filter="url(#drop)">${glyphG(`fill="${SHADOW}" stroke="${SHADOW}"`).replace(`stroke-width="${STROKE}"`, `stroke-width="${OUTLINE}"`)}</g>` +
       glyphG(`fill="${EDGE}" stroke="${EDGE}"`).replace(`stroke-width="${STROKE}"`, `stroke-width="${OUTLINE}"`) +
       glyphG(`fill="url(#ink)" stroke="url(#ink)"`) +
-      // glass highlight over the top: a band that curves down at the middle
-      `<path d="M0 0H${S}V${S * 0.36}C${S * 0.7} ${S * 0.47} ${S * 0.3} ${S * 0.47} 0 ${S * 0.36}Z" fill="url(#gloss)"/>` +
       // sparkles, each with a blurred halo
       `<path d="${star(394, 124, 38)}" fill="#fff" filter="url(#glow)" opacity=".9"/><path d="${star(394, 124, 32)}" fill="#fff"/>` +
       `<path d="${star(134, 378, 22)}" fill="#fff" filter="url(#glow)" opacity=".8"/><path d="${star(134, 378, 18)}" fill="#fff" opacity=".95"/>` +
@@ -87,9 +84,8 @@ async function main(){
   const grad = (attrs, items) => `    <aapt:attr name="android:fillColor">\n      <gradient ${attrs}>\n${items.map(([o, c]) => `        <item android:offset="${o}" android:color="${c}"/>`).join("\n")}\n      </gradient>\n    </aapt:attr>\n`;
   const bg = vector(
     `  <path android:pathData="M0,0h${V}v${V}h-${V}z">\n` + grad(`android:type="linear" android:startX="0" android:startY="0" android:endX="${V}" android:endY="${V}"`, STOPS) + `  </path>\n` +
-    `  <path android:pathData="M54,50m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0">\n` + grad(`android:type="radial" android:centerX="54" android:centerY="50" android:gradientRadius="34"`, [[0, "#38FFFFFF"], [1, "#00FFFFFF"]]) + `  </path>\n` +
-    `  <path android:pathData="M0,0H${V}V${0.4 * V}C${0.68 * V},${0.5 * V} ${0.32 * V},${0.5 * V} 0,${0.4 * V}Z">\n` + grad(`android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="${0.5 * V}"`, [[0, "#5CFFFFFF"], [1, "#0AFFFFFF"]]) + `  </path>\n`,
-    "a blue → yellow → red gradient and a glass highlight behind ș.");
+    `  <path android:pathData="M54,50m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0">\n` + grad(`android:type="radial" android:centerX="54" android:centerY="50" android:gradientRadius="34"`, [[0, "#1FFFFFFF"], [1, "#00FFFFFF"]]) + `  </path>\n`,
+    "a blue → yellow → red gradient behind ș.");
   const vStar = (cx, cy, r, a) => `  <path android:fillColor="#FFFFFF" android:fillAlpha="${a}" android:pathData="${star(cx, cy, r)}"/>\n`;
   const fg = vector(vGlyph(SHADOW, 0.35, 1.8, OUTLINE) + vGlyph(EDGE, 1, 0, OUTLINE) + vGlyph("#FFFFFF", 1, 0) + vStar(75, 32, 5.6, 1) + vStar(36, 74, 3.4, 0.9), "ș from Lato Black, with an outline, a shadow and sparkles.");
   const mono = vector(vGlyph("#FFFFFF", 1, 0), "ș alone, for themed icons.");
