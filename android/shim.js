@@ -40,15 +40,49 @@
   };
   if (A.ttsReady()) window.hpTTSReady(true);
 
-  // The "no voice" note on the home page talks about browsers; here the fix is Android's speech settings.
-  const fixWarn = () => document.querySelectorAll(".warn").forEach(w => {
-    if (w.dataset.android || !/Google Chrome/.test(w.textContent)) return;
-    w.dataset.android = "1";
-    w.innerHTML = 'No Romanian voice is available, so words will not be read aloud and the listening lessons are off. ' +
-      'Install Romanian in the phone\'s text-to-speech settings (Speech Services by Google → Install voice data → Romanian), then reopen the app. ' +
-      '<button class="chip" id="ttsset" style="margin-top:8px">Open speech settings</button>';
-    w.querySelector("#ttsset").onclick = () => A.openSpeechSettings();
-  });
+  // The "no voice" note talks about browsers; here it says what the phone needs, with buttons that go straight
+  // to the right store page or the engine's voice download, and the app looks again on return (MainActivity.probe).
+  // GrapheneOS ships no engine at all; its own Speech Services speaks English only for now.
+  let tts = {};
+  try { tts = JSON.parse(A.ttsInfo()); } catch (e) {}
+  window.hpTTSState = s => { tts = s || {}; fixWarn(); };
+  const GOOGLE = "com.google.android.tts", SHERPA = "org.woheller69.ttsengine";
+  const voiceHTML = () => {
+    const es = tts.engines || [], has = p => es.some(e => e[0] === p), name = p => (es.find(e => e[0] === p) || [, p])[1];
+    if (tts.state === "probing" || !tts.state) return "Looking for a Romanian voice on this phone…";
+    const btn = (attr, label, sub) => `<button class="chip ttsbtn" ${attr}>${esc(label)}${sub ? `<br><small>${esc(sub)}</small>` : ""}</button>`;
+    const gets = [GOOGLE, SHERPA].filter(has).map(p => btn(`data-voice="${p}"`, `Download the Romanian voice in ${name(p)}`,
+      p === SHERPA ? "Choose Romanian (ro_RO, the “mihai” voice) and let it download." : "Find Romanian in the list and tap download."));
+    const installs = [];
+    if (!has(GOOGLE) && tts.play) installs.push(btn('data-engine="google"', "Install Google’s speech engine", "Best voice. From the Play Store."));
+    if (!has(SHERPA)) installs.push(btn('data-engine="sherpa"', "Install SherpaTTS", "Free and open source, no Google. From F-Droid."));
+    let html;
+    if (tts.state === "none") html = "This phone has no text-to-speech engine, so nothing can be read aloud yet and the listening lessons are off. Install one that speaks Romanian:";
+    else html = `${es.length === 1 ? esc(es[0][1]) + " is installed but has no Romanian voice" : "None of the phone’s speech engines has a Romanian voice"} yet, so words will not be read aloud and the listening lessons are off.` +
+      (gets.length ? "" : " Install an engine that speaks Romanian:");
+    html += `<div class="ttsbtns">${gets.concat(gets.length ? [] : installs).join("")}</div>`;
+    if (gets.length && installs.length) html += `<details class="ttsmore"><summary>Or use another engine</summary><div class="ttsbtns">${installs.join("")}</div></details>`;
+    html += `<p class="note">Then come back here: the app finds the new voice by itself. <button class="chip" id="ttsset">Speech settings</button></p>`;
+    return html;
+  };
+  document.head.insertAdjacentHTML("beforeend", `<style>
+    .ttsbtns{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+    .ttsbtn{text-align:left;line-height:1.3;padding:8px 14px;border-radius:14px}
+    .ttsbtn small{opacity:.75;font-weight:400}
+    .ttsmore{margin-top:8px}.ttsmore summary{cursor:pointer;font-size:13px}</style>`);
+  const fixWarn = () => {
+    const key = JSON.stringify(tts);
+    document.querySelectorAll(".warn").forEach(w => {
+      if (!w.dataset.android && !/Google Chrome/.test(w.textContent)) return;
+      if (w.dataset.android === key) return; // the observer sees this note's own changes too
+      w.dataset.android = key;
+      w.innerHTML = voiceHTML();
+      w.querySelectorAll("[data-voice]").forEach(b => b.onclick = () => A.getVoice(b.dataset.voice));
+      w.querySelectorAll("[data-engine]").forEach(b => b.onclick = () => A.installEngine(b.dataset.engine));
+      const st = w.querySelector("#ttsset");
+      if (st) st.onclick = () => A.openSpeechSettings();
+    });
+  };
   new MutationObserver(fixWarn).observe(document.getElementById("app"), {childList: true, subtree: true});
   fixWarn();
 

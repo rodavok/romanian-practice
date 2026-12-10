@@ -3,6 +3,8 @@ package app.romanianpractice;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -21,13 +23,17 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
  * Romanian Practice: the built page (assets/index.html) in a WebView, plus three things a WebView lacks,
  * reached from the page through window.RomanianAndroid (see android/shim.js):
- *   - speech, through Android's text-to-speech in Romanian;
+ *   - speech, through Android's text-to-speech in Romanian, from whichever installed engine has a Romanian voice
+ *     (not only the phone's default), with buttons to get one when none does (GrapheneOS ships no engine);
  *   - saving and loading a backup file, through the system file picker;
  *   - the back button, which steps back inside the app before leaving it;
  *   - practice reminders: the page reports its progress and draws Ursu, Reminders.java does the rest.
@@ -37,6 +43,17 @@ public class MainActivity extends Activity {
   private WebView web;
   private TextToSpeech tts;
   private volatile boolean ttsReady = false;
+  /** Where the voice search stands, for the page: "probing", "ready", "nodata" (engines, none with Romanian) or "none". */
+  private volatile String ttsState = "probing", ttsLabel = "";
+  private final List<String[]> ttsEngines = new ArrayList<>(); // [package, name] of every installed engine
+  private int probeGen = 0;
+  private boolean probing = false, recheck = false;
+  private static final Locale RO = new Locale("ro", "RO");
+  private static final String GOOGLE_TTS = "com.google.android.tts", SHERPA_TTS = "org.woheller69.ttsengine", PLAY = "com.android.vending";
+  /** Engines with the best Romanian voices first; eSpeak (robotic) last. */
+  private static final String[] PREFER = {GOOGLE_TTS, SHERPA_TTS}, LAST = {"com.reecedunn.espeak"};
+  /** F-Droid clients that open market:// links (anything else gets the f-droid.org page in the browser). */
+  private static final String[] FDROID = {"org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify"};
   private ValueCallback<Uri[]> fileCallback;
   private String pendingSave;
 
@@ -68,22 +85,91 @@ public class MainActivity extends Activity {
         return true;
       }
     });
-    tts = new TextToSpeech(this, status -> {
-      if (status == TextToSpeech.SUCCESS) {
-        int r = tts.setLanguage(new Locale("ro", "RO"));
-        ttsReady = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
-      }
-      js("window.hpTTSReady && hpTTSReady(" + ttsReady + ")");
-    });
-    tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-      @Override public void onStart(String id) { event("start", id); }
-      @Override public void onDone(String id) { event("done", id); }
-      @Override public void onError(String id) { event("error", id); }
-      @Override public void onStop(String id, boolean interrupted) { event("stop", id); }
-    });
+    // Speech starts in onResume (probe), which also looks again after a trip to a store or an engine's settings.
     Reminders.schedule(this);              // in case the alarm was lost (force stop, an update)
     if (saved != null) web.restoreState(saved);
     else web.loadUrl("file:///android_asset/index.html");
+  }
+
+  // ---- finding a Romanian voice ----
+
+  /** Installed text-to-speech engines, best Romanian voices first, then the phone's default, then the rest. */
+  private List<String[]> listEngines() {
+    PackageManager pm = getPackageManager();
+    List<String[]> all = new ArrayList<>();
+    for (ResolveInfo ri : pm.queryIntentServices(new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0)) {
+      if (ri.serviceInfo == null) continue;
+      String pkg = ri.serviceInfo.packageName;
+      boolean dup = false;
+      for (String[] e : all) dup |= e[0].equals(pkg);
+      if (!dup) all.add(new String[]{pkg, String.valueOf(ri.serviceInfo.applicationInfo.loadLabel(pm))});
+    }
+    String def = Settings.Secure.getString(getContentResolver(), "tts_default_synth");
+    all.sort((a, b) -> rank(a[0], def) - rank(b[0], def));
+    return all;
+  }
+  private static int rank(String pkg, String def) {
+    for (int i = 0; i < PREFER.length; i++) if (PREFER[i].equals(pkg)) return i;
+    for (String l : LAST) if (l.equals(pkg)) return 100;
+    return pkg.equals(def) ? 10 : 20;
+  }
+
+  /** Looks for an engine that speaks Romanian, trying each in turn, and tells the page what it found. */
+  private void probe() {
+    final int gen = ++probeGen;
+    probing = true;
+    ttsReady = false;
+    if (tts != null) { tts.shutdown(); tts = null; }
+    List<String[]> es = listEngines();
+    synchronized (ttsEngines) { ttsEngines.clear(); ttsEngines.addAll(es); }
+    setState("probing", "");
+    tryEngine(gen, es, 0);
+  }
+  private void tryEngine(int gen, List<String[]> es, int i) {
+    if (gen != probeGen) return;
+    if (i >= es.size()) { probing = false; setState(es.isEmpty() ? "none" : "nodata", ""); return; }
+    final String[] e = es.get(i);
+    final TextToSpeech[] h = new TextToSpeech[1];
+    // onInit can come before the constructor returns (when the engine won't bind), so h[0] is read one step later.
+    h[0] = new TextToSpeech(this, status -> web.post(() -> {
+      TextToSpeech t = h[0];
+      if (gen != probeGen) { if (t != null) t.shutdown(); return; }
+      boolean ok = false;
+      if (status == TextToSpeech.SUCCESS && t != null) {
+        try { ok = t.setLanguage(RO) >= TextToSpeech.LANG_AVAILABLE; } catch (Exception x) { }
+      }
+      if (!ok) { if (t != null) t.shutdown(); tryEngine(gen, es, i + 1); return; }
+      t.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+        @Override public void onStart(String id) { event("start", id); }
+        @Override public void onDone(String id) { event("done", id); }
+        @Override public void onError(String id) { event("error", id); }
+        @Override public void onStop(String id, boolean interrupted) { event("stop", id); }
+      });
+      tts = t;
+      ttsReady = true;
+      probing = false;
+      setState("ready", e[1]);
+    }), e[0]);
+  }
+  private void setState(String state, String label) {
+    ttsState = state; ttsLabel = label;
+    js("window.hpTTSState && hpTTSState(" + stateJSON() + ")");
+    if (!"probing".equals(state)) js("window.hpTTSReady && hpTTSReady(" + ttsReady + ")");
+  }
+  /** {"state", "engine" (the one speaking), "engines": [[package, name], …], "play": Play Store installed} */
+  private String stateJSON() {
+    try {
+      JSONArray a = new JSONArray();
+      synchronized (ttsEngines) { for (String[] e : ttsEngines) a.put(new JSONArray().put(e[0]).put(e[1])); }
+      return new JSONObject().put("state", ttsState).put("engine", ttsLabel).put("engines", a)
+        .put("play", installed(PLAY)).toString();
+    } catch (Exception x) { return "{}"; }
+  }
+  private boolean installed(String pkg) {
+    try { getPackageManager().getPackageInfo(pkg, 0); return true; } catch (PackageManager.NameNotFoundException x) { return false; }
+  }
+  private boolean start(Intent i) {
+    try { startActivity(i); return true; } catch (ActivityNotFoundException | SecurityException x) { return false; }
   }
 
   private void event(String kind, String id) { js("window.hpTTSEvent && hpTTSEvent('" + kind + "', " + JSONObject.quote(id) + ")"); }
@@ -93,12 +179,40 @@ public class MainActivity extends Activity {
   public class Bridge {
     @JavascriptInterface public boolean ttsReady() { return ttsReady; }
     @JavascriptInterface public void speak(String text, float rate, String id) {
-      if (!ttsReady) { event("error", id); return; }
-      tts.setSpeechRate(rate);
+      TextToSpeech t = tts;
+      if (!ttsReady || t == null) { event("error", id); return; }
+      t.setSpeechRate(rate);
       Bundle b = new Bundle();
-      if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, b, id) != TextToSpeech.SUCCESS) event("error", id);
+      if (t.speak(text, TextToSpeech.QUEUE_FLUSH, b, id) != TextToSpeech.SUCCESS) event("error", id);
     }
-    @JavascriptInterface public void stop() { if (tts != null) tts.stop(); }
+    @JavascriptInterface public void stop() { TextToSpeech t = tts; if (t != null) t.stop(); }
+    @JavascriptInterface public String ttsInfo() { return stateJSON(); }
+    /** Opens a store page for a speech engine: "google" (Play Store) or "sherpa" (F-Droid). Checks again on return. */
+    @JavascriptInterface public void installEngine(String which) {
+      runOnUiThread(() -> {
+        recheck = true;
+        if ("google".equals(which)) {
+          if (!start(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + GOOGLE_TTS)).setPackage(PLAY)))
+            start(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + GOOGLE_TTS)));
+        } else if ("sherpa".equals(which)) {
+          for (String f : FDROID)
+            if (installed(f) && start(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + SHERPA_TTS)).setPackage(f))) return;
+          start(new Intent(Intent.ACTION_VIEW, Uri.parse("https://f-droid.org/packages/" + SHERPA_TTS + "/")));
+        }
+      });
+    }
+    /** Opens an installed engine's own voice download screen (or the engine itself). Checks again on return. */
+    @JavascriptInterface public void getVoice(String pkg) {
+      runOnUiThread(() -> {
+        boolean known = false;
+        synchronized (ttsEngines) { for (String[] e : ttsEngines) known |= e[0].equals(pkg); }
+        if (!known) return;
+        recheck = true;
+        if (start(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(pkg))) return;
+        Intent l = getPackageManager().getLaunchIntentForPackage(pkg);
+        if (l != null) start(l);
+      });
+    }
     @JavascriptInterface public void saveFile(String name, String text) {
       runOnUiThread(() -> {
         pendingSave = text;
@@ -151,6 +265,7 @@ public class MainActivity extends Activity {
     }
     @JavascriptInterface public void openSpeechSettings() {
       runOnUiThread(() -> {
+        recheck = true;
         try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }
         catch (ActivityNotFoundException e) {
           try { startActivity(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)); } catch (ActivityNotFoundException e2) { }
@@ -191,6 +306,7 @@ public class MainActivity extends Activity {
   @Override protected void onResume() {
     super.onResume();
     Reminders.cancelShown(this);           // the app is open: the reminder has done its job
+    if (recheck || (!ttsReady && !probing)) { recheck = false; probe(); } // first start, or back from installing a voice
     if (web != null) js("window.hpNotifyPerm && hpNotifyPerm(" + Reminders.allowed(this) + ")"); // back from the settings screen
   }
   @Override protected void onPause() { super.onPause(); if (tts != null) tts.stop(); }

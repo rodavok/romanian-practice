@@ -14,6 +14,7 @@ This is a personal, non-commercial study project. It is not affiliated with or e
 2. Tap the download to open it. If Android says your browser isn't allowed to install apps, tap **Settings**, turn on **Allow from this source**, then go back.
 3. Tap **Install**. The app isn't from the Play Store, so Play Protect may warn about an unknown app: choose **More details → Install anyway**.
 4. Open **Romanian** from your app drawer.
+5. If the phone has no Romanian voice (GrapheneOS ships no speech engine at all), the home screen says so and offers buttons: **Install Google’s speech engine** (Play Store, shown only when the Play Store is there) or **Install SherpaTTS** (F-Droid, no Google), then **Download the Romanian voice** in it. Come back to the app afterwards; it finds the voice by itself. Any installed engine with Romanian is used, even if it isn't the phone's default.
 
 **Updating:** download the APK again and install it over the old one. Your progress stays, because every version is signed with the same key. To be safe, tap **Save backup file** (under *Back up or restore progress*) first.
 
