@@ -1,7 +1,7 @@
 {
   "name": "romanian-practice",
   "private": true,
-  "description": "Personal Romanian practice app. Dev dependency is only for tools/glyphs.js (to be reworked for Latin script).",
+  "description": "Personal Romanian practice app. Dev dependency is for tools/icons.js (the app icon, from tools/fonts/Lato-Black.ttf) and tools/glyphs.js (to be reworked for Latin script).",
   "devDependencies": {
     "harfbuzzjs": "1.6.4"
   }
