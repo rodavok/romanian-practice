@@ -13,6 +13,7 @@ Fixed items: greet 14, polite 13, talk 13, sound 11, spell 6, build 10, read 8 (
 ## Builds
 
 - Custom daily goal (2026-12-10): a Custom button after the four presets opens a − / + stepper (25 XP steps, 25–1000), the same change as the Hindi app's f2a52d0, committed as ba8767d. Checked in the browser pane (stepping, goal ring). The APK was rebuilt from a clean export of that commit, so without the uncommitted `unit01` and glossary work, with the same signing key: version 0.1.0+2026-12-10-bf1d3ea, code 494906, signer SHA-256 dc557504…ac6f095c (v2/v3 verified). Not yet installed on the phone. The app has no claude.ai page.
+- Committed APK (2026-12-10): that same APK (code 494906) is committed as `apk/romanian-practice.apk` and linked from the README's How to install section; `tools/apk.js` now refreshes that copy on every build. A rebuild from HEAD gave the identical page (hash bf1d3ea, glossary included), so the note above is wrong on one point: this APK does have the glossary and the unit 1 wording fix.
 
 ## Glossary
 
