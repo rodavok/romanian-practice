@@ -11,6 +11,7 @@
 const fs = require("fs"), path = require("path");
 const {ROOT, CONTENT, hiTokens, loadUnits, loadLedger} = require("./lib");
 const OUT = path.join(CONTENT, "words.json");
+const {buildGlossary, glMatcher} = require("./glossary");
 
 // kind id → [group, label, grammar id]. The grammar id (content/ledger.json) gives the unit a label appears from.
 const G = {noun: "Plural and oblique", adj: "Agreement", imp: "Commands", inf: "Infinitive", vala: "With वाला", impf: "Imperfective participle (-ता)",
@@ -284,29 +285,9 @@ function build(){
     rulesOut[r.id] = o;
   }
 
-  // glossary (content/authoring/glossary.js): each term opens with the first unit whose questions or explanations
-  // use it, matched the way the app matches it (glMatcher), and its text is checked like a rule's
-  const GL = require("../content/authoring/glossary").terms, glOut = {};
-  {
-    const m = glMatcher(GL.map(t => [t.id, t.match])), firstU = {};
-    // what the app shows: the items' questions and explanations, and the vocabulary glosses (“X means …”)
-    units.slice().sort((a, b) => a.n - b.n).forEach(u => [...u.vocab.map(v => v.en), ...u.lessons.flatMap(l => l.items.flatMap(it => [it.q, it.why, ...(it.wrong || []).map(w => w[1])]))]
-      .filter(Boolean).forEach(text => m.find(text).forEach(id => { if (firstU[id] == null) firstU[id] = u.n; })));
-    const ids = new Set();
-    for (const t of GL){
-      const where = `glossary.js ${t.id}`, u0 = firstU[t.id];
-      if (ids.has(t.id)) problems.push(`${where}: duplicate id`); ids.add(t.id);
-      if (u0 == null){ problems.push(`${where}: no question or explanation uses this term`); continue; }
-      const d = t.def.map(x => typeof x === "string" ? [u0, x] : x).map(([u, s]) => {
-        if (u < u0) problems.push(`${where}: a sentence is set for unit ${u}, before the term is first met (unit ${u0})`);
-        if (!/[.!?]”?$/.test(s)) problems.push(`${where}: “${s}” should end with a full stop`);
-        hiTokens(s).forEach(w => { if (FU[w] == null || FU[w] > u) problems.push(`${where}: “${w}” is not taught by unit ${u}`); });
-        return [u, s];
-      });
-      (t.rules || []).forEach(r => { if (!rulesOut[r]) problems.push(`${where}: unknown rule “${r}”`); });
-      glOut[t.id] = {u: u0, t: t.title, m: t.match, d, ...(t.rules ? {r: t.rules} : {})};
-    }
-  }
+  // glossary (content/authoring/glossary.js), built and checked by tools/glossary.js
+  const gl = buildGlossary(rulesOut), glOut = gl.gloss;
+  problems.push(...gl.problems);
 
   // rules from the items (their “why”), and example sentences
   const items = [];
@@ -362,13 +343,5 @@ if (require.main === module){
     console.log("\nForms claimed by more than one headword:");
     Object.entries(OF).filter(([, hs]) => hs.length > 1).forEach(([f, hs]) => console.log(`  ${f}: ${hs.join(", ")}`));
   }
-}
-/* Glossary term matcher, shared with the app (src/words.js has the same function): one pattern over every term,
-   longest first, so “conjunctive participle” is one term and not “participle”. find(text) lists the term ids met. */
-function glMatcher(terms){
-  const alts = terms.flatMap(([id, ms]) => ms.map(src => ({id, src, re: new RegExp(`^(?:${src})$`, "i")}))).sort((a, b) => b.src.length - a.src.length);
-  const all = new RegExp(`\\b(?:${alts.map(a => a.src).join("|")})\\b`, "gi");
-  const which = s => (alts.find(a => a.re.test(s)) || {}).id;
-  return {all, which, find: text => [...new Set([...String(text).matchAll(all)].map(x => which(x[0])).filter(Boolean))]};
 }
 module.exports = {build, KINDS, OUT, glMatcher};

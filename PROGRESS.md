@@ -10,6 +10,15 @@
 
 Fixed items: greet 14, polite 13, talk 13, sound 11, spell 6, build 10, read 8 (two passages). Every multiple-choice item has five wrong choices. Declared 31 invalid spellings (`fake`) and no `later` forms yet.
 
+## Glossary
+
+22 grammar terms for units 1–5 in `content/authoring/glossary.js`, checked by `node tools/glossary.js` (also run by the validator and the build). Word pages are still off, so the glossary is built on its own (`DATA.gloss`) and has no rule pages. A term opens in the first unit whose questions or explanations use it: unit 1 verb, vowel, consonant, syllable, stress, question word, negative, polite; unit 2 noun, masculine, feminine, neuter, singular, plural, ending, intonation; unit 3 adjective, agreement; unit 4 hyphen, familiar; unit 5 present tense, verb type. Two unit 1 explanations used “ending” in its everyday sense (`p:5`, `t:2`) and were reworded so the term opens in unit 2.
+
+Doubts to check:
+- **General statements not from the book**: “most nouns for men are masculine”, “â and î are two spellings of one sound”, ș “like sh” and ț “like ts”, “Romanian spelling does not show which syllable is stressed”, and the verb's ending showing who is meant (so «vreau» needs no “I”).
+- **Neuter**: “goes like a masculine one in the singular and like a feminine one in the plural” is the usual rule; the book only says neuters take «un» and «-e»/«-uri».
+- **Terms left out** because the explanations use the word in other senses or not at all: “past” (half past five), “number”, “question”, “person”, “case”, “preposition”, “pronoun”, “infinitive”, “gender”. Add them when an explanation uses them as grammar.
+
 ## Items to review
 
 ### Unit 5

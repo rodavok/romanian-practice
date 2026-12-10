@@ -202,7 +202,7 @@ const unit = {
         is("bine", "well."),
         is("mulțumesc", "thank you."),
         is("foarte", "very.")],
-        "«vă rog» is please. It is the polite ending to a request."),
+        "«vă rog» is please. It makes a request polite."),
       meaning("p:6", "Vă rog.", "Please.", [
         ["Thank you.", "«mulțumesc» is thank you."],
         ["Sorry.", "«scuzați» is sorry."],
@@ -275,7 +275,7 @@ const unit = {
         is("Poftim?", "sorry? It asks for something to be repeated."),
         is("La revedere.", "goodbye."),
         is("Scuzați.", "sorry.")],
-        "«foarte bine» is very well, and «mulțumesc» is the polite ending.", {tl: true}),
+        "«foarte bine» is very well, and «mulțumesc» politely thanks the person asking.", {tl: true}),
       mc("t:3", "Someone asks how you are, and you feel only so so. What do you reply?", "Așa și așa.", [
         is("Foarte bine.", "very well. You feel only so so."),
         is("Bine, mulțumesc.", "well, thank you. You feel only so so."),

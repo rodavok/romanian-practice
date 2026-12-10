@@ -35,7 +35,11 @@ const endings = JSON.parse(fs.readFileSync(path.join(ROOT, "content/endings.json
 // Ursu's greetings (a streak reward), checked against the ledger by tools/validate.js. Optional until the first units exist.
 const gpath = path.join(ROOT, "content/authoring/greetings.js");
 const greetings = fs.existsSync(gpath) ? require(gpath) : [];
-const data = JSON.stringify({lang: LANG, units, ledger, audio, sounds, strokes, words: wordIndex, endings, greetings}).replace(/</g, "\\u003c");
+// The glossary of grammar terms (content/authoring/glossary.js), checked here; with word pages on it comes inside words.json.
+const {buildGlossary} = require("./glossary");
+const glossary = wordIndex ? null : buildGlossary();
+if (glossary && glossary.problems.length){ console.error(glossary.problems.join("\n")); process.exit(1); }
+const data = JSON.stringify({lang: LANG, units, ledger, audio, sounds, strokes, words: wordIndex, gloss: glossary ? glossary.gloss : null, endings, greetings}).replace(/</g, "\\u003c");
 const out = shell.replace("/*CSS*/", () => css).replace("/*DATA*/", () => `window.APP_DATA = ${data};`).replace("/*ENGINE*/", () => js);
 fs.mkdirSync(path.join(ROOT, "dist"), {recursive: true});
 fs.writeFileSync(path.join(ROOT, "dist/index.html"), out);

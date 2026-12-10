@@ -50,6 +50,11 @@ if (LANG.wordPages){
   problems.forEach(p => { errors++; console.log(`ERROR words: ${p}`); });
   if (!fs.existsSync(OUT) || fs.readFileSync(OUT, "utf8") !== JSON.stringify(data)){ errors++; console.log("ERROR words.json is missing or out of date (run node tools/words.js)"); }
 }
+// The glossary of grammar terms (tools/glossary.js); with word pages on, the check above covers it.
+else {
+  const {problems} = require("./glossary").buildGlossary();
+  problems.forEach(p => { errors++; console.log(`ERROR glossary: ${p}`); });
+}
 for (const u of units){
   if (only && u.n !== only) continue;
   const taught = new Set();

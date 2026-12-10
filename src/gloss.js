@@ -3,10 +3,11 @@
    words is in a question answered in or after the rule's unit; opening either page unlocks it too. Unlocks live in
    app.gloss {"t:id" | "r:id": time}, merged across devices like badges (mergeFun). Terms are linked wherever
    explanations are drawn (richText) and open in the word-page sheet, keyed "¶id"; "¶*" is the whole glossary.
-   Nothing here is shown before a question is answered. ---- */
-var GL = (WX && WX.gloss) || {};
+   The terms come from content/words.json when word pages are on, else from DATA.gloss (tools/glossary.js); rules
+   need word pages. Nothing here is shown before a question is answered. ---- */
+var GL = (WX && WX.gloss) || DATA.gloss || {};
 var GLM = null, GL_SELF = null; // GL_SELF: the term whose page is being drawn, which doesn't link to itself
-/* the same matcher as tools/words.js: one pattern over every term, longest first */
+/* the same matcher as tools/glossary.js: one pattern over every term, longest first */
 function glMatcher(terms){
   const alts = terms.flatMap(([id, ms]) => ms.map(src => ({id, src, re: new RegExp(`^(?:${src})$`, "i")}))).sort((a, b) => b.src.length - a.src.length);
   const all = new RegExp(`\\b(?:${alts.map(a => a.src).join("|")})\\b`, "gi");
@@ -44,8 +45,9 @@ function glUnlock(keys, quiet){
 }
 /* what an answered question met: terms in the explanation shown, and rules whose words it uses */
 function glMeet(it, why, quiet){
-  if (!WX || !it || it.t === "match") return [];
-  const keys = glM().find((why || []).join(" ")).filter(glOpenTerm).map(id => "t:" + id);
+  if (!it || it.t === "match" || (!WX && !glTerms().length)) return [];
+  const keys = glM().find((why || []).join(" ").replace(MARK_RE, " ")).filter(glOpenTerm).map(id => "t:" + id); // «Romanian» is never a term
+  if (!WX) return glUnlock(keys, quiet);
   wpIndex();
   const n = it._u.n, forms = [it.word, it.hi, it.tl ? it.a : "", ...(it.say ? words(it.say) : []), ...(it.t === "tiles" ? it.ans : [])];
   [...new Set(forms.filter(Boolean).flatMap(f => f.split(/\s+/).map(wpClean).filter(Boolean)))].forEach(f => {
@@ -61,7 +63,7 @@ function glMeet(it, why, quiet){
 }
 /* progress from before the glossary existed: unlock what the questions already answered would have unlocked */
 function glBackfill(){
-  if (!WX) return;
+  if (!WX && !glTerms().length) return;
   UNITS.forEach(u => Object.keys(ust(u).srs).forEach(id => { const it = itemById(u, id); if (it) glMeet(it, rightWhy(it), true); }));
   save();
 }
@@ -98,7 +100,7 @@ function glRenderList(max){
   let html = `${wpBarHTML("Glossary")}<div class="wbody"><section class="rhero"><h2>Glossary</h2><small>${glCount().n} of ${glCount().of} unlocked</small></section>`;
   html += `<section><h3>Terms <small>${terms.length}</small></h3>${terms.length ? `<div class="wchips">${terms.map(id => `<button class="wchip" data-gl="${id}"><b>${esc(GL[id].t)}</b><small>Unit ${GL[id].u}</small></button>`).join("")}</div>`
     : `<p class="note">Grammar terms such as “plural” unlock here the first time an explanation uses them.</p>`}</section>`;
-  html += `<section><h3>Special rules <small>${rules.length}</small></h3>${rules.length ? `<div class="wrules">${rules.map(id => glRuleBtn(id, max)).join("")}</div>`
+  if (glRules().length) html += `<section><h3>Special rules <small>${rules.length}</small></h3>${rules.length ? `<div class="wrules">${rules.map(id => glRuleBtn(id, max)).join("")}</div>`
     : `<p class="note">Exceptions and special cases unlock here when one of their words comes up in a question.</p>`}</section>`;
   if (lockedT + lockedR) html += `<p class="note gllocked">🔒 ${[lockedT && `${lockedT} more ${lockedT === 1 ? "term" : "terms"}`, lockedR && `${lockedR} more special ${lockedR === 1 ? "rule" : "rules"}`].filter(Boolean).join(" and ")} to discover as you go.</p>`;
   html += `</div>`;
