@@ -10,6 +10,10 @@
 
 Fixed items: greet 14, polite 13, talk 13, sound 11, spell 6, build 10, read 8 (two passages). Every multiple-choice item has five wrong choices. Declared 31 invalid spellings (`fake`) and no `later` forms yet.
 
+## Builds
+
+- Custom daily goal (2026-12-10): a Custom button after the four presets opens a − / + stepper (25 XP steps, 25–1000), the same change as the Hindi app's f2a52d0, committed as ba8767d. Checked in the browser pane (stepping, goal ring). The APK was rebuilt from a clean export of that commit, so without the uncommitted `unit01` and glossary work, with the same signing key: version 0.1.0+2026-12-10-bf1d3ea, code 494906, signer SHA-256 dc557504…ac6f095c (v2/v3 verified). Not yet installed on the phone. The app has no claude.ai page.
+
 ## Glossary
 
 22 grammar terms for units 1–5 in `content/authoring/glossary.js`, checked by `node tools/glossary.js` (also run by the validator and the build). Word pages are still off, so the glossary is built on its own (`DATA.gloss`) and has no rule pages. A term opens in the first unit whose questions or explanations use it: unit 1 verb, vowel, consonant, syllable, stress, question word, negative, polite; unit 2 noun, masculine, feminine, neuter, singular, plural, ending, intonation; unit 3 adjective, agreement; unit 4 hyphen, familiar; unit 5 present tense, verb type. Two unit 1 explanations used “ending” in its everyday sense (`p:5`, `t:2`) and were reworded so the term opens in unit 2.
