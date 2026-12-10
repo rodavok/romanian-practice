@@ -1,5 +1,5 @@
 "use strict";
-// Builds dist/romanian-practice.apk: the page from tools/build.js plus android/shim.js, in a one-screen
+// Builds dist/romanian-practice.apk (and a copy in apk/, which is committed): the page from tools/build.js plus android/shim.js, in a one-screen
 // WebView app (android/). No Gradle: aapt2, javac, d8, zipalign and apksigner run directly.
 // Usage: node tools/apk.js
 // Needs, shared with other projects in ~/.local/opt: jdk21/ (a JDK 17+) and android-sdk/ with build-tools/35.0.1 and
@@ -69,4 +69,7 @@ run(path.join(BT, "apksigner"), ["sign", "--ks", KSFILE, "--ks-key-alias", "roma
   "--out", APK, aligned]); // the key shares the keystore password
 run(path.join(BT, "apksigner"), ["verify", APK]);
 fs.rmSync(OUT, {recursive: true, force: true});
-console.log(`dist/romanian-practice.apk: version ${name} (code ${code}), ${(fs.statSync(APK).size / 1024 / 1024).toFixed(1)} MB`);
+// apk/ is committed, so the README's download link always gets the latest build.
+fs.mkdirSync(path.join(ROOT, "apk"), {recursive: true});
+fs.copyFileSync(APK, path.join(ROOT, "apk/romanian-practice.apk"));
+console.log(`dist/romanian-practice.apk (copied to apk/): version ${name} (code ${code}), ${(fs.statSync(APK).size / 1024 / 1024).toFixed(1)} MB`);

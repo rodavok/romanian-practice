@@ -59,7 +59,7 @@ This is the Hindi app's code with its content, book, signing key and Hindi-only 
 - Two reading passages per unit, composed from the ledger; see `content/SCHEMA.md`.
 - Aim for 60–80 fixed items per unit and a `test` spec of about 22 items.
 - Click-only interaction. Rewards only after an answer: no timers, lives, or anything that hides the Why panel.
-- Keep the book, page images and `dist/` out of any public repository. Check the Romanian carefully and list every doubt in `PROGRESS.md`.
+- Keep the book, page images and `dist/` out of any public repository. The one exception is `apk/romanian-practice.apk`, committed on purpose so the README can link to it; `tools/apk.js` refreshes it, so commit it after every APK build. Check the Romanian carefully and list every doubt in `PROGRESS.md`.
 
 ## After each unit
 

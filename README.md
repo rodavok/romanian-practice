@@ -6,6 +6,19 @@ A click-only practice app for learning Romanian, unit by unit. It is built to go
 
 This is a personal, non-commercial study project. It is not affiliated with or endorsed by the authors, John Murray Press or Teach Yourself.
 
+## How to install (Android)
+
+> **[⬇ Download romanian-practice.apk](https://github.com/rodavok/romanian-practice/raw/master/apk/romanian-practice.apk)** (about 160 KB, Android 8.0 or later)
+
+1. Open the link above on your phone. Your browser downloads `romanian-practice.apk`.
+2. Tap the download to open it. If Android says your browser isn't allowed to install apps, tap **Settings**, turn on **Allow from this source**, then go back.
+3. Tap **Install**. The app isn't from the Play Store, so Play Protect may warn about an unknown app: choose **More details → Install anyway**.
+4. Open **Romanian** from your app drawer.
+
+**Updating:** download the APK again and install it over the old one. Your progress stays, because every version is signed with the same key. To be safe, tap **Save backup file** (under *Back up or restore progress*) first.
+
+No Android phone? Build the app (below) and open `dist/index.html` in any browser, or put `dist/web/` on any HTTPS host to install it as a web app.
+
 ## What's in 0.1.0
 
 | Unit | Chapter | Items |
