@@ -21,6 +21,8 @@ No Android phone? Build the app (below) and open `dist/index.html` in any browse
 
 ## What's in 0.1.0
 
+<img src="docs/img/ursu.svg" alt="Ursu the bear, the app's mascot, cheering a right answer" width="140" height="140" align="right">
+
 | Unit | Chapter | Items |
 | --- | --- | --- |
 | 1 | Bună ziua (Hello) | 75 |
