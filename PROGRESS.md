@@ -6,10 +6,26 @@
 | 2 | Done, validated, click-tested in headless Chromium | 81 | 58 | 22 | book chapter 2 (`book/text/part0007.txt`) |
 | 3 | Done, validated, click-tested in headless Chromium | 85 | 67 | 22 | book chapter 3 (`book/text/part0008.txt`) |
 | 4 | Done, validated, click-tested in headless Chromium | 88 | 66 | 22 | book chapter 4 (`book/text/part0009.txt`) |
+| 5 | Done, validated, click-tested in headless Chromium | 87 | 77 | 22 | book chapter 5 (`book/text/part0010.txt`) |
 
 Fixed items: greet 14, polite 13, talk 13, sound 11, spell 6, build 10, read 8 (two passages). Every multiple-choice item has five wrong choices. Declared 31 invalid spellings (`fake`) and no `later` forms yet.
 
 ## Items to review
+
+### Unit 5
+- Fixed items: time 14, num 11, verbs 16, adj 13, shop 13, build 10, read 10 (two passages). 26 distractor forms (`fake`). Items with fewer than five wrong choices (`few`): most of the adjective gap items (`a:0`–`a:2`, `a:4`–`a:6`, `a:8`–`a:10`, `a:12`, `a:14`, `a:15`), because an adjective has only three or four forms and few invalid spellings fit.
+- **Book text glitches.** The extracted text has «sferț» (read as sfert), «dorețti» (read as dorești, the you-singular form; the table's other forms are doriți and dorește), «yeț», «uniț» and «ître» (între). The table for «a întreba» prints «întrebăm», which is the correct we-form.
+- **«obositor»** is glossed “tired” in the chapter's word list, but the book's examples use it for “tiring” (un program obositor). The vocabulary says “tiring”.
+- **Adjective forms.** The four-form, three-form and two-form tables in the book are images; I took the forms from the word list (alb, albă, albi, albe; sec, seacă, seci; mare, mari; obositor, obositoare, obositori) and the book's examples. Neuter plurals are used only where the book shows one (programe obositoare, vinuri seci in the text, cartiere mari); `a:9` states the book's note that «-tor» adjectives share a form in the feminine singular and plural. «obositori» as a masculine plural is from the word list.
+- **Gender labels** come from the chapter's word list (un litru masculine, orez, ulei, program, magazin neuter, alimentară, măslină feminine); «kilogram» I labelled neuter myself (the book's list does not give it).
+- **«fără» for “to”.** The book translates «e șase fără zece» as “ten to six”; the vocabulary glosses «fără» as “without, to (before the hour)”.
+- **12 and 24 hour clocks.** The book says both are used in Romania; I teach only the 12-hour style («e cinci și un sfert») because the chapter gives no 24-hour examples. The colloquial «e cinci jumate» is left out.
+- **«te rog»** is the book's form between friends (George and Ion); `s:13` asks for it as “the book's choice”, not as the only correct form.
+- **`doi`/`două`:** `b:6` uses «la două» and rejects «doi», following the book's statement that «unu, două and douăsprezece» are used for the times.
+- **Numbers.** 21–99 follow the book; «douăzeci și unu/una» and «doi/două» alternatives are not tested. Years follow the book's «o mie nouă sute nouăzeci și doi». «milioane» and larger numbers, the decimal comma and prices in lei with «de» beyond the examples are not covered.
+- **Points of the compass** are in an image and are not covered. The Insight on Vlad Dracula and the long exercises (puzzle, matching, number translations) are not used.
+- **Verbs.** «dorești» is declared as taught because the chapter's table intends it; it is flagged here. The «-ez» ending of many first-type verbs is only noted in endings.json.
+- **Passages** (food shop, what time is it) have no speaker labels. «kilogram» is used in the shop passage and items.
 
 ### Unit 4
 - Fixed items: way 11, go 13, pron 13, verbs 16, neg 5, plural 10, build 12, read 8 (two passages). 30 distractor forms (`fake`) and 9 real untaught forms (`later`: definite plurals such as autobuzele, hotelurile, stațiile, and a few more). Items with fewer than five wrong choices (`few`): w:5, g:3, pl:0–pl:4, pl:6–pl:8. These are noun-plural and preposition gaps where only four or fewer invalid choices exist.
