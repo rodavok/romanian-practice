@@ -35,7 +35,9 @@
     else w.resolve({playedMs: kind === "done" && w.t ? performance.now() - w.t : undefined});
   };
   window.hpTTSReady = ok => {
-    cloudTTS = ok ? androidTTS : null;
+    const t = ok ? androidTTS : null;
+    if (t === cloudTTS) return; // told again on every return to the app while there is no voice
+    cloudTTS = t;
     rerender();
   };
   if (A.ttsReady()) window.hpTTSReady(true);
@@ -52,7 +54,7 @@
     if (tts.state === "probing" || !tts.state) return "Looking for a Romanian voice on this phone…";
     const btn = (attr, label, sub) => `<button class="chip ttsbtn" ${attr}>${esc(label)}${sub ? `<br><small>${esc(sub)}</small>` : ""}</button>`;
     const gets = [GOOGLE, SHERPA].filter(has).map(p => btn(`data-voice="${p}"`, `Download the Romanian voice in ${name(p)}`,
-      p === SHERPA ? "Choose Romanian (ro_RO, the “mihai” voice) and let it download." : "Find Romanian in the list and tap download."));
+      p === SHERPA ? "Opens its Manage Languages list: tap Romanian (ro_RO, “mihai”) and let it download." : "Find Romanian in the list and tap download."));
     const installs = [];
     if (!has(GOOGLE) && tts.play) installs.push(btn('data-engine="google"', "Install Google’s speech engine", "Best voice. From the Play Store."));
     if (!has(SHERPA)) installs.push(btn('data-engine="sherpa"', "Install SherpaTTS", "Free and open source, no Google. From F-Droid."));

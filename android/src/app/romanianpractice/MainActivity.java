@@ -208,7 +208,10 @@ public class MainActivity extends Activity {
         synchronized (ttsEngines) { for (String[] e : ttsEngines) known |= e[0].equals(pkg); }
         if (!known) return;
         recheck = true;
-        if (start(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(pkg))) return;
+        // SherpaTTS's INSTALL_TTS_DATA screen is an empty window; its downloader is Manage Languages (exported).
+        if (SHERPA_TTS.equals(pkg) && start(new Intent().setComponent(new android.content.ComponentName(SHERPA_TTS,
+            "com.k2fsa.sherpa.onnx.tts.engine.ManageLanguagesActivity")))) return;
+        if (!SHERPA_TTS.equals(pkg) && start(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(pkg))) return;
         Intent l = getPackageManager().getLaunchIntentForPackage(pkg);
         if (l != null) start(l);
       });
