@@ -1,5 +1,6 @@
 {
   "name": "romanian-practice",
+  "version": "0.1.0",
   "private": true,
   "description": "Personal Romanian practice app. Dev dependency is for tools/icons.js (the app icon, from tools/fonts/Lato-Black.ttf) and tools/glyphs.js (to be reworked for Latin script).",
   "devDependencies": {

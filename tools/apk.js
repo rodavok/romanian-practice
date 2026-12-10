@@ -32,7 +32,7 @@ fs.writeFileSync(path.join(OUT, "assets/index.html"), html);
 
 // Version: the code only has to go up for Android to accept an update; minutes since 2026 does that.
 const code = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 60000);
-const name = new Date().toISOString().slice(0, 10) + "-" + crypto.createHash("sha256").update(html).digest("hex").slice(0, 7);
+const name = require(path.join(ROOT, "package.json")).version + "+" + new Date().toISOString().slice(0, 10) + "-" + crypto.createHash("sha256").update(html).digest("hex").slice(0, 7);
 
 // 2. Resources and manifest.
 run(path.join(BT, "aapt2"), ["compile", "--dir", path.join(AND, "res"), "-o", path.join(OUT, "res.zip")]);
