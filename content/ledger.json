@@ -266,5 +266,100 @@
     "title": "Numbers 11 to 20, doisprezece and douăsprezece, de after twenty"
    }
   ]
+ },
+ "4": {
+  "forms": {
+   "spre": "",
+   "centru": "",
+   "mergeți": "",
+   "drept": "",
+   "înainte": "",
+   "dreapta": "",
+   "stânga": "",
+   "intersecție": "",
+   "semafor": "",
+   "stradă": "",
+   "bulevard": "",
+   "jos": "",
+   "autobuzul": "",
+   "metroul": "",
+   "mașina": "",
+   "nevoie": "",
+   "dacă": "",
+   "cam": "",
+   "minute": "",
+   "nu-i": "",
+   "simplu": "",
+   "lângă": "",
+   "între": "",
+   "carnet": "",
+   "chioșc": "",
+   "coadă": "",
+   "mașină": "",
+   "minut": "",
+   "oraș": "",
+   "tichet": "",
+   "trecător": "",
+   "tu": "",
+   "el": "",
+   "ea": "",
+   "noi": "",
+   "voi": "",
+   "ei": "",
+   "ele": "",
+   "dumneata": "",
+   "ești": "",
+   "suntem": "",
+   "ai": "",
+   "are": "",
+   "au": "",
+   "stau": "",
+   "stai": "",
+   "stă": "",
+   "merg": "",
+   "mergi": "",
+   "merge": "",
+   "mergem": "",
+   "iau": "",
+   "iei": "",
+   "ia": "",
+   "luăm": "",
+   "luați": "",
+   "n-am": "",
+   "tichete": "",
+   "e": "",
+   "n-avem": "",
+   "n-ai": "",
+   "n-are": "",
+   "n-aveți": "",
+   "n-au": "",
+   "autobuze": "",
+   "hoteluri": "",
+   "stații": "",
+   "străzi": "",
+   "mașini": "",
+   "cozi": "",
+   "chioșcuri": "",
+   "orașe": "",
+   "metrouri": ""
+  },
+  "grammar": [
+   {
+    "id": "subject-pronouns",
+    "title": "Eu, tu, el, ea, noi, voi, ei, ele; tu, dumneata, voi, dumneavoastră"
+   },
+   {
+    "id": "present-verbs",
+    "title": "The present of a fi, a avea, a sta, a merge and a lua"
+   },
+   {
+    "id": "prepositions-no-article",
+    "title": "Spre, pe, până la, lângă, între: no article after a preposition"
+   },
+   {
+    "id": "short-nu",
+    "title": "Nu shortened before a avea: n-am, n-avem, n-ai"
+   }
+  ]
  }
 }

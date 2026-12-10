@@ -5,10 +5,26 @@
 | 1 | Done, validated, click-tested in headless Chromium | 75 | 26 | 22 | book chapter 1 (`book/text/part0006.txt`) |
 | 2 | Done, validated, click-tested in headless Chromium | 81 | 58 | 22 | book chapter 2 (`book/text/part0007.txt`) |
 | 3 | Done, validated, click-tested in headless Chromium | 85 | 67 | 22 | book chapter 3 (`book/text/part0008.txt`) |
+| 4 | Done, validated, click-tested in headless Chromium | 88 | 66 | 22 | book chapter 4 (`book/text/part0009.txt`) |
 
 Fixed items: greet 14, polite 13, talk 13, sound 11, spell 6, build 10, read 8 (two passages). Every multiple-choice item has five wrong choices. Declared 31 invalid spellings (`fake`) and no `later` forms yet.
 
 ## Items to review
+
+### Unit 4
+- Fixed items: way 11, go 13, pron 13, verbs 16, neg 5, plural 10, build 12, read 8 (two passages). 30 distractor forms (`fake`) and 9 real untaught forms (`later`: definite plurals such as autobuzele, hotelurile, stațiile, and a few more). Items with fewer than five wrong choices (`few`): w:5, g:3, pl:0–pl:4, pl:6–pl:8. These are noun-plural and preposition gaps where only four or fewer invalid choices exist.
+- **Book text glitches.** The extracted dialogue has damaged letters («î cât», «îainte», «ître», «restauranț», «ticheț»). I read them as «în cât», «înainte», «între», «restaurant», «tichet». The verb table also prints «staăi» for the you form (read as «stați», already taught) and «lau» for «iau».
+- **«metrou» gender.** The chapter's noun table lists «metrouri (m)», but «metrou» takes «-uri» like a neuter noun, and unit 2 labels it neuter. I made no claim about its gender in unit 4 items.
+- **Gender labels in the vocabulary.** I took them from the chapter's noun table, except that «trecător» is masculine as printed.
+- **Pronoun rules.** The book says el replaces a masculine singular noun, ea a feminine singular one, ei a masculine or mixed plural and ele a feminine plural. For neuter nouns it only shows «un carnet are zece bilete» → «el are zece bilete», so `pn:5` uses that example and states no wider rule.
+- **tu, dumneata, voi, dumneavoastră.** Items follow the book's descriptions (family, close friend or younger; colleague or subordinate; plural familiar; polite, if in doubt). `pn:6` and `pn:8` ask for the book's choice, and the wrong choices are explained as different uses, not as errors. In real use «dumneata» is also heard in other situations.
+- **Verb forms.** «stau», «merg», «iau» and «sunt» serve for both I and they; only «a avea» has «am» against «au». `v:14` states this as in the book's table.
+- **No gap items for «a merge» with «ei»/«ele» pronouns** because «merg» is the same as for «eu»; `pn:12` uses «sunt» only.
+- **`unde e`.** The book says the short «e» is optional and colloquial. `v:15` asks for it with other «unde …» phrases as wrong choices.
+- **Short «n-» forms.** The book gives n-am, n-avem, n-ai, n-aveți, n-are, n-au. Only the pronoun-free written forms are used. Items accept «nu am» as an alternative only in the explanation, since tile alternatives may only use the answer's tiles.
+- **Choices with similar meanings.** «Merg cu autobuzul» (I go by bus) and «Iau un autobuz» (I take a bus) are close in meaning, so no item sets them against each other.
+- **`doi`/`două`** and **`o`/`un` after prepositions:** the book says nouns often take no «the» after a preposition (la gară, pe stradă) and gives «la o gară» for “at a station”. `w:10` tests that pattern only.
+- **Not covered:** the Insight on Hungarians and Germans, the exercises' longer map tasks, and the numerals above twenty. I did not use «dumneata» in a passage.
 
 ### Unit 3
 - Fixed items: intro 17, people 12, plural 15, howmany 9, number 10, build 12, read 10 (two passages). Declared 44 distractor forms (invalid `fake` forms among them) and 28 real untaught forms (`later`: definite forms such as copiii, casele, cărțile, plural nationalities and professions such as profesori, americani).

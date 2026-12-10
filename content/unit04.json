@@ -1,0 +1,3214 @@
+{
+ "id": "unit4",
+ "n": 4,
+ "title": "Asking the way",
+ "titleHi": "Cum să ajung la",
+ "scope": "Asking the way and understanding directions, getting around by bus and on foot, I, you, he, she, we, they, and five verbs in the present.",
+ "pages": "book chapter 4 (book/text/part0009.txt)",
+ "skills": {
+  "way": "Directions",
+  "go": "Getting around",
+  "pron": "I, you, he, she, we, they",
+  "verbs": "Verbs in the present",
+  "neg": "Short form of nu",
+  "plural": "More plurals",
+  "read": "Reading passages"
+ },
+ "vocab": [
+  {
+   "hi": "spre centru",
+   "en": "to the centre of town",
+   "c": "x"
+  },
+  {
+   "hi": "mergeți drept înainte",
+   "en": "you go straight ahead",
+   "c": "x"
+  },
+  {
+   "hi": "la dreapta",
+   "en": "turn right",
+   "c": "x"
+  },
+  {
+   "hi": "la stânga",
+   "en": "turn left",
+   "c": "x"
+  },
+  {
+   "hi": "până la intersecție",
+   "en": "go up to the crossroads",
+   "c": "x"
+  },
+  {
+   "hi": "până la semafor",
+   "en": "go up to the traffic lights",
+   "c": "x"
+  },
+  {
+   "hi": "pe stradă",
+   "en": "go up the street",
+   "c": "x"
+  },
+  {
+   "hi": "pe bulevard",
+   "en": "go up the boulevard",
+   "c": "x"
+  },
+  {
+   "hi": "pe jos",
+   "en": "on foot",
+   "c": "x"
+  },
+  {
+   "hi": "cu autobuzul",
+   "en": "by bus",
+   "c": "x"
+  },
+  {
+   "hi": "cu metroul",
+   "en": "by underground",
+   "c": "x"
+  },
+  {
+   "hi": "cu mașina",
+   "en": "by car",
+   "c": "x"
+  },
+  {
+   "hi": "aveți nevoie de",
+   "en": "you need",
+   "c": "x"
+  },
+  {
+   "hi": "dacă aveți timp",
+   "en": "if you have time",
+   "c": "x"
+  },
+  {
+   "hi": "cam în douăzeci de minute",
+   "en": "in about twenty minutes",
+   "c": "x"
+  },
+  {
+   "hi": "înainte de",
+   "en": "before",
+   "c": "x"
+  },
+  {
+   "hi": "nu-i așa",
+   "en": "isn't that so?",
+   "c": "x"
+  },
+  {
+   "hi": "așa este",
+   "en": "that's right",
+   "c": "x"
+  },
+  {
+   "hi": "simplu",
+   "en": "simple",
+   "c": "a"
+  },
+  {
+   "hi": "mai simplu",
+   "en": "simpler",
+   "c": "x"
+  },
+  {
+   "hi": "lângă",
+   "en": "beside, next to",
+   "c": "x"
+  },
+  {
+   "hi": "între",
+   "en": "between",
+   "c": "x"
+  },
+  {
+   "hi": "spre",
+   "en": "towards",
+   "c": "x"
+  },
+  {
+   "hi": "dacă",
+   "en": "if",
+   "c": "x"
+  },
+  {
+   "hi": "un autobuz",
+   "en": "a bus",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "un bulevard",
+   "en": "a main street",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "un carnet",
+   "en": "a book of tickets",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "un chioșc",
+   "en": "a kiosk",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "o coadă",
+   "en": "a queue",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o intersecție",
+   "en": "a crossroads",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o mașină",
+   "en": "a car",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un minut",
+   "en": "a minute",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "un oraș",
+   "en": "a town",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "un semafor",
+   "en": "traffic lights",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "o stație",
+   "en": "a bus or underground stop",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "o stradă",
+   "en": "a street",
+   "c": "n",
+   "g": "f"
+  },
+  {
+   "hi": "un tichet",
+   "en": "a ticket",
+   "c": "n",
+   "g": "n"
+  },
+  {
+   "hi": "un trecător",
+   "en": "a passer by (man)",
+   "c": "n",
+   "g": "m"
+  },
+  {
+   "hi": "eu",
+   "en": "I",
+   "c": "p"
+  },
+  {
+   "hi": "tu",
+   "en": "you (familiar, one person)",
+   "c": "p"
+  },
+  {
+   "hi": "el",
+   "en": "he, it",
+   "c": "p"
+  },
+  {
+   "hi": "ea",
+   "en": "she, it",
+   "c": "p"
+  },
+  {
+   "hi": "noi",
+   "en": "we",
+   "c": "p"
+  },
+  {
+   "hi": "voi",
+   "en": "you (familiar, more than one)",
+   "c": "p"
+  },
+  {
+   "hi": "ei",
+   "en": "they (men, or men and women)",
+   "c": "p"
+  },
+  {
+   "hi": "ele",
+   "en": "they (women)",
+   "c": "p"
+  },
+  {
+   "hi": "dumneata",
+   "en": "you (one person, a colleague)",
+   "c": "p"
+  },
+  {
+   "hi": "ești",
+   "en": "you are",
+   "c": "v"
+  },
+  {
+   "hi": "suntem",
+   "en": "we are",
+   "c": "v"
+  },
+  {
+   "hi": "ai",
+   "en": "you have",
+   "c": "v"
+  },
+  {
+   "hi": "are",
+   "en": "he, she has",
+   "c": "v"
+  },
+  {
+   "hi": "au",
+   "en": "they have",
+   "c": "v"
+  },
+  {
+   "hi": "stau",
+   "en": "I stay, they stay",
+   "c": "v"
+  },
+  {
+   "hi": "stai",
+   "en": "you stay",
+   "c": "v"
+  },
+  {
+   "hi": "stă",
+   "en": "he, she stays",
+   "c": "v"
+  },
+  {
+   "hi": "merg",
+   "en": "I go, they go",
+   "c": "v"
+  },
+  {
+   "hi": "mergi",
+   "en": "you go",
+   "c": "v"
+  },
+  {
+   "hi": "merge",
+   "en": "he, she goes",
+   "c": "v"
+  },
+  {
+   "hi": "mergem",
+   "en": "we go",
+   "c": "v"
+  },
+  {
+   "hi": "mergeți",
+   "en": "you go",
+   "c": "v"
+  },
+  {
+   "hi": "iau",
+   "en": "I take, they take",
+   "c": "v"
+  },
+  {
+   "hi": "iei",
+   "en": "you take",
+   "c": "v"
+  },
+  {
+   "hi": "ia",
+   "en": "he, she takes",
+   "c": "v"
+  },
+  {
+   "hi": "luăm",
+   "en": "we take",
+   "c": "v"
+  },
+  {
+   "hi": "luați",
+   "en": "you take",
+   "c": "v"
+  },
+  {
+   "hi": "n-am",
+   "en": "I do not have",
+   "c": "v"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "way",
+   "title": "Directions",
+   "desc": "Left, right, straight on, and where things are",
+   "skill": "way",
+   "items": [
+    {
+     "id": "w:0",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Mergeți drept înainte.",
+     "audio": true,
+     "a": "You go straight ahead.",
+     "wrong": [
+      [
+       "You turn left.",
+       "«la stânga» is turn left, and it is not here."
+      ],
+      [
+       "You turn right.",
+       "«la dreapta» is turn right, and it is not here."
+      ],
+      [
+       "You go up to the crossroads.",
+       "«până la intersecție» is go up to the crossroads, and it is not here."
+      ],
+      [
+       "You go up the street.",
+       "«pe stradă» is go up the street, and it is not here."
+      ],
+      [
+       "You are going on foot.",
+       "«pe jos» is on foot, and it is not here."
+      ]
+     ],
+     "why": "«mergeți» is you go and «drept înainte» is straight ahead."
+    },
+    {
+     "id": "w:1",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Mergeți la dreapta.",
+     "audio": true,
+     "a": "You turn right.",
+     "wrong": [
+      [
+       "You turn left.",
+       "«dreapta» is right, and left is «stânga»."
+      ],
+      [
+       "You go straight ahead.",
+       "«drept înainte» is straight ahead, and it is not here."
+      ],
+      [
+       "You go up to the traffic lights.",
+       "«până la semafor» is go up to the traffic lights, and it is not here."
+      ],
+      [
+       "You go up the boulevard.",
+       "«pe bulevard» is go up the boulevard, and it is not here."
+      ],
+      [
+       "You go right up the street.",
+       "«pe stradă» is go up the street, and it is not here."
+      ]
+     ],
+     "why": "«la dreapta» is turn right. The book gives «mergeți la dreapta» as the whole instruction."
+    },
+    {
+     "id": "w:2",
+     "t": "mc",
+     "q": "Someone asks you the way and you want to say “Turn left.” What do you say?",
+     "a": "Mergeți la stânga.",
+     "wrong": [
+      [
+       "Mergeți la dreapta.",
+       "«mergeți la dreapta» means you turn right."
+      ],
+      [
+       "Mergeți drept înainte.",
+       "«mergeți drept înainte» means you go straight ahead."
+      ],
+      [
+       "Mergeți până la semafor.",
+       "«mergeți până la semafor» means you go up to the traffic lights."
+      ],
+      [
+       "Mergeți pe stradă.",
+       "«mergeți pe stradă» means you go up the street."
+      ],
+      [
+       "Mergeți pe jos.",
+       "«mergeți pe jos» means you go on foot."
+      ]
+     ],
+     "why": "«la stânga» is turn left, and «la dreapta» is turn right.",
+     "tl": true
+    },
+    {
+     "id": "w:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “You go straight ahead.”",
+     "hi": "Mergeți ___ înainte.",
+     "say": "Mergeți drept înainte.",
+     "en": "{You go}[0] straight[1] ahead[2].",
+     "a": "drept",
+     "wrong": [
+      [
+       "la",
+       "«la» means to, at."
+      ],
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ],
+      [
+       "spre",
+       "«spre» means towards."
+      ],
+      [
+       "până",
+       "«până» means as far as."
+      ]
+     ],
+     "why": "«drept înainte» is straight ahead."
+    },
+    {
+     "id": "w:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Go as far as the traffic lights, then turn right.”",
+     "hi": "Mergeți ___ la semafor, apoi la dreapta.",
+     "say": "Mergeți până la semafor, apoi la dreapta.",
+     "en": "{Go as far as}[0+1+2] {the traffic lights}[3], then[4] {turn right}[5+6].",
+     "a": "până",
+     "wrong": [
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "spre",
+       "«spre» means towards."
+      ],
+      [
+       "între",
+       "«între» means between."
+      ],
+      [
+       "lângă",
+       "«lângă» means next to."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ]
+     ],
+     "why": "«până la semafor» is as far as the traffic lights. «apoi la dreapta» is then turn right."
+    },
+    {
+     "id": "w:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Go up the street as far as the traffic lights.”",
+     "hi": "Mergeți ___ stradă până la semafor.",
+     "say": "Mergeți pe stradă până la semafor.",
+     "en": "{Go up}[0+1] {the street}[2] {as far as the traffic lights}[3+4+5].",
+     "a": "pe",
+     "wrong": [
+      [
+       "între",
+       "«între» means between."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ],
+      [
+       "de",
+       "«de» means of."
+      ],
+      [
+       "până",
+       "«până» means as far as."
+      ]
+     ],
+     "why": "«pe stradă» is up the street. The book also says «pe bulevard», up the boulevard.",
+     "few": true
+    },
+    {
+     "id": "w:6",
+     "t": "mc",
+     "q": "Which word means “next to”?",
+     "a": "lângă",
+     "wrong": [
+      [
+       "între",
+       "«între» means between."
+      ],
+      [
+       "spre",
+       "«spre» means towards."
+      ],
+      [
+       "până",
+       "«până» means as far as."
+      ],
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ]
+     ],
+     "why": "«lângă» is next to, as in «lângă farmacie».",
+     "tl": true
+    },
+    {
+     "id": "w:7",
+     "t": "mc",
+     "q": "Which word means “between”?",
+     "a": "între",
+     "wrong": [
+      [
+       "lângă",
+       "«lângă» means next to."
+      ],
+      [
+       "spre",
+       "«spre» means towards."
+      ],
+      [
+       "până",
+       "«până» means as far as."
+      ],
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ]
+     ],
+     "why": "«între» is between. The book writes «între hotel și restaurant».",
+     "tl": true
+    },
+    {
+     "id": "w:8",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How do I get to the station, please?”",
+     "hi": "Cum merg ___ gară, vă rog?",
+     "say": "Cum merg spre gară, vă rog?",
+     "en": "{How do I get}[0+1] to[2] the station[3], please[4+5]?",
+     "a": "spre",
+     "wrong": [
+      [
+       "între",
+       "«între» means between."
+      ],
+      [
+       "până",
+       "«până» means as far as."
+      ],
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "de",
+       "«de» means of."
+      ],
+      [
+       "cu",
+       "«cu» means with."
+      ]
+     ],
+     "why": "«spre gară» is towards the station. The book's question is «cum merg spre gară, vă rog?»."
+    },
+    {
+     "id": "w:9",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Spre centru, vă rog?",
+     "audio": true,
+     "a": "To the centre of town, please?",
+     "wrong": [
+      [
+       "Where is the centre of town, please?",
+       "«unde este» is where is, and it is not here."
+      ],
+      [
+       "Do you go to the centre of town?",
+       "«mergeți» is you go, and it is not here."
+      ],
+      [
+       "How much is it to the centre of town?",
+       "«cât costă» is how much, and it is not here."
+      ],
+      [
+       "I am going to the centre of town.",
+       "«merg» is I go, and it is not here."
+      ],
+      [
+       "To the station, please?",
+       "«gară» is station, and it is not here."
+      ]
+     ],
+     "why": "«spre centru» is to the centre of town. It is the simplest way to ask on foot, with «vă rog»."
+    },
+    {
+     "id": "w:10",
+     "t": "mc",
+     "q": "Which means “at a crossroads”?",
+     "a": "la o intersecție",
+     "wrong": [
+      [
+       "la intersecție",
+       "«la intersecție» means at the crossroads, with no «o»."
+      ],
+      [
+       "pe o intersecție",
+       "«pe o intersecție» means on a crossroads."
+      ],
+      [
+       "spre o intersecție",
+       "«spre o intersecție» means towards a crossroads."
+      ],
+      [
+       "până la o intersecție",
+       "«până la o intersecție» means as far as a crossroads."
+      ],
+      [
+       "între o intersecție",
+       "«între o intersecție» means between a crossroads, which needs two things to be between."
+      ]
+     ],
+     "why": "The book gives «la intersecție» for at the crossroads and «la o intersecție» for at a crossroads.",
+     "tl": true
+    }
+   ]
+  },
+  {
+   "id": "go",
+   "title": "Getting around",
+   "desc": "By bus, by car, on foot, and tickets",
+   "skill": "go",
+   "items": [
+    {
+     "id": "g:0",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Merg cu autobuzul.",
+     "audio": true,
+     "a": "I am going by bus.",
+     "wrong": [
+      [
+       "I am going by car.",
+       "«cu mașina» is by car, and it is not here."
+      ],
+      [
+       "I am going by underground.",
+       "«cu metroul» is by underground, and it is not here."
+      ],
+      [
+       "I am going on foot.",
+       "«pe jos» is on foot, and it is not here."
+      ],
+      [
+       "You are going by bus.",
+       "«merg» is I go, and «mergeți» is you go."
+      ],
+      [
+       "We are going by bus.",
+       "«merg» is I go, and «mergem» is we go."
+      ]
+     ],
+     "why": "«merg» is I go and «cu autobuzul» is by bus."
+    },
+    {
+     "id": "g:1",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Mergeți pe jos?",
+     "audio": true,
+     "a": "Are you on foot?",
+     "wrong": [
+      [
+       "Are you going by bus?",
+       "«cu autobuzul» is by bus, and it is not here."
+      ],
+      [
+       "Are you going by car?",
+       "«cu mașina» is by car, and it is not here."
+      ],
+      [
+       "Are you going by underground?",
+       "«cu metroul» is by underground, and it is not here."
+      ],
+      [
+       "Where are you going?",
+       "«unde» is where, and it is not here."
+      ],
+      [
+       "Do you have a car?",
+       "«aveți» is you have, and it is not here."
+      ]
+     ],
+     "why": "«pe jos» is on foot."
+    },
+    {
+     "id": "g:2",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Cu ce mergeți?",
+     "audio": true,
+     "a": "How are you getting there?",
+     "wrong": [
+      [
+       "Are you on foot?",
+       "«pe jos» is on foot, and it is not here."
+      ],
+      [
+       "How long will it take you?",
+       "«cât timp» is how long, and it is not here."
+      ],
+      [
+       "What do you want?",
+       "«ce doriți» is what would you like."
+      ],
+      [
+       "Who is going with you?",
+       "«cu» is with, but «ce» is what, not who."
+      ],
+      [
+       "How much does it cost?",
+       "«cât costă» is how much does it cost."
+      ]
+     ],
+     "why": "«cu ce» is by what, so «cu ce mergeți» asks how you are going. The answer is «cu autobuzul», «cu mașina» or «pe jos»."
+    },
+    {
+     "id": "g:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I go by car.”",
+     "hi": "Merg ___ mașina.",
+     "say": "Merg cu mașina.",
+     "en": "{I go}[0] {by car}[1+2].",
+     "a": "cu",
+     "wrong": [
+      [
+       "pe",
+       "«pe» means on."
+      ],
+      [
+       "de",
+       "«de» means of."
+      ],
+      [
+       "între",
+       "«între» means between."
+      ],
+      [
+       "până",
+       "«până» means as far as."
+      ]
+     ],
+     "why": "«cu mașina» is by car.",
+     "few": true
+    },
+    {
+     "id": "g:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I go on foot.”",
+     "hi": "Merg ___ jos.",
+     "say": "Merg pe jos.",
+     "en": "{I go}[0] {on foot}[1+2].",
+     "a": "pe",
+     "wrong": [
+      [
+       "cu",
+       "«cu» means with."
+      ],
+      [
+       "la",
+       "«la» means to, at."
+      ],
+      [
+       "de",
+       "«de» means of."
+      ],
+      [
+       "între",
+       "«între» means between."
+      ],
+      [
+       "până",
+       "«până» means as far as."
+      ]
+     ],
+     "why": "«pe jos» is on foot."
+    },
+    {
+     "id": "g:5",
+     "t": "mc",
+     "q": "You are going by underground. What do you say?",
+     "a": "Merg cu metroul.",
+     "wrong": [
+      [
+       "Merg cu autobuzul.",
+       "«merg cu autobuzul» means I go by bus."
+      ],
+      [
+       "Merg cu mașina.",
+       "«merg cu mașina» means I go by car."
+      ],
+      [
+       "Merg pe jos.",
+       "«merg pe jos» means I go on foot."
+      ],
+      [
+       "Mergeți cu metroul.",
+       "«mergeți cu metroul» means you go by underground."
+      ],
+      [
+       "Mergem cu metroul.",
+       "«mergem cu metroul» means we go by underground."
+      ]
+     ],
+     "why": "«cu metroul» is by underground, and «merg» is I go.",
+     "tl": true
+    },
+    {
+     "id": "g:6",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Iau un autobuz.",
+     "audio": true,
+     "a": "I am taking a bus.",
+     "wrong": [
+      [
+       "I am taking a ticket.",
+       "«un tichet» is a ticket, and «un autobuz» is a bus."
+      ],
+      [
+       "You are taking a bus.",
+       "«iau» is I take, and «luați» is you take."
+      ],
+      [
+       "We are taking a bus.",
+       "«iau» is I take, and «luăm» is we take."
+      ],
+      [
+       "I am waiting for a bus.",
+       "«stau» is I stay, and it is not here."
+      ],
+      [
+       "I have a bus.",
+       "«am» is I have, and «iau» is I take."
+      ]
+     ],
+     "why": "«iau» is I take and «un autobuz» is a bus."
+    },
+    {
+     "id": "g:7",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Stați la coadă la tichete.",
+     "audio": true,
+     "a": "You queue up for tickets.",
+     "wrong": [
+      [
+       "You wait at the stop.",
+       "«în stație» is at the stop, and it is not here."
+      ],
+      [
+       "You need a ticket.",
+       "«aveți nevoie» is you need, and it is not here."
+      ],
+      [
+       "You get tickets from the kiosk.",
+       "«de la chioșc» is from the kiosk, and it is not here."
+      ],
+      [
+       "We queue up for tickets.",
+       "«stați» is you stay, and «stăm» is we stay."
+      ],
+      [
+       "You have tickets.",
+       "«aveți» is you have, and it is not here."
+      ]
+     ],
+     "why": "«stați la coadă» is you queue up, and «la tichete» says for what."
+    },
+    {
+     "id": "g:8",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Aveți nevoie de un tichet.",
+     "audio": true,
+     "a": "You need a ticket.",
+     "wrong": [
+      [
+       "You have a ticket.",
+       "«aveți» is you have, but with «nevoie de» it is you need."
+      ],
+      [
+       "I need a ticket.",
+       "«aveți» is you have, and «am» is I have."
+      ],
+      [
+       "You want a ticket.",
+       "«vreau» is I want, and «nevoie de» is need."
+      ],
+      [
+       "You need a book of tickets.",
+       "«un carnet de tichete» is a book of tickets, and this has «un tichet»."
+      ],
+      [
+       "You are taking a ticket.",
+       "«luați» is you take, and it is not here."
+      ]
+     ],
+     "why": "«aveți nevoie de» is you need. The book gives it for “You need a ticket”."
+    },
+    {
+     "id": "g:9",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Luați tichete de la chioșc.",
+     "audio": true,
+     "a": "You get tickets from the kiosk.",
+     "wrong": [
+      [
+       "You get tickets at the station.",
+       "«gară» is station, and «chioșc» is kiosk."
+      ],
+      [
+       "You queue at the kiosk.",
+       "«stați la coadă» is you queue, and it is not here."
+      ],
+      [
+       "You need tickets from the kiosk.",
+       "«aveți nevoie» is you need, and «luați» is you take."
+      ],
+      [
+       "I take tickets from the kiosk.",
+       "«luați» is you take, and «iau» is I take."
+      ],
+      [
+       "You get a bus at the kiosk.",
+       "«autobuz» is bus, and this has «tichete»."
+      ]
+     ],
+     "why": "«luați» is you take, «tichete» is tickets and «de la chioșc» is from the kiosk."
+    },
+    {
+     "id": "g:10",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "De unde iau un tichet?",
+     "audio": true,
+     "a": "Where do I get a ticket from?",
+     "wrong": [
+      [
+       "How much is a ticket?",
+       "«cât costă» is how much, and it is not here."
+      ],
+      [
+       "Where do you get a ticket from?",
+       "«iau» is I take, and «luați» is you take."
+      ],
+      [
+       "Do I need a ticket?",
+       "«aveți nevoie» is you need, and it is not here."
+      ],
+      [
+       "Where is the ticket?",
+       "«unde este» is where is, and «de unde» is from where."
+      ],
+      [
+       "Where do I get a bus from?",
+       "«un autobuz» is a bus, and this has «un tichet»."
+      ]
+     ],
+     "why": "«de unde» is from where, «iau» is I take and «un tichet» is a ticket."
+    },
+    {
+     "id": "g:11",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "În cât timp sunt la gară?",
+     "audio": true,
+     "a": "How long will it take me to get to the station?",
+     "wrong": [
+      [
+       "How long are you staying at the station?",
+       "«stați» is you stay, and it is not here."
+      ],
+      [
+       "How much is it to the station?",
+       "«cât costă» is how much, and it is not here."
+      ],
+      [
+       "How do I get to the station?",
+       "«cum merg» is how do I go, and it is not here."
+      ],
+      [
+       "Where is the station?",
+       "«unde este» is where is, and it is not here."
+      ],
+      [
+       "How long will it take you to get to the station?",
+       "«sunt» is I am, and «sunteți» is you are."
+      ]
+     ],
+     "why": "«în cât timp» is in how long, so «în cât timp sunt la gară» asks how long it will take to be at the station."
+    },
+    {
+     "id": "g:12",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "Cam în douăzeci de minute.",
+     "audio": true,
+     "a": "In about twenty minutes.",
+     "wrong": [
+      [
+       "In exactly twenty minutes.",
+       "«cam» is about."
+      ],
+      [
+       "In about two minutes.",
+       "«douăzeci» is twenty, and two is «două»."
+      ],
+      [
+       "In about twelve minutes.",
+       "«douăsprezece» is twelve, and «douăzeci» is twenty."
+      ],
+      [
+       "In about ten minutes.",
+       "«zece» is ten, and «douăzeci» is twenty."
+      ],
+      [
+       "In about twenty lei.",
+       "«lei» is the money, and «minute» is minutes."
+      ]
+     ],
+     "why": "«cam» is about, «douăzeci de» is twenty and «minute» is minutes. The book uses «de» after twenty."
+    }
+   ]
+  },
+  {
+   "id": "pron",
+   "title": "I, you, he, she, we, they",
+   "desc": "The subject words and when to use tu and dumneavoastră",
+   "skill": "pron",
+   "items": [
+    {
+     "id": "pn:0",
+     "t": "mc",
+     "q": "Which word means “we”?",
+     "a": "noi",
+     "wrong": [
+      [
+       "voi",
+       "«voi» means you, more than one."
+      ],
+      [
+       "eu",
+       "«eu» means I."
+      ],
+      [
+       "ei",
+       "«ei» means they, men."
+      ],
+      [
+       "ele",
+       "«ele» means they, women."
+      ],
+      [
+       "tu",
+       "«tu» means you, one person."
+      ]
+     ],
+     "why": "«noi» is we, as in «noi avem» we have.",
+     "tl": true
+    },
+    {
+     "id": "pn:1",
+     "t": "mc",
+     "q": "Ana is a woman. Which word does the book use in place of «Ana»?",
+     "a": "ea",
+     "wrong": [
+      [
+       "el",
+       "«el» means he."
+      ],
+      [
+       "ei",
+       "«ei» means they, men."
+      ],
+      [
+       "ele",
+       "«ele» means they, women."
+      ],
+      [
+       "eu",
+       "«eu» means I."
+      ],
+      [
+       "noi",
+       "«noi» means we."
+      ]
+     ],
+     "why": "«ea» is she. The book gives «Ana are» and «ea are» as the same thing.",
+     "tl": true
+    },
+    {
+     "id": "pn:2",
+     "t": "mc",
+     "q": "George is a man. Which word does the book use in place of «George»?",
+     "a": "el",
+     "wrong": [
+      [
+       "ea",
+       "«ea» means she."
+      ],
+      [
+       "ei",
+       "«ei» means they, men."
+      ],
+      [
+       "ele",
+       "«ele» means they, women."
+      ],
+      [
+       "tu",
+       "«tu» means you."
+      ],
+      [
+       "noi",
+       "«noi» means we."
+      ]
+     ],
+     "why": "«el» is he. The book gives «George are» and «el are» as the same thing.",
+     "tl": true
+    },
+    {
+     "id": "pn:3",
+     "t": "mc",
+     "q": "Which word replaces «George și Ana», a man and a woman together?",
+     "a": "ei",
+     "wrong": [
+      [
+       "ele",
+       "«ele» means they, women only."
+      ],
+      [
+       "el",
+       "«el» means he."
+      ],
+      [
+       "ea",
+       "«ea» means she."
+      ],
+      [
+       "voi",
+       "«voi» means you, more than one."
+      ],
+      [
+       "noi",
+       "«noi» means we."
+      ]
+     ],
+     "why": "The book uses «ei» for two or more masculine nouns, and for a mixed group as long as there is one masculine noun.",
+     "tl": true
+    },
+    {
+     "id": "pn:4",
+     "t": "mc",
+     "q": "Which word replaces two women, «două fete»?",
+     "a": "ele",
+     "wrong": [
+      [
+       "ei",
+       "«ei» means they, men, or men and women."
+      ],
+      [
+       "ea",
+       "«ea» means she."
+      ],
+      [
+       "el",
+       "«el» means he."
+      ],
+      [
+       "voi",
+       "«voi» means you, more than one."
+      ],
+      [
+       "noi",
+       "«noi» means we."
+      ]
+     ],
+     "why": "The book uses «ele» for two or more feminine nouns only.",
+     "tl": true
+    },
+    {
+     "id": "pn:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “It has ten tickets.”",
+     "hi": "___ are zece bilete.",
+     "say": "El are zece bilete.",
+     "en": "{It has}[0+1] ten[2] tickets[3].",
+     "a": "El",
+     "wrong": [
+      [
+       "Ea",
+       "«ea» means she."
+      ],
+      [
+       "Ei",
+       "«ei» means they, men."
+      ],
+      [
+       "Ele",
+       "«ele» means they, women."
+      ],
+      [
+       "Noi",
+       "«noi» means we."
+      ],
+      [
+       "Eu",
+       "«eu» means I."
+      ]
+     ],
+     "why": "The book writes «un carnet are zece bilete» and «el are zece bilete», using «el» for a book of tickets."
+    },
+    {
+     "id": "pn:6",
+     "t": "mc",
+     "q": "You are talking to a close friend. Which word does the book give for “you”?",
+     "a": "tu",
+     "wrong": [
+      [
+       "dumneavoastră",
+       "«dumneavoastră» means you, polite."
+      ],
+      [
+       "dumneata",
+       "«dumneata» means you, a colleague."
+      ],
+      [
+       "voi",
+       "«voi» means you, more than one."
+      ],
+      [
+       "ei",
+       "«ei» means they."
+      ],
+      [
+       "noi",
+       "«noi» means we."
+      ]
+     ],
+     "why": "The book says «tu» is for a member of your family, a close friend or someone younger than you.",
+     "tl": true
+    },
+    {
+     "id": "pn:7",
+     "t": "mc",
+     "q": "You are talking to two close friends. Which word does the book give for “you”?",
+     "a": "voi",
+     "wrong": [
+      [
+       "tu",
+       "«tu» means you, one person."
+      ],
+      [
+       "dumneata",
+       "«dumneata» means you, a colleague."
+      ],
+      [
+       "dumneavoastră",
+       "«dumneavoastră» means you, polite."
+      ],
+      [
+       "ei",
+       "«ei» means they."
+      ],
+      [
+       "ele",
+       "«ele» means they, women."
+      ]
+     ],
+     "why": "The book says «voi» is for two or more people you are on familiar terms with.",
+     "tl": true
+    },
+    {
+     "id": "pn:8",
+     "t": "mc",
+     "q": "You are talking to a stranger who is older than you. Which word does the book recommend?",
+     "a": "dumneavoastră",
+     "wrong": [
+      [
+       "tu",
+       "«tu» means you, familiar."
+      ],
+      [
+       "dumneata",
+       "«dumneata» means you, a colleague."
+      ],
+      [
+       "voi",
+       "«voi» means you, familiar, more than one."
+      ],
+      [
+       "el",
+       "«el» means he."
+      ],
+      [
+       "ea",
+       "«ea» means she."
+      ]
+     ],
+     "why": "The book says «dumneavoastră» is for a stranger or someone older or senior, and that you choose it if in doubt.",
+     "tl": true
+    },
+    {
+     "id": "pn:9",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Are you a student?”",
+     "hi": "Dumneavoastră ___ studentă?",
+     "say": "Dumneavoastră sunteți studentă?",
+     "en": "{Are you}[0+1] a student[2]?",
+     "a": "sunteți",
+     "wrong": [
+      [
+       "ești",
+       "«ești» means you are, with «tu»."
+      ],
+      [
+       "este",
+       "«este» means he, she is."
+      ],
+      [
+       "sunt",
+       "«sunt» means I am."
+      ],
+      [
+       "suntem",
+       "«suntem» means we are."
+      ],
+      [
+       "e",
+       "«e» means is, in colloquial speech."
+      ]
+     ],
+     "why": "The book says «dumneavoastră» and «voi» go with the plural form, so «dumneavoastră sunteți»."
+    },
+    {
+     "id": "pn:10",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “You are an engineer.”",
+     "hi": "Dumneata ___ inginer.",
+     "say": "Dumneata ești inginer.",
+     "en": "{You are}[0+1] an engineer[2].",
+     "a": "ești",
+     "wrong": [
+      [
+       "sunteți",
+       "«sunteți» means you are, with «dumneavoastră»."
+      ],
+      [
+       "sunt",
+       "«sunt» means I am."
+      ],
+      [
+       "este",
+       "«este» means he, she is."
+      ],
+      [
+       "suntem",
+       "«suntem» means we are."
+      ],
+      [
+       "e",
+       "«e» means is, in colloquial speech."
+      ]
+     ],
+     "why": "The book says «tu» and «dumneata» go with the singular form «ești»."
+    },
+    {
+     "id": "pn:11",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “You are Romanians.”",
+     "hi": "Voi ___ români.",
+     "say": "Voi sunteți români.",
+     "en": "{You}[0] are[1] Romanians[2].",
+     "a": "sunteți",
+     "wrong": [
+      [
+       "ești",
+       "«ești» means you are, with «tu»."
+      ],
+      [
+       "sunt",
+       "«sunt» means I am."
+      ],
+      [
+       "este",
+       "«este» means he, she is."
+      ],
+      [
+       "suntem",
+       "«suntem» means we are."
+      ],
+      [
+       "e",
+       "«e» means is, in colloquial speech."
+      ]
+     ],
+     "why": "«voi» is you, more than one, and the book gives it the plural form «sunteți»."
+    },
+    {
+     "id": "pn:12",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “They are Englishmen.”",
+     "hi": "Ei ___ englezi.",
+     "say": "Ei sunt englezi.",
+     "en": "{They}[0] are[1] Englishmen[2].",
+     "a": "sunt",
+     "wrong": [
+      [
+       "suntem",
+       "«suntem» means we are."
+      ],
+      [
+       "sunteți",
+       "«sunteți» means you are."
+      ],
+      [
+       "ești",
+       "«ești» means you are, with «tu»."
+      ],
+      [
+       "este",
+       "«este» means he, she is."
+      ],
+      [
+       "e",
+       "«e» means is, in colloquial speech."
+      ]
+     ],
+     "why": "The book gives «sunt» for both I am and they are."
+    }
+   ]
+  },
+  {
+   "id": "verbs",
+   "title": "Verbs in the present",
+   "desc": "A fi, a avea, a sta, a merge and a lua",
+   "skill": "verbs",
+   "items": [
+    {
+     "id": "v:0",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “We have two tickets.”",
+     "hi": "Noi ___ două tichete.",
+     "say": "Noi avem două tichete.",
+     "en": "{We have}[0+1] two[2] tickets[3].",
+     "a": "avem",
+     "wrong": [
+      [
+       "am",
+       "«am» means I have."
+      ],
+      [
+       "ai",
+       "«ai» means you have, with «tu»."
+      ],
+      [
+       "aveți",
+       "«aveți» means you have, more than one."
+      ],
+      [
+       "are",
+       "«are» means he, she has."
+      ],
+      [
+       "au",
+       "«au» means they have."
+      ]
+     ],
+     "why": "«noi avem» is we have."
+    },
+    {
+     "id": "v:1",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “You need a ticket.”",
+     "hi": "Tu ___ nevoie de un tichet.",
+     "say": "Tu ai nevoie de un tichet.",
+     "en": "{You need}[0+1+2+3] {a ticket}[4+5].",
+     "a": "ai",
+     "wrong": [
+      [
+       "am",
+       "«am» means I have."
+      ],
+      [
+       "avem",
+       "«avem» means we have."
+      ],
+      [
+       "aveți",
+       "«aveți» means you have, more than one."
+      ],
+      [
+       "are",
+       "«are» means he, she has."
+      ],
+      [
+       "au",
+       "«au» means they have."
+      ]
+     ],
+     "why": "«tu ai» is you have, so «ai nevoie de» is you need."
+    },
+    {
+     "id": "v:2",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Ana has three children.”",
+     "hi": "Ana ___ trei copii.",
+     "say": "Ana are trei copii.",
+     "en": "Ana[0] {has}[1] three[2] children[3].",
+     "a": "are",
+     "wrong": [
+      [
+       "am",
+       "«am» means I have."
+      ],
+      [
+       "ai",
+       "«ai» means you have."
+      ],
+      [
+       "avem",
+       "«avem» means we have."
+      ],
+      [
+       "aveți",
+       "«aveți» means you have, more than one."
+      ],
+      [
+       "au",
+       "«au» means they have."
+      ]
+     ],
+     "why": "«ea are» is she has, so «Ana are» is Ana has."
+    },
+    {
+     "id": "v:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “They have two boys.”",
+     "hi": "Ei ___ doi băieți.",
+     "say": "Ei au doi băieți.",
+     "en": "{They have}[0+1] two[2] boys[3].",
+     "a": "au",
+     "wrong": [
+      [
+       "am",
+       "«am» means I have."
+      ],
+      [
+       "ai",
+       "«ai» means you have."
+      ],
+      [
+       "avem",
+       "«avem» means we have."
+      ],
+      [
+       "aveți",
+       "«aveți» means you have, more than one."
+      ],
+      [
+       "are",
+       "«are» means he, she has."
+      ]
+     ],
+     "why": "«ei au» is they have."
+    },
+    {
+     "id": "v:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I am staying in a hotel.”",
+     "hi": "Eu ___ la hotel.",
+     "say": "Eu stau la hotel.",
+     "en": "{I am staying}[0+1] {in a hotel}[2+3].",
+     "a": "stau",
+     "wrong": [
+      [
+       "stai",
+       "«stai» means you stay."
+      ],
+      [
+       "stă",
+       "«stă» means he, she stays."
+      ],
+      [
+       "stăm",
+       "«stăm» means we stay."
+      ],
+      [
+       "stați",
+       "«stați» means you stay, more than one."
+      ],
+      [
+       "stăi",
+       "«stăi» is not a Romanian word. The form for you is «stai»."
+      ]
+     ],
+     "why": "«eu stau» is I stay. The same form «stau» also means they stay."
+    },
+    {
+     "id": "v:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “How long is Victor staying in Romania?”",
+     "hi": "Cât timp ___ Victor în România?",
+     "say": "Cât timp stă Victor în România?",
+     "en": "{How long}[0+1] {is Victor staying}[2+3] in[4] Romania[5]?",
+     "a": "stă",
+     "wrong": [
+      [
+       "stau",
+       "«stau» means I stay, or they stay."
+      ],
+      [
+       "stai",
+       "«stai» means you stay."
+      ],
+      [
+       "stăm",
+       "«stăm» means we stay."
+      ],
+      [
+       "stați",
+       "«stați» means you stay, more than one."
+      ],
+      [
+       "stăi",
+       "«stăi» is not a Romanian word. The form for you is «stai»."
+      ]
+     ],
+     "why": "«el stă» is he stays, so «Victor stă» is Victor stays."
+    },
+    {
+     "id": "v:6",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “We are staying in a hotel.”",
+     "hi": "Noi ___ la hotel.",
+     "say": "Noi stăm la hotel.",
+     "en": "{We are staying}[0+1] {in a hotel}[2+3].",
+     "a": "stăm",
+     "wrong": [
+      [
+       "stau",
+       "«stau» means I stay, or they stay."
+      ],
+      [
+       "stai",
+       "«stai» means you stay."
+      ],
+      [
+       "stă",
+       "«stă» means he, she stays."
+      ],
+      [
+       "stați",
+       "«stați» means you stay, more than one."
+      ],
+      [
+       "stăi",
+       "«stăi» is not a Romanian word. The form for you is «stai»."
+      ]
+     ],
+     "why": "«noi stăm» is we stay."
+    },
+    {
+     "id": "v:7",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Are you going to the station?”",
+     "hi": "Tu ___ spre gară?",
+     "say": "Tu mergi spre gară?",
+     "en": "{Are you going}[0+1] {to the station}[2+3]?",
+     "a": "mergi",
+     "wrong": [
+      [
+       "merg",
+       "«merg» means I go, or they go."
+      ],
+      [
+       "merge",
+       "«merge» means he, she goes."
+      ],
+      [
+       "mergem",
+       "«mergem» means we go."
+      ],
+      [
+       "mergeți",
+       "«mergeți» means you go, more than one."
+      ],
+      [
+       "merje",
+       "«merje» is not a Romanian word. The form for you is «mergi»."
+      ]
+     ],
+     "why": "«tu mergi» is you go. The book says the endings in «-i» are for one person."
+    },
+    {
+     "id": "v:8",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “She goes on foot.”",
+     "hi": "Ea ___ pe jos.",
+     "say": "Ea merge pe jos.",
+     "en": "{She goes}[0+1] {on foot}[2+3].",
+     "a": "merge",
+     "wrong": [
+      [
+       "merg",
+       "«merg» means I go, or they go."
+      ],
+      [
+       "mergi",
+       "«mergi» means you go."
+      ],
+      [
+       "mergem",
+       "«mergem» means we go."
+      ],
+      [
+       "mergeți",
+       "«mergeți» means you go, more than one."
+      ],
+      [
+       "mergim",
+       "«mergim» is not a Romanian word. The form for we is «mergem»."
+      ]
+     ],
+     "why": "«ea merge» is she goes."
+    },
+    {
+     "id": "v:9",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “We go by bus.”",
+     "hi": "Noi ___ cu autobuzul.",
+     "say": "Noi mergem cu autobuzul.",
+     "en": "{We go}[0+1] {by bus}[2+3].",
+     "a": "mergem",
+     "wrong": [
+      [
+       "merg",
+       "«merg» means I go, or they go."
+      ],
+      [
+       "mergi",
+       "«mergi» means you go."
+      ],
+      [
+       "merge",
+       "«merge» means he, she goes."
+      ],
+      [
+       "mergeți",
+       "«mergeți» means you go, more than one."
+      ],
+      [
+       "mergim",
+       "«mergim» is not a Romanian word. The form for we is «mergem»."
+      ]
+     ],
+     "why": "«noi mergem» is we go."
+    },
+    {
+     "id": "v:10",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I take a bus.”",
+     "hi": "Eu ___ un autobuz.",
+     "say": "Eu iau un autobuz.",
+     "en": "{I take}[0+1] a[2] bus[3].",
+     "a": "iau",
+     "wrong": [
+      [
+       "iei",
+       "«iei» means you take."
+      ],
+      [
+       "ia",
+       "«ia» means he, she takes."
+      ],
+      [
+       "luăm",
+       "«luăm» means we take."
+      ],
+      [
+       "luați",
+       "«luați» means you take, more than one."
+      ],
+      [
+       "lau",
+       "«lau» is not a Romanian word. The form for I is «iau»."
+      ]
+     ],
+     "why": "«eu iau» is I take. The same form «iau» also means they take."
+    },
+    {
+     "id": "v:11",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Are you taking a ticket?”",
+     "hi": "Tu ___ un tichet?",
+     "say": "Tu iei un tichet?",
+     "en": "{Are you taking}[0+1] a[2] ticket[3]?",
+     "a": "iei",
+     "wrong": [
+      [
+       "iau",
+       "«iau» means I take, or they take."
+      ],
+      [
+       "ia",
+       "«ia» means he, she takes."
+      ],
+      [
+       "luăm",
+       "«luăm» means we take."
+      ],
+      [
+       "luați",
+       "«luați» means you take, more than one."
+      ],
+      [
+       "ieți",
+       "«ieți» is not a Romanian word. The form for you is «iei»."
+      ]
+     ],
+     "why": "«tu iei» is you take."
+    },
+    {
+     "id": "v:12",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “He takes a taxi.”",
+     "hi": "El ___ un taxi.",
+     "say": "El ia un taxi.",
+     "en": "{He takes}[0+1] a[2] taxi[3].",
+     "a": "ia",
+     "wrong": [
+      [
+       "iau",
+       "«iau» means I take, or they take."
+      ],
+      [
+       "iei",
+       "«iei» means you take."
+      ],
+      [
+       "luăm",
+       "«luăm» means we take."
+      ],
+      [
+       "luați",
+       "«luați» means you take, more than one."
+      ],
+      [
+       "iea",
+       "«iea» is not a Romanian word. The form for he is «ia»."
+      ]
+     ],
+     "why": "«el ia» is he takes."
+    },
+    {
+     "id": "v:13",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Are you taking the bus?”",
+     "hi": "Voi ___ autobuzul?",
+     "say": "Voi luați autobuzul?",
+     "en": "{Are you taking}[0+1] {the bus}[2]?",
+     "a": "luați",
+     "wrong": [
+      [
+       "luăm",
+       "«luăm» means we take."
+      ],
+      [
+       "iau",
+       "«iau» means I take, or they take."
+      ],
+      [
+       "iei",
+       "«iei» means you take, one person."
+      ],
+      [
+       "ia",
+       "«ia» means he, she takes."
+      ],
+      [
+       "luăți",
+       "«luăți» is not a Romanian word. The form for you is «luați»."
+      ]
+     ],
+     "why": "«voi luați» is you take, more than one."
+    },
+    {
+     "id": "v:14",
+     "t": "mc",
+     "q": "Which pair is the same in the book for “I” and “they”?",
+     "a": "«stau» is I stay and they stay",
+     "wrong": [
+      [
+       "«am» is I have and they have",
+       "«am» is I have, and «au» is they have."
+      ],
+      [
+       "«sunt» is I am and we are",
+       "«sunt» is I am and they are, and «suntem» is we are."
+      ],
+      [
+       "«iei» is I take and they take",
+       "«iei» is you take, and «iau» is I take and they take."
+      ],
+      [
+       "«mergem» is I go and they go",
+       "«mergem» is we go, and «merg» is I go and they go."
+      ],
+      [
+       "«ia» is I take and they take",
+       "«ia» is he, she takes."
+      ]
+     ],
+     "why": "The book gives the same form for I and they in «sunt», «stau», «merg» and «iau». Only the verb for “have” differs: «am» and «au».",
+     "tl": false
+    },
+    {
+     "id": "v:15",
+     "t": "mc",
+     "q": "How is «unde este» often said in colloquial speech, according to the book?",
+     "a": "unde e",
+     "wrong": [
+      [
+       "unde ești",
+       "«unde ești» means where are you."
+      ],
+      [
+       "unde ai",
+       "«unde ai» means where do you have."
+      ],
+      [
+       "unde ia",
+       "«unde ia» means where he takes."
+      ],
+      [
+       "unde au",
+       "«unde au» means where they have."
+      ],
+      [
+       "unde sunt",
+       "«unde sunt» means where are they."
+      ]
+     ],
+     "why": "The book says «este» has an optional short form «e» which is often used in colloquial speech.",
+     "tl": true
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "title": "Short form of nu",
+   "desc": "n-am, n-avem and the others",
+   "skill": "neg",
+   "items": [
+    {
+     "id": "n:0",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "N-am timp.",
+     "audio": true,
+     "a": "I do not have time.",
+     "wrong": [
+      [
+       "We do not have time.",
+       "«n-am» is I do not have, and «n-avem» is we do not have."
+      ],
+      [
+       "You do not have time.",
+       "«n-am» is I do not have, and «n-ai» is you do not have."
+      ],
+      [
+       "I have time.",
+       "«n-am» is the negative, and «am» is I have."
+      ],
+      [
+       "I do not know.",
+       "«știu» is I know, and it is not here."
+      ],
+      [
+       "He does not have time.",
+       "«n-am» is I do not have, and «n-are» is he does not have."
+      ]
+     ],
+     "why": "«n-am» is the short form of «nu am», I do not have."
+    },
+    {
+     "id": "n:1",
+     "t": "mc",
+     "tl": false,
+     "q": "What does this sentence mean?",
+     "hi": "N-aveți tichete.",
+     "audio": true,
+     "a": "You do not have tickets.",
+     "wrong": [
+      [
+       "You have tickets.",
+       "The short form of «nu» makes this negative."
+      ],
+      [
+       "We do not have tickets.",
+       "«n-aveți» is you do not have, and «n-avem» is we do not have."
+      ],
+      [
+       "They do not have tickets.",
+       "«n-aveți» is you do not have, and «n-au» is they do not have."
+      ],
+      [
+       "You need tickets.",
+       "«aveți nevoie» is you need, and this has «n-aveți»."
+      ],
+      [
+       "You are not taking tickets.",
+       "«luați» is you take, and «n-aveți» is you do not have."
+      ]
+     ],
+     "why": "«n-aveți» is the short form of «nu aveți», you do not have."
+    },
+    {
+     "id": "n:2",
+     "t": "mc",
+     "q": "How does the book write «nu are» when «nu» is shortened?",
+     "a": "n-are",
+     "wrong": [
+      [
+       "n-am",
+       "«n-am» means I do not have."
+      ],
+      [
+       "n-ai",
+       "«n-ai» means you do not have."
+      ],
+      [
+       "n-au",
+       "«n-au» means they do not have."
+      ],
+      [
+       "n-avem",
+       "«n-avem» means we do not have."
+      ],
+      [
+       "n-aveți",
+       "«n-aveți» means you do not have, more than one."
+      ]
+     ],
+     "why": "The book gives «n-are» for he, she does not have.",
+     "tl": true
+    },
+    {
+     "id": "n:3",
+     "t": "mc",
+     "q": "How does the book write «nu» when it is shortened before a form of the verb for “have”?",
+     "a": "With a hyphen, as in n-am",
+     "wrong": [
+      [
+       "Without a hyphen, as in nam",
+       "The book says it is followed in writing by a hyphen."
+      ],
+      [
+       "With a space, as in n am",
+       "The book writes it with a hyphen."
+      ],
+      [
+       "It is always «nu», never shortened",
+       "The book gives a short form, such as «n-am»."
+      ],
+      [
+       "With a hyphen before every verb",
+       "The book gives the short form only before forms of the verb for “have”."
+      ],
+      [
+       "With a hyphen after the verb, as in am-n",
+       "The hyphen joins the short form to the verb that follows it."
+      ]
+     ],
+     "why": "The book says «nu» may be reduced before the forms of the verb for “have”, and is then written with a hyphen: «n-am», «n-avem», «n-ai».",
+     "tl": false
+    },
+    {
+     "id": "n:4",
+     "t": "mc",
+     "q": "Which is the negative of «au», they have?",
+     "a": "n-au",
+     "wrong": [
+      [
+       "n-am",
+       "«n-am» means I do not have."
+      ],
+      [
+       "n-ai",
+       "«n-ai» means you do not have."
+      ],
+      [
+       "n-are",
+       "«n-are» means he, she does not have."
+      ],
+      [
+       "n-avem",
+       "«n-avem» means we do not have."
+      ],
+      [
+       "n-aveți",
+       "«n-aveți» means you do not have, more than one."
+      ]
+     ],
+     "why": "The book gives «n-au» for they do not have.",
+     "tl": true
+    }
+   ]
+  },
+  {
+   "id": "plural",
+   "title": "More plurals",
+   "desc": "Autobuze, hoteluri, stații, străzi, mașini",
+   "skill": "plural",
+   "items": [
+    {
+     "id": "pl:0",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are three buses.”",
+     "hi": "Aici sunt trei ___.",
+     "say": "Aici sunt trei autobuze.",
+     "en": "Here[0] are[1] three[2] buses[3].",
+     "a": "autobuze",
+     "wrong": [
+      [
+       "autobuz",
+       "«autobuz» means bus, one only."
+      ],
+      [
+       "autobuzele",
+       "«autobuzele» is a real form, meaning the buses, which the book does not teach yet. The sentence has «trei», three."
+      ],
+      [
+       "autobuzuri",
+       "«autobuzuri» is not a Romanian word. The plural of «autobuz» is «autobuze»."
+      ],
+      [
+       "autobuzi",
+       "«autobuzi» is not a Romanian word. The plural of «autobuz» is «autobuze»."
+      ]
+     ],
+     "why": "«autobuz» takes «-e» in the plural: «autobuze».",
+     "few": true
+    },
+    {
+     "id": "pl:1",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two hotels.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două hoteluri.",
+     "en": "Here[0] are[1] two[2] hotels[3].",
+     "a": "hoteluri",
+     "wrong": [
+      [
+       "hotel",
+       "«hotel» means hotel, one only."
+      ],
+      [
+       "hotelurile",
+       "«hotelurile» is a real form, meaning the hotels, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "hotele",
+       "«hotele» is not a Romanian word. The plural of «hotel» is «hoteluri»."
+      ],
+      [
+       "hoteli",
+       "«hoteli» is not a Romanian word. The plural of «hotel» is «hoteluri»."
+      ]
+     ],
+     "why": "«hotel» takes «-uri» in the plural: «hoteluri».",
+     "few": true
+    },
+    {
+     "id": "pl:2",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two stops.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două stații.",
+     "en": "Here[0] are[1] two[2] stops[3].",
+     "a": "stații",
+     "wrong": [
+      [
+       "stație",
+       "«stație» means stop, one only."
+      ],
+      [
+       "stațiile",
+       "«stațiile» is a real form, meaning the stops, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "stațiuri",
+       "«stațiuri» is not a Romanian word. The plural of «stație» is «stații»."
+      ],
+      [
+       "stațe",
+       "«stațe» is not a Romanian word. The plural of «stație» is «stații»."
+      ]
+     ],
+     "why": "A noun in «-ie» ends in «-ii» in the plural: «stație», «stații».",
+     "few": true
+    },
+    {
+     "id": "pl:3",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two streets.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două străzi.",
+     "en": "Here[0] are[1] two[2] streets[3].",
+     "a": "străzi",
+     "wrong": [
+      [
+       "stradă",
+       "«stradă» means street, one only."
+      ],
+      [
+       "străzile",
+       "«străzile» is a real form, meaning the streets, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "strade",
+       "«strade» is not a Romanian word. The plural of «stradă» is «străzi»."
+      ],
+      [
+       "stradi",
+       "«stradi» is not a Romanian word. The plural of «stradă» is «străzi»."
+      ]
+     ],
+     "why": "«stradă» becomes «străzi», with «-i», and a letter changes too.",
+     "few": true
+    },
+    {
+     "id": "pl:4",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two cars.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două mașini.",
+     "en": "Here[0] are[1] two[2] cars[3].",
+     "a": "mașini",
+     "wrong": [
+      [
+       "mașină",
+       "«mașină» means car, one only."
+      ],
+      [
+       "mașinile",
+       "«mașinile» is a real form, meaning the cars, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "mașinuri",
+       "«mașinuri» is not a Romanian word. The plural of «mașină» is «mașini»."
+      ],
+      [
+       "mașinăi",
+       "«mașinăi» is not a Romanian word. The plural of «mașină» is «mașini»."
+      ]
+     ],
+     "why": "«mașină» takes «-i» in the plural: «mașini».",
+     "few": true
+    },
+    {
+     "id": "pl:5",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “At the stop there are two queues.”",
+     "hi": "La stație sunt două ___.",
+     "say": "La stație sunt două cozi.",
+     "en": "{At the stop}[0+1] there are[2] two[3] queues[4].",
+     "a": "cozi",
+     "wrong": [
+      [
+       "coadă",
+       "«coadă» means queue, one only."
+      ],
+      [
+       "cozile",
+       "«cozile» is a real form, meaning the queues, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "coadi",
+       "«coadi» is not a Romanian word. The plural of «coadă» is «cozi»."
+      ],
+      [
+       "coaduri",
+       "«coaduri» is not a Romanian word. The plural of «coadă» is «cozi»."
+      ],
+      [
+       "coazi",
+       "«coazi» is not a Romanian word. The plural of «coadă» is «cozi»."
+      ]
+     ],
+     "why": "«coadă» becomes «cozi», and the vowels change too."
+    },
+    {
+     "id": "pl:6",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are two kiosks.”",
+     "hi": "Aici sunt două ___.",
+     "say": "Aici sunt două chioșcuri.",
+     "en": "Here[0] are[1] two[2] kiosks[3].",
+     "a": "chioșcuri",
+     "wrong": [
+      [
+       "chioșc",
+       "«chioșc» means kiosk, one only."
+      ],
+      [
+       "chioșcurile",
+       "«chioșcurile» is a real form, meaning the kiosks, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "chioșci",
+       "«chioșci» is not a Romanian word. The plural of «chioșc» is «chioșcuri»."
+      ],
+      [
+       "chioșce",
+       "«chioșce» is not a Romanian word. The plural of «chioșc» is «chioșcuri»."
+      ]
+     ],
+     "why": "«chioșc» takes «-uri» in the plural: «chioșcuri».",
+     "few": true
+    },
+    {
+     "id": "pl:7",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “I want two bus tickets.”",
+     "hi": "Vreau două ___ de autobuz.",
+     "say": "Vreau două tichete de autobuz.",
+     "en": "{I want}[0] two[1] {bus tickets}[2+3+4].",
+     "a": "tichete",
+     "wrong": [
+      [
+       "tichet",
+       "«tichet» means ticket, one only."
+      ],
+      [
+       "tichetele",
+       "«tichetele» is a real form, meaning the tickets, which the book does not teach yet. The sentence has «două», two."
+      ],
+      [
+       "ticheturi",
+       "«ticheturi» is not a Romanian word. The plural of «tichet» is «tichete»."
+      ],
+      [
+       "tichetă",
+       "«tichetă» is not a Romanian word. The word for a ticket is «tichet»."
+      ]
+     ],
+     "why": "«tichet» takes «-e» in the plural: «tichete».",
+     "few": true
+    },
+    {
+     "id": "pl:8",
+     "t": "mc",
+     "tl": true,
+     "q": "Fill the gap: “Here are three towns.”",
+     "hi": "Aici sunt trei ___.",
+     "say": "Aici sunt trei orașe.",
+     "en": "Here[0] are[1] three[2] towns[3].",
+     "a": "orașe",
+     "wrong": [
+      [
+       "oraș",
+       "«oraș» means town, one only."
+      ],
+      [
+       "orașele",
+       "«orașele» is a real form, meaning the towns, which the book does not teach yet. The sentence has «trei», three."
+      ],
+      [
+       "orași",
+       "«orași» is not a Romanian word. The plural of «oraș» is «orașe»."
+      ],
+      [
+       "oraște",
+       "«oraște» is not a Romanian word. The plural of «oraș» is «orașe»."
+      ]
+     ],
+     "why": "«oraș» takes «-e» in the plural: «orașe».",
+     "few": true
+    },
+    {
+     "id": "pl:9",
+     "t": "mc",
+     "q": "Which ending do «hotel», «chioșc» and «metrou» take in the plural, according to the book?",
+     "a": "«-uri»",
+     "wrong": [
+      [
+       "«-e»",
+       "The book gives «-e» for «autobuz», «oraș» and «semafor»."
+      ],
+      [
+       "«-i»",
+       "The book gives «-i» for «mașină» and «stradă»."
+      ],
+      [
+       "«-ii»",
+       "The book gives «-ii» for «stație» and «intersecție»."
+      ],
+      [
+       "«-ri»",
+       "The book gave «-ri» in unit 3 for «birou», and here «metrou» takes «-uri»."
+      ],
+      [
+       "No change",
+       "The book gives «hoteluri», «chioșcuri» and «metrouri»."
+      ]
+     ],
+     "why": "The book gives «hoteluri», «chioșcuri» and «metrouri» with «-uri».",
+     "tl": false
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Build a sentence",
+   "desc": "Tap the words in order",
+   "skill": "build",
+   "items": [
+    {
+     "id": "b:0",
+     "t": "tiles",
+     "en": "{To the centre of town}[0+1], {please}[2+3]?",
+     "ans": [
+      "spre",
+      "centru",
+      "vă",
+      "rog"
+     ],
+     "wrong": [
+      [
+       "până",
+       "«până» is as far as, and the English says to the centre."
+      ],
+      [
+       "gară",
+       "«gară» is station, and the English says the centre."
+      ]
+     ],
+     "alt": [
+      [
+       "vă",
+       "rog",
+       "spre",
+       "centru"
+      ]
+     ],
+     "why": "«spre centru» is to the centre of town, with «vă rog» for please."
+    },
+    {
+     "id": "b:1",
+     "t": "tiles",
+     "en": "{You go}[0] {straight ahead}[1+2].",
+     "ans": [
+      "mergeți",
+      "drept",
+      "înainte"
+     ],
+     "wrong": [
+      [
+       "merg",
+       "«merg» is I go, and the English says you."
+      ],
+      [
+       "stânga",
+       "«stânga» is left, and the English says straight ahead."
+      ]
+     ],
+     "why": "«mergeți drept înainte» is you go straight ahead."
+    },
+    {
+     "id": "b:2",
+     "t": "tiles",
+     "en": "{Turn left}[0+1+2].",
+     "ans": [
+      "mergeți",
+      "la",
+      "stânga"
+     ],
+     "wrong": [
+      [
+       "dreapta",
+       "«dreapta» is right, and the English says left."
+      ],
+      [
+       "pe",
+       "«pe» is on, and «la» goes before «stânga»."
+      ]
+     ],
+     "alt": [
+      [
+       "la",
+       "stânga"
+      ]
+     ],
+     "why": "«la stânga» is turn left, and «mergeți» is you go."
+    },
+    {
+     "id": "b:3",
+     "t": "tiles",
+     "en": "{Go up to}[0+1+2] {the traffic lights}[3].",
+     "ans": [
+      "mergeți",
+      "până",
+      "la",
+      "semafor"
+     ],
+     "wrong": [
+      [
+       "spre",
+       "«spre» is towards, and the English says up to."
+      ],
+      [
+       "intersecție",
+       "«intersecție» is crossroads, and the English says traffic lights."
+      ]
+     ],
+     "alt": [
+      [
+       "până",
+       "la",
+       "semafor"
+      ]
+     ],
+     "why": "«până la semafor» is as far as the traffic lights."
+    },
+    {
+     "id": "b:4",
+     "t": "tiles",
+     "en": "{I am going}[0] {by bus}[1+2].",
+     "ans": [
+      "merg",
+      "cu",
+      "autobuzul"
+     ],
+     "wrong": [
+      [
+       "mergem",
+       "«mergem» is we go, and the English says I."
+      ],
+      [
+       "mașina",
+       "«mașina» is the car, and the English says bus."
+      ]
+     ],
+     "why": "«merg» is I go and «cu autobuzul» is by bus."
+    },
+    {
+     "id": "b:5",
+     "t": "tiles",
+     "en": "{We are going}[0] {on foot}[1+2].",
+     "ans": [
+      "mergem",
+      "pe",
+      "jos"
+     ],
+     "wrong": [
+      [
+       "merg",
+       "«merg» is I go, and the English says we."
+      ],
+      [
+       "cu",
+       "«cu» is by or with, and «pe» goes before «jos»."
+      ]
+     ],
+     "why": "«mergem» is we go and «pe jos» is on foot."
+    },
+    {
+     "id": "b:6",
+     "t": "tiles",
+     "en": "{You need}[0+1+2] {a ticket}[3+4].",
+     "ans": [
+      "aveți",
+      "nevoie",
+      "de",
+      "un",
+      "tichet"
+     ],
+     "wrong": [
+      [
+       "am",
+       "«am» is I have, and the English says you."
+      ],
+      [
+       "cu",
+       "«cu» is with, and «de» follows «nevoie»."
+      ]
+     ],
+     "alt": [
+      [
+       "aveți",
+       "nevoie",
+       "de",
+       "tichet"
+      ]
+     ],
+     "why": "«aveți nevoie de» is you need, and «un tichet» is a ticket."
+    },
+    {
+     "id": "b:7",
+     "t": "tiles",
+     "en": "{Where do I get}[0+1+2] a ticket[3+4] from?",
+     "ans": [
+      "de",
+      "unde",
+      "iau",
+      "un",
+      "tichet"
+     ],
+     "wrong": [
+      [
+       "luați",
+       "«luați» is you take, and the English says I."
+      ],
+      [
+       "cum",
+       "«cum» is how, and the English says where."
+      ]
+     ],
+     "why": "«de unde» is from where, «iau» is I take and «un tichet» is a ticket."
+    },
+    {
+     "id": "b:8",
+     "t": "tiles",
+     "en": "{He has}[0+1] ten[2] tickets[3].",
+     "ans": [
+      "el",
+      "are",
+      "zece",
+      "bilete"
+     ],
+     "wrong": [
+      [
+       "ea",
+       "«ea» is she, and the English says he."
+      ],
+      [
+       "au",
+       "«au» is they have, and the English says he."
+      ]
+     ],
+     "alt": [
+      [
+       "are",
+       "zece",
+       "bilete"
+      ]
+     ],
+     "why": "«el are» is he has, and «zece bilete» is ten tickets."
+    },
+    {
+     "id": "b:9",
+     "t": "tiles",
+     "en": "{I do not have}[0] time[1].",
+     "ans": [
+      "n-am",
+      "timp"
+     ],
+     "wrong": [
+      [
+       "n-ai",
+       "«n-ai» is you do not have, and the English says I."
+      ],
+      [
+       "n-avem",
+       "«n-avem» is we do not have, and the English says I."
+      ]
+     ],
+     "why": "«n-am» is the short form of «nu am», I do not have."
+    },
+    {
+     "id": "b:10",
+     "t": "tiles",
+     "en": "{They}[0] are[1] Englishmen[2].",
+     "ans": [
+      "ei",
+      "sunt",
+      "englezi"
+     ],
+     "wrong": [
+      [
+       "ele",
+       "«ele» is they, women, and the English says Englishmen."
+      ],
+      [
+       "suntem",
+       "«suntem» is we are, and the English says they."
+      ]
+     ],
+     "alt": [
+      [
+       "sunt",
+       "englezi"
+      ]
+     ],
+     "why": "«ei» is they, for men, and «sunt» is they are."
+    },
+    {
+     "id": "b:11",
+     "t": "tiles",
+     "en": "{We take}[0] {the underground}[1].",
+     "ans": [
+      "luăm",
+      "metroul"
+     ],
+     "wrong": [
+      [
+       "luați",
+       "«luați» is you take, and the English says we."
+      ],
+      [
+       "iau",
+       "«iau» is I take, and the English says we."
+      ]
+     ],
+     "why": "«luăm» is we take and «metroul» is the underground."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "title": "Read and answer",
+   "desc": "A short passage, then questions about it",
+   "skill": "read",
+   "items": [
+    {
+     "id": "rd:0",
+     "t": "mc",
+     "tl": false,
+     "p": "way",
+     "q": "How does the man want to get to the station?",
+     "a": "On foot",
+     "wrong": [
+      [
+       "By bus",
+       "The bus is the other choice the woman offers, and he says «merg pe jos»."
+      ],
+      [
+       "By car",
+       "He says «merg pe jos», I go on foot."
+      ],
+      [
+       "By underground",
+       "He says «merg pe jos», I go on foot."
+      ],
+      [
+       "By taxi",
+       "He says «merg pe jos», I go on foot."
+      ],
+      [
+       "He does not say",
+       "He says «merg pe jos»."
+      ]
+     ],
+     "why": "He answers «merg pe jos», I go on foot.",
+     "say": "Mergeți pe jos sau cu autobuzul? Merg pe jos. Cât timp sunt la gară?",
+     "en": "{Are you going}[0] {on foot}[1+2] or[3] {by bus}[4+5]? {I am going}[6] {on foot}[7+8]. {How long}[9+10] {will I be}[11] {at the station}[12+13]?"
+    },
+    {
+     "id": "rd:1",
+     "t": "mc",
+     "tl": false,
+     "p": "way",
+     "q": "How long will it take him?",
+     "a": "About twenty minutes",
+     "wrong": [
+      [
+       "About two minutes",
+       "The answer is «douăzeci de minute», twenty minutes."
+      ],
+      [
+       "About ten minutes",
+       "The answer is «douăzeci de minute», twenty minutes."
+      ],
+      [
+       "About twelve minutes",
+       "The answer is «douăzeci de minute», twenty minutes."
+      ],
+      [
+       "About five minutes",
+       "The answer is «douăzeci de minute», twenty minutes."
+      ],
+      [
+       "Exactly twenty minutes",
+       "«cam» is about, so it is not exact."
+      ]
+     ],
+     "why": "The answer is «cam în douăzeci de minute», in about twenty minutes.",
+     "say": "Cam în douăzeci de minute.",
+     "en": "{In about}[0+1] {twenty}[2+3] minutes[4]."
+    },
+    {
+     "id": "rd:2",
+     "t": "mc",
+     "tl": false,
+     "p": "way",
+     "q": "What does the woman tell him to do at the traffic lights?",
+     "a": "Turn left",
+     "wrong": [
+      [
+       "Turn right",
+       "She says «la stânga», turn left."
+      ],
+      [
+       "Go straight ahead",
+       "She says to go straight ahead as far as the traffic lights, and then «la stânga»."
+      ],
+      [
+       "Take a bus",
+       "The bus stop comes later, and she says «la stânga» here."
+      ],
+      [
+       "Wait",
+       "She says «apoi la stânga», then turn left."
+      ],
+      [
+       "Go back",
+       "She says «apoi la stânga», then turn left."
+      ]
+     ],
+     "why": "She says «până la semafor, apoi la stânga», as far as the traffic lights, then turn left.",
+     "say": "Mergeți drept înainte până la semafor, apoi la stânga.",
+     "en": "{Go straight ahead}[0+1+2] {as far as}[3+4] {the traffic lights}[5], then[6] {turn left}[7+8]."
+    },
+    {
+     "id": "rd:3",
+     "t": "mc",
+     "tl": false,
+     "p": "way",
+     "q": "What is next to the chemist's?",
+     "a": "A bus stop",
+     "wrong": [
+      [
+       "A hotel",
+       "She says «lângă farmacie este o stație de autobuz»."
+      ],
+      [
+       "A kiosk",
+       "She says «lângă farmacie este o stație de autobuz»."
+      ],
+      [
+       "The station",
+       "She says «lângă farmacie este o stație de autobuz»."
+      ],
+      [
+       "A restaurant",
+       "She says «lângă farmacie este o stație de autobuz»."
+      ],
+      [
+       "Nothing",
+       "She says there is a bus stop."
+      ]
+     ],
+     "why": "She says «lângă farmacie este o stație de autobuz», next to the chemist's there is a bus stop.",
+     "say": "Lângă farmacie este o stație de autobuz.",
+     "en": "{Next to}[0] {the chemist's}[1] {there is}[2] a[3] {bus stop}[4+5+6]."
+    },
+    {
+     "id": "rd:4",
+     "t": "mc",
+     "tl": false,
+     "p": "kiosk",
+     "q": "What does the customer ask for first?",
+     "a": "Bus tickets",
+     "wrong": [
+      [
+       "A book of tickets",
+       "He asks for a book of tickets only after the price."
+      ],
+      [
+       "A bus",
+       "He says «tichete de autobuz», bus tickets."
+      ],
+      [
+       "A cup of tea",
+       "He says «tichete de autobuz», bus tickets."
+      ],
+      [
+       "The way to the station",
+       "He says «tichete de autobuz», bus tickets."
+      ],
+      [
+       "The price",
+       "He asks the price after the kiosk offers a ticket or a book."
+      ]
+     ],
+     "why": "He says «vreau tichete de autobuz», I want bus tickets.",
+     "say": "Bună ziua. Vreau tichete de autobuz, vă rog.",
+     "en": "{Good day}[0+1]. {I want}[2] {bus tickets}[3+4+5], please[6+7]."
+    },
+    {
+     "id": "rd:5",
+     "t": "mc",
+     "tl": false,
+     "p": "kiosk",
+     "q": "How much does a book of tickets cost?",
+     "a": "Ten lei",
+     "wrong": [
+      [
+       "Five lei",
+       "The answer is «zece lei», ten lei."
+      ],
+      [
+       "Twenty lei",
+       "The answer is «zece lei», ten lei."
+      ],
+      [
+       "Two lei",
+       "The answer is «zece lei», ten lei."
+      ],
+      [
+       "Seven lei",
+       "The answer is «zece lei», ten lei."
+      ],
+      [
+       "One hundred lei",
+       "The answer is «zece lei», ten lei."
+      ]
+     ],
+     "why": "The answer is «un carnet costă zece lei», a book of tickets costs ten lei.",
+     "say": "Cât costă un carnet? Un carnet costă zece lei.",
+     "en": "{How much does}[0+1] a[2] {book of tickets}[3] cost? A[4] {book of tickets}[5] costs[6] ten[7] lei[8]."
+    },
+    {
+     "id": "rd:6",
+     "t": "mc",
+     "tl": false,
+     "p": "kiosk",
+     "q": "How many tickets does the customer say are in a book?",
+     "a": "Ten",
+     "wrong": [
+      [
+       "Five",
+       "He says «zece tichete», ten tickets."
+      ],
+      [
+       "Two",
+       "He says «zece tichete», ten tickets."
+      ],
+      [
+       "Twenty",
+       "He says «zece tichete», ten tickets."
+      ],
+      [
+       "Twelve",
+       "He says «zece tichete», ten tickets."
+      ],
+      [
+       "He does not say",
+       "He says «el are zece tichete», and the seller agrees."
+      ]
+     ],
+     "why": "He says «el are zece tichete», it has ten tickets, and the seller answers «așa este», that's right.",
+     "say": "Atunci iau un carnet. El are zece tichete, nu-i așa? Așa este. Poftim.",
+     "en": "Then[0] {I take}[1] a[2] {book of tickets}[3]. It[4] has[5] ten[6] tickets[7], {isn't that so}[8+9]? {That's right}[10+11]. {Here you are}[12]."
+    },
+    {
+     "id": "rd:7",
+     "t": "mc",
+     "tl": false,
+     "p": "kiosk",
+     "q": "Where does the customer wait for the bus?",
+     "a": "At the stop next to the kiosk",
+     "wrong": [
+      [
+       "At the kiosk queue",
+       "He is told «stați în stație», wait at the stop."
+      ],
+      [
+       "At the station",
+       "He is told «stați în stație lângă chioșc»."
+      ],
+      [
+       "In the centre",
+       "«spre centru» is where the bus goes."
+      ],
+      [
+       "Between the hotel and the restaurant",
+       "He is told «lângă chioșc», next to the kiosk."
+      ],
+      [
+       "In the street",
+       "He is told «stați în stație», wait at the stop."
+      ]
+     ],
+     "why": "He is told «stați în stație lângă chioșc», wait at the stop next to the kiosk.",
+     "say": "Mulțumesc. De unde iau autobuzul spre centru? Stați în stație lângă chioșc.",
+     "en": "Thank you[0]. {Where from}[1+2] {do I catch}[3] {the bus}[4] {to the centre}[5+6]? {You wait}[7] {at the stop}[8+9] {next to}[10] {the kiosk}[11]."
+    }
+   ]
+  }
+ ],
+ "test": {
+  "vocab": 5,
+  "way": 2,
+  "go": 2,
+  "pron": 2,
+  "verbs": 3,
+  "neg": 1,
+  "plural": 2,
+  "build": 2,
+  "read": 3
+ },
+ "passages": {
+  "way": {
+   "title": "The way to the station",
+   "hi": [
+    "Scuzați, domnule. Cum merg spre gară, vă rog?",
+    "Mergeți pe jos sau cu autobuzul?",
+    "Merg pe jos. Cât timp sunt la gară?",
+    "Cam în douăzeci de minute.",
+    "Mergeți drept înainte până la semafor, apoi la stânga.",
+    "Lângă farmacie este o stație de autobuz."
+   ]
+  },
+  "kiosk": {
+   "title": "At the kiosk",
+   "hi": [
+    "Bună ziua. Vreau tichete de autobuz, vă rog.",
+    "Aveți nevoie de un tichet sau de un carnet?",
+    "Cât costă un carnet?",
+    "Un carnet costă zece lei.",
+    "Atunci iau un carnet. El are zece tichete, nu-i așa?",
+    "Așa este. Poftim.",
+    "Mulțumesc. De unde iau autobuzul spre centru?",
+    "Stați în stație lângă chioșc."
+   ]
+  }
+ },
+ "distractors": {
+  "stăi": "",
+  "merje": "",
+  "mergim": "",
+  "lau": "",
+  "ieți": "",
+  "iea": "",
+  "luăți": "",
+  "autobuzuri": "",
+  "autobuzi": "",
+  "hotele": "",
+  "hoteli": "",
+  "stațiuri": "",
+  "stațe": "",
+  "strade": "",
+  "stradi": "",
+  "mașinuri": "",
+  "mașinăi": "",
+  "coadi": "",
+  "coaduri": "",
+  "coazi": "",
+  "chioșci": "",
+  "chioșce": "",
+  "ticheturi": "",
+  "tichetă": "",
+  "orași": "",
+  "oraște": "",
+  "minuți": "",
+  "minuturi": "",
+  "semafori": "",
+  "carneți": ""
+ },
+ "untaught": {
+  "autobuzele": "",
+  "hotelurile": "",
+  "stațiile": "",
+  "străzile": "",
+  "mașinile": "",
+  "cozile": "",
+  "chioșcurile": "",
+  "tichetele": "",
+  "orașele": ""
+ }
+}
