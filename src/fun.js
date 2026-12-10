@@ -5,6 +5,8 @@
    panel or the check bar: it only adds rewards after an answer. Pearls, the shop and streak rewards: src/rewards.js. ---- */
 const XP = {right:10, combo:5, matchClean:10, matchErr:5, done:10, perfect:20, test:50};
 const GOALS = [{xp:50, name:"Casual"}, {xp:100, name:"Regular"}, {xp:200, name:"Serious"}, {xp:400, name:"Intense"}]; // a 14-question lesson is about 150-200 XP
+const GOAL_STEP = 25, GOAL_MIN = 25, GOAL_MAX = 1000; // the Custom goal: − and + move it by 25 XP
+let goalCustom = false; // Custom was picked (its stepper also shows whenever the goal is not one of GOALS)
 const fxCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* sync and restore: keep the higher XP for each day, and every badge, glossary entry and shop item either copy has (earliest time) */
@@ -261,13 +263,29 @@ function heroHTML(){
     <div class="week">${days.map(d => { const x = xpOn(d); return `<span class="day${x ? " on" : ""}${kept.has(d) ? " kept" : ""}${x >= g ? " met" : ""}${d === d0 ? " now" : ""}" title="${kept.has(d) ? "Kept by a spare log" : `${x} XP`}"><i>${x >= g ? "★" : x ? diyaSVG(true, 22) : kept.has(d) ? gheeSVG(20) : ""}</i><small>${wd(d)}</small></span>`; }).join("")}</div>
     ${perkNextHTML(sc.best)}
     ${nx ? `<button class="go cta" id="cont"><span>Continue</span><small>${qText(nx.label)} · ${esc(nx.sub)}</small></button>` : ""}
-    <div class="goalrow"><span class="note">Daily goal</span><div class="seg" role="group" aria-label="Daily goal">${GOALS.map(x => `<button data-goal="${x.xp}" aria-pressed="${x.xp === g}" title="${x.name}">${x.xp} XP</button>`).join("")}</div></div>
+    ${goalRowHTML(g)}
   </section>`;
 }
 function wireHero(){
   const nx = nextUp(), c = document.getElementById("cont");
   if (c && nx) c.onclick = nx.go;
-  root.querySelectorAll("[data-goal]").forEach(b => b.onclick = () => { app.goal = +b.dataset.goal; save(); rerender(); });
+  root.querySelectorAll("[data-goal]").forEach(b => b.onclick = () => {
+    goalCustom = b.dataset.goal === "custom";
+    if (!goalCustom){ app.goal = +b.dataset.goal; save(); }
+    rerender();
+  });
+  // − and + land on a multiple of 25 (a synced goal of, say, 110 goes to 100 or 125)
+  root.querySelectorAll("[data-gstep]").forEach(b => b.onclick = () => {
+    const g = goalXP(), up = +b.dataset.gstep > 0;
+    const n = up ? Math.floor(g / GOAL_STEP) * GOAL_STEP + GOAL_STEP : Math.ceil(g / GOAL_STEP) * GOAL_STEP - GOAL_STEP;
+    app.goal = Math.min(GOAL_MAX, Math.max(GOAL_MIN, n)); goalCustom = true; save(); rerender();
+  });
+}
+/* the daily goal: four presets and Custom, which opens a − / + stepper (click-only, like the rest of the app) */
+function goalRowHTML(g){
+  const custom = goalCustom || !GOALS.some(x => x.xp === g);
+  return `<div class="goalrow"><span class="note">Daily goal</span><div class="seg" role="group" aria-label="Daily goal">${GOALS.map(x => `<button data-goal="${x.xp}" aria-pressed="${!custom && x.xp === g}" title="${x.name}">${x.xp} XP</button>`).join("")}<button data-goal="custom" aria-pressed="${custom}" title="Set your own goal">Custom</button></div>${custom ? `
+    <div class="goalstep" role="group" aria-label="Custom daily goal"><button class="chip" data-gstep="-1"${g <= GOAL_MIN ? " disabled" : ""} aria-label="Lower the goal by ${GOAL_STEP} XP">−</button><b>${g} XP</b><button class="chip" data-gstep="1"${g >= GOAL_MAX ? " disabled" : ""} aria-label="Raise the goal by ${GOAL_STEP} XP">+</button></div>` : ""}</div>`;
 }
 
 /* ---- effects: a fixed layer outside #app (which every render replaces) for toasts, a canvas for confetti ---- */
