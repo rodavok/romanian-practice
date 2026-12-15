@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Romanian practice app
 
 A personal, Duolingo-style practice app for Romanian, unit by unit, built from the same engine as the Hindi app (forked from `Hindi Learning` on 2026-12-08). Private study only. The textbook is still to be chosen: the user will supply it (Kindle AZW3 format, no conversion tool installed yet).
