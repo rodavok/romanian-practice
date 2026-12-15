@@ -23,3 +23,5 @@ node_modules/
 .vscode
 .claude/
 .venv-book/
+.venv-voice/
+voices/
